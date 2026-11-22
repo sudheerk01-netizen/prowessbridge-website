@@ -281,6 +281,130 @@
             <button class="btn btn-outline candidate-select-btn" data-candidate="supply" style="padding:10px 18px; font-size:0.88rem;">Supply Chain Strategist</button>
           </div>
         </div>
+
+        <!-- ========================================================== -->
+        <!-- INTERNAL HR TEAM: PROCXEL-SCREENER ENTERPRISE PORTAL       -->
+        <!-- ========================================================== -->
+        <div class="hr-portal-section" id="hr-portal">
+          <!-- LOCKED STATE (Public View) -->
+          <div class="hr-locked-card" id="hrLockedGate">
+            <div style="max-width:680px;">
+              <span class="hr-lock-badge">🔒 RESTRICTED ACCESS • INTERNAL HR TEAM ONLY</span>
+              <h4 style="font-family:var(--font-heading); font-size:1.65rem; color:#ffffff; margin-bottom:8px;">
+                ProCXel-Screener Enterprise ATS Console
+              </h4>
+              <p style="color:var(--text-secondary); font-size:0.96rem; line-height:1.7;">
+                This live screening workspace is restricted exclusively to authorized ProwessBridge Tech &amp; ProCXel internal HR personnel. Sign in with your corporate HR credentials to parse candidate resumes, run live JD match evaluations, and export talent pipelines.
+              </p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-pink" id="openHrAuthBtn" style="padding:15px 28px; font-size:0.98rem;">
+                🔑 HR Team Sign In ↗
+              </button>
+            </div>
+          </div>
+
+          <!-- UNLOCKED STATE (Authorized HR Workspace Only) -->
+          <div class="hr-workspace" id="hrScreenerWorkspace">
+            <div class="hr-session-bar">
+              <div>
+                <span class="hr-session-pill">
+                  <span class="pulse-dot"></span>
+                  Authorized HR Session: <strong id="hrActiveStaffEmail" style="color:#ffffff;">hrbp@procxel.com</strong>
+                </span>
+              </div>
+              <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline" id="hrExportCsvBtn" style="padding:10px 18px; font-size:0.86rem;">
+                  📥 Export Pipeline CSV
+                </button>
+                <button type="button" class="btn btn-pink" id="hrLogoutBtn" style="padding:10px 18px; font-size:0.86rem;">
+                  🔒 Lock &amp; Sign Out
+                </button>
+              </div>
+            </div>
+
+            <!-- Live HR Stats -->
+            <div class="hr-stats-row">
+              <div class="hr-stat-box">
+                <span>Screened Candidates</span>
+                <strong id="hrStatTotal">3</strong>
+              </div>
+              <div class="hr-stat-box">
+                <span>Strong Fit (≥ 85%)</span>
+                <strong id="hrStatStrong" style="color:var(--green);">2</strong>
+              </div>
+              <div class="hr-stat-box">
+                <span>Average Match Score</span>
+                <strong id="hrStatAvg" style="color:var(--teal);">86%</strong>
+              </div>
+            </div>
+
+            <!-- Workbench: JD Input & Resume Dropzone -->
+            <div class="hr-workbench-grid">
+              <!-- Left: Job Description Panel -->
+              <div class="hr-panel">
+                <div class="hr-panel-title">
+                  <span>1. Target Job Description (JD)</span>
+                  <span style="font-size:0.75rem; color:var(--teal);">Quick Templates</span>
+                </div>
+                <div class="hr-tpl-bar">
+                  <button type="button" class="hr-tpl-btn active" data-tpl="sap_cm">SAP Convergent Mediation</button>
+                  <button type="button" class="hr-tpl-btn" data-tpl="sap_abap">SAP ABAP / BRIM</button>
+                  <button type="button" class="hr-tpl-btn" data-tpl="sap_bods">SAP BODS + EMIGALL</button>
+                  <button type="button" class="hr-tpl-btn" data-tpl="sap_brim">SAP BRIM End-to-End</button>
+                  <button type="button" class="hr-tpl-btn" data-tpl="fullstack">Full-Stack Cloud</button>
+                  <button type="button" class="hr-tpl-btn" data-tpl="ai_ml">AI / ML</button>
+                </div>
+                <textarea id="hrJdInput" class="hr-textarea" placeholder="Paste target Job Description or select a template above..."></textarea>
+              </div>
+
+              <!-- Right: Candidate Resume Upload -->
+              <div class="hr-panel" style="display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                  <div class="hr-panel-title">
+                    <span>2. Candidate Resume Input</span>
+                    <span style="font-size:0.75rem; color:var(--pink);">PDF / TXT / Paste</span>
+                  </div>
+                  <div class="upload-dropzone" id="hrResumeDropzone" style="padding:22px 16px; margin-bottom:14px;">
+                    <input type="file" id="hrResumeFileInput" accept=".pdf,.txt,.doc,.docx" style="display:none;">
+                    <div class="upload-icon" style="width:38px; height:38px; font-size:1.2rem;">📄</div>
+                    <div class="upload-text" id="hrDropTitle" style="font-size:0.9rem;">Click or drag &amp; drop candidate resume</div>
+                    <div class="upload-subtext" id="hrDropSub">Supports PDF, DOCX, or TXT files</div>
+                  </div>
+                  <textarea id="hrResumePaste" class="hr-textarea" style="min-height:92px;" placeholder="Or paste candidate resume text directly here for instant screening..."></textarea>
+                </div>
+                <button type="button" class="btn btn-primary" id="hrRunScreenBtn" style="width:100%; margin-top:16px;">
+                  ⚡ Run AI Candidate Screening
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Evaluation Result Area -->
+            <div id="hrResultArea"></div>
+
+            <!-- Screened Candidates Leaderboard -->
+            <div class="hr-panel">
+              <div class="hr-panel-title" style="flex-wrap:wrap; gap:12px;">
+                <span>3. Internal Candidate Pipeline &amp; Leaderboard</span>
+                <input type="text" id="hrSearchFilter" class="form-control" style="max-width:280px; padding:8px 14px; font-size:0.85rem;" placeholder="Filter by name, role, status...">
+              </div>
+              <div class="hr-table-wrap">
+                <table class="hr-table">
+                  <thead>
+                    <tr>
+                      <th>Candidate</th>
+                      <th>Target Role</th>
+                      <th>Match</th>
+                      <th>Status</th>
+                      <th>Verified Skills</th>
+                    </tr>
+                  </thead>
+                  <tbody id="hrLeaderboardTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -328,6 +452,7 @@
           <a href="procxel.html">ProCXel Talent Overview</a>
           <a href="procxel.html#industries-served">Industries We Staff For</a>
           <a href="procxel.html#screener">ProCXel AI Screener (ATS)</a>
+          <a href="procxel.html#hr-portal" style="color:var(--pink); font-weight:600;">🔒 Internal HR Screener Login</a>
           <a href="procxel.html#models">Hiring & Staffing Models</a>
           <a href="procxel.html#hire">Submit Hiring Requirement</a>
         </div>
@@ -354,7 +479,44 @@
       </div>
     </div>
   </footer>
+  <!-- INTERNAL HR AUTHENTICATION MODAL -->
+  <div class="modal-overlay" id="hrAuthModal" role="dialog" aria-modal="true" aria-labelledby="hrAuthTitle">
+    <div class="modal-box" style="max-width:500px;">
+      <div class="modal-header">
+        <div class="modal-header-text">
+          <span class="modal-role-pill" style="color:var(--pink);">🔒 INTERNAL ACCESS CONTROL</span>
+          <h3 id="hrAuthTitle">HR Team Sign In</h3>
+        </div>
+        <button class="modal-close-btn" id="closeHrAuthBtn" aria-label="Close HR sign in">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-secondary); font-size:0.92rem; margin-bottom:22px; line-height:1.6;">
+          Enter your authorized corporate HR email (<code style="color:var(--teal);">@procxel.com</code> or <code style="color:var(--teal);">@prowessbridgetech.com</code>) and internal HR passcode to unlock the ProCXel-Screener ATS Console.
+        </p>
+        <form id="hrAuthForm">
+          <div class="form-group">
+            <label for="hrStaffEmailInput">Corporate HR Email *</label>
+            <input type="email" id="hrStaffEmailInput" class="form-control" placeholder="e.g. hrbp@procxel.com" required>
+          </div>
+          <div class="form-group">
+            <label for="hrPasscodeInput">Internal HR Passcode *</label>
+            <div style="position:relative;">
+              <input type="password" id="hrPasscodeInput" class="form-control" placeholder="Enter HR passcode" style="padding-right:70px;" required>
+              <button type="button" id="toggleHrPassBtn" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--teal); font-weight:700; font-size:0.82rem; cursor:pointer;">Show</button>
+            </div>
+          </div>
+          <div id="hrAuthError" style="display:none; background:rgba(230,57,115,0.14); border:1px solid var(--pink); color:#ff80ab; padding:12px 14px; border-radius:10px; font-size:0.85rem; margin-bottom:18px; font-weight:600;"></div>
+          <button type="submit" class="btn btn-pink" style="width:100%;">
+            Unlock ProCXel-Screener ↗
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="hr-toast-container" id="hrToastContainer"></div>
+
   <script src="script.js"></script>
+  <script src="hr-screener.js"></script>
 
 </body>
 </html>
