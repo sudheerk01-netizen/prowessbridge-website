@@ -290,7 +290,10 @@ document.addEventListener('DOMContentLoaded', () => {
       return true;
     }
 
-    dropzone.addEventListener('click', () => input.click());
+    input.addEventListener('click', (e) => e.stopPropagation());
+    dropzone.addEventListener('click', (e) => {
+      if (e.target !== input) input.click();
+    });
 
     input.addEventListener('change', (e) => {
       const file = e.target.files[0];

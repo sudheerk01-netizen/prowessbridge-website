@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261122">
 </head>
 <body>
 
@@ -353,12 +353,12 @@
                   <input type="text" id="hrJobProfileInput" class="form-control" style="padding:11px 14px; font-size:0.9rem;" placeholder="e.g. Senior SAP S/4HANA FICO Consultant">
                 </div>
 
-                <div class="upload-dropzone" id="hrJdDropzone" style="padding:16px 14px; margin-bottom:12px;">
-                  <input type="file" id="hrJdFileInput" accept=".pdf,.docx,.doc,.txt" style="display:none;">
+                <input type="file" id="hrJdFileInput" accept=".pdf,.docx,.doc,.txt" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;">
+                <label for="hrJdFileInput" class="upload-dropzone" id="hrJdDropzone" style="display:block; padding:16px 14px; margin-bottom:12px;">
                   <div class="upload-icon" style="width:34px; height:34px; font-size:1.1rem; margin-bottom:6px;">📋</div>
                   <div class="upload-text" id="hrJdDropTitle" style="font-size:0.86rem;">Upload Job Description (JD) File</div>
                   <div class="upload-subtext" id="hrJdDropSub">Click or drag &amp; drop PDF, DOCX, or TXT</div>
-                </div>
+                </label>
 
                 <div class="file-preview-chip" id="hrJdChip" style="margin-bottom:12px; margin-top:0;">
                   <div class="file-preview-info">
@@ -380,12 +380,12 @@
                     <span id="hrCvQueueCount" style="font-size:0.76rem; color:var(--pink); font-weight:800;">0 CVs Queued</span>
                   </div>
 
-                  <div class="upload-dropzone" id="hrResumeDropzone" style="padding:22px 16px; margin-bottom:12px;">
-                    <input type="file" id="hrResumeFileInput" accept=".pdf,.docx,.doc,.txt" multiple style="display:none;">
+                  <input type="file" id="hrResumeFileInput" accept=".pdf,.docx,.doc,.txt" multiple="multiple" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;">
+                  <label for="hrResumeFileInput" class="upload-dropzone" id="hrResumeDropzone" style="display:block; padding:22px 16px; margin-bottom:12px;">
                     <div class="upload-icon" style="width:38px; height:38px; font-size:1.2rem;">📂</div>
                     <div class="upload-text" id="hrDropTitle" style="font-size:0.9rem;">Click or drag &amp; drop multiple CVs here</div>
-                    <div class="upload-subtext" id="hrDropSub">Select 1 or many resumes at once (PDF, DOCX, TXT)</div>
-                  </div>
+                    <div class="upload-subtext" id="hrDropSub">Hold Ctrl / Shift to select multiple files at once (PDF, DOCX, TXT)</div>
+                  </label>
 
                   <!-- Queued CVs List -->
                   <div class="hr-cv-queue-header" id="hrCvQueueHeader" style="display:none;">
@@ -546,8 +546,8 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
-  <script src="script.js"></script>
-  <script src="hr-screener.js"></script>
+  <script src="script.js?v=20261122"></script>
+  <script src="hr-screener.js?v=20261122"></script>
 
 </body>
 </html>

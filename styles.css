@@ -803,6 +803,7 @@ header {
   height: 300px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(44, 170, 176, 0.25), transparent 70%);
+  pointer-events: none;
 }
 
 .tags-cluster {

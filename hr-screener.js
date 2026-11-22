@@ -796,26 +796,31 @@
       showHrToast("HR Session locked securely.");
     });
 
-    // JD Upload Dropzone
+    // JD Upload Dropzone (native <label for="hrJdFileInput"> handles clicks reliably)
     const jdDropzone = document.getElementById("hrJdDropzone");
     const jdFileInput = document.getElementById("hrJdFileInput");
     const jdRemoveBtn = document.getElementById("hrJdRemoveBtn");
     const clearJdBtn = document.getElementById("hrClearJdBtn");
 
     if (jdDropzone && jdFileInput) {
-      jdDropzone.addEventListener("click", () => jdFileInput.click());
-      jdFileInput.addEventListener("change", (e) => {
-        if (e.target.files.length) handleHrJdFile(e.target.files[0]);
+      jdFileInput.addEventListener("change", async (e) => {
+        if (e.target.files && e.target.files.length) {
+          const picked = e.target.files[0];
+          await handleHrJdFile(picked);
+          e.target.value = "";
+        }
       });
       jdDropzone.addEventListener("dragover", (e) => {
         e.preventDefault();
         jdDropzone.classList.add("dragover");
       });
       jdDropzone.addEventListener("dragleave", () => jdDropzone.classList.remove("dragover"));
-      jdDropzone.addEventListener("drop", (e) => {
+      jdDropzone.addEventListener("drop", async (e) => {
         e.preventDefault();
         jdDropzone.classList.remove("dragover");
-        if (e.dataTransfer.files.length) handleHrJdFile(e.dataTransfer.files[0]);
+        if (e.dataTransfer.files && e.dataTransfer.files.length) {
+          await handleHrJdFile(e.dataTransfer.files[0]);
+        }
       });
     }
 
@@ -839,23 +844,28 @@
       showHrToast("Cleared Job Profile and JD.");
     });
 
-    // Multi-CV Dropzone
+    // Multi-CV Dropzone (native <label for="hrResumeFileInput"> handles multi-select clicks reliably)
     const cvDropzone = document.getElementById("hrResumeDropzone");
     const cvFileInput = document.getElementById("hrResumeFileInput");
     if (cvDropzone && cvFileInput) {
-      cvDropzone.addEventListener("click", () => cvFileInput.click());
-      cvFileInput.addEventListener("change", (e) => {
-        if (e.target.files.length) addCvsToQueue(e.target.files);
+      cvFileInput.addEventListener("change", async (e) => {
+        if (e.target.files && e.target.files.length) {
+          const pickedFiles = Array.from(e.target.files);
+          await addCvsToQueue(pickedFiles);
+          e.target.value = "";
+        }
       });
       cvDropzone.addEventListener("dragover", (e) => {
         e.preventDefault();
         cvDropzone.classList.add("dragover");
       });
       cvDropzone.addEventListener("dragleave", () => cvDropzone.classList.remove("dragover"));
-      cvDropzone.addEventListener("drop", (e) => {
+      cvDropzone.addEventListener("drop", async (e) => {
         e.preventDefault();
         cvDropzone.classList.remove("dragover");
-        if (e.dataTransfer.files.length) addCvsToQueue(e.dataTransfer.files);
+        if (e.dataTransfer.files && e.dataTransfer.files.length) {
+          await addCvsToQueue(Array.from(e.dataTransfer.files));
+        }
       });
     }
 
