@@ -1,124 +1,63 @@
 /**
- * ProCXel-Screener Enterprise ATS — Internal HR Portal Engine
+ * ProCXel-Screener Enterprise ATS — Internal HR Portal Engine (Batch Multi-CV & Custom JD)
  * Restricted to Authorized ProwessBridge Tech & ProCXel HR Personnel
  */
 
 (function () {
+  // Configure PDF.js worker if available
+  if (typeof window.pdfjsLib !== "undefined") {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  }
+
   // SHA-256 hash of HR Passcode (Default: ProCXel@HR2026)
   const AUTHORIZED_PASSCODE_HASH = "e9e59ac4e3ba265d85db6a99c31843931c1fe2bd7d4d0814144fa465adeb3d06";
   const ALLOWED_DOMAINS = ["@procxel.com", "@prowessbridgetech.com"];
   const SESSION_KEY = "procxel_hr_auth_session_v1";
 
+  // Broad cross-industry skill dictionary + dynamic JD keyword extraction
   const SKILLS_MASTER = [
-    // SAP & BRIM Core
-    "SAP S/4HANA", "SAP BRIM", "SAP Convergent Mediation", "Convergent Charging", "SAP CC",
-    "Convergent Invoicing", "SAP CI", "FI-CA", "SOM", "SAP ABAP", "ABAP OO", "CDS Views",
-    "AMDP", "RAP", "OData", "Fiori", "UI5", "SAP BTP", "SAP BODS", "EMIGALL",
-    "IDocs", "RFC", "GENIL", "BOL", "One Order", "SAP FICO", "SAP MM", "SAP SD", "SAP EWM",
-    "SAP HANA", "Migration Cockpit", "LSMW", "Integration Suite", "Datasphere",
-    // Cloud, Full-Stack & Data
-    "Python", "JavaScript", "TypeScript", "React", "Next.js", "Node.js", "FastAPI",
-    "Django", "PostgreSQL", "MongoDB", "Docker", "Kubernetes", "AWS", "GCP", "Azure",
-    "GraphQL", "REST API", "SOAP", "Middleware", "Kafka", "Linux", "Unix", "SQL",
-    "ETL", "Data Mapping", "Data Transformation", "Reconciliation", "Performance Tuning",
-    "Machine Learning", "PyTorch", "TensorFlow", "NLP", "Scikit-Learn", "Pandas", "NumPy",
-    "Git", "CI/CD", "DevOps", "Terraform", "Playwright", "Selenium", "Agile",
-    // Supply Chain
-    "S&OP", "Procure-to-Pay", "P2P", "WMS", "Control Tower", "Supply Chain"
+    // SAP & Enterprise ERP
+    "SAP S/4HANA", "S/4HANA", "SAP BRIM", "BRIM", "SAP Convergent Mediation", "Convergent Mediation",
+    "Convergent Charging", "SAP CC", "Convergent Invoicing", "SAP CI", "FI-CA", "SOM",
+    "SAP ABAP", "ABAP", "ABAP OO", "CDS Views", "AMDP", "RAP", "OData", "Fiori", "UI5",
+    "SAP BTP", "SAP BODS", "BODS", "EMIGALL", "IDocs", "RFC", "GENIL", "BOL", "One Order",
+    "SAP FICO", "FICO", "SAP MM", "SAP SD", "SAP PP", "SAP PM", "SAP EWM", "EWM", "SAP Basis",
+    "SAP HANA", "Migration Cockpit", "LSMW", "Integration Suite", "Datasphere", "SAP SAC",
+    "Oracle ERP", "Workday", "Salesforce", "Dynamics 365", "NetSuite",
+    // Cloud, Software & Data
+    "Python", "Java", "JavaScript", "TypeScript", "React", "Angular", "Vue", "Next.js", "Node.js",
+    "Go", "Golang", "C#", ".NET", "Spring Boot", "FastAPI", "Django", "Flask", "Microservices",
+    "PostgreSQL", "MySQL", "MongoDB", "Oracle", "Redis", "Snowflake", "BigQuery", "Databricks",
+    "Docker", "Kubernetes", "AWS", "GCP", "Azure", "Terraform", "Ansible", "Jenkins", "GitHub Actions",
+    "GraphQL", "REST API", "SOAP", "Middleware", "Kafka", "RabbitMQ", "Linux", "Unix", "SQL",
+    "ETL", "Data Mapping", "Data Transformation", "Reconciliation", "Performance Tuning", "Power BI", "Tableau",
+    "Machine Learning", "Deep Learning", "PyTorch", "TensorFlow", "NLP", "LLM", "Scikit-Learn", "Pandas", "NumPy",
+    "Git", "CI/CD", "DevOps", "SRE", "Cybersecurity", "Playwright", "Selenium", "Cypress", "QA Automation", "Agile", "Scrum",
+    // Supply Chain, Manufacturing, Retail, Healthcare & BFSI
+    "S&OP", "Demand Planning", "Procure-to-Pay", "P2P", "Order-to-Cash", "O2C", "WMS", "TMS",
+    "Control Tower", "Supply Chain", "Inventory Optimization", "Logistics", "Procurement", "Six Sigma",
+    "Lean Manufacturing", "PLC", "SCADA", "CAD", "CAM", "Robotics", "IoT", "Embedded Systems",
+    "Shopify", "Magento", "Omnichannel", "Merchandising", "CRM",
+    "HIPAA", "FDA", "GMP", "Clinical Trials", "Pharmacovigilance", "Serialization",
+    "AML", "KYC", "IFRS", "Risk Management", "Treasury", "Core Banking", "FinTech", "Audit", "Compliance",
+    "Executive Search", "Talent Acquisition", "ATS", "Recruitment", "HRBP", "Stakeholder Management"
   ];
 
-  const JD_TEMPLATES = {
-    sap_cm: `Role: SAP Convergent Mediation Developer (C2H)
-Experience: 9+ Years overall | 5+ Years SAP Convergent Mediation
+  const STOPWORDS = new Set([
+    "the", "and", "for", "with", "that", "this", "from", "have", "will", "your", "their", "about",
+    "into", "across", "using", "strong", "experience", "years", "year", "role", "position", "work",
+    "working", "team", "teams", "skills", "required", "preferred", "responsibilities", "requirements",
+    "looking", "experienced", "ability", "knowledge", "good", "excellent", "must", "should", "including",
+    "support", "develop", "design", "manage", "build", "ensure", "provide", "drive", "lead", "hands",
+    "end", "based", "high", "complex", "solutions", "systems", "business", "enterprise", "client",
+    "clients", "global", "india", "hybrid", "remote", "location", "employment", "type", "contract",
+    "full", "time", "hire", "overall", "plus", "minimum", "degree", "bachelor", "master", "etc",
+    "key", "job", "description", "summary", "overview", "candidate", "candidates", "process", "processes"
+  ]);
 
-Key Requirements:
-- Strong expertise in SAP Convergent Mediation, SAP BRIM, Event Processing, and Mediation Pipelines.
-- Hands-on integration with SAP CC, SAP CI, FI-CA, and SAP S/4HANA.
-- Proficiency in REST API, Middleware, SQL, Linux, Unix, and Performance Tuning.
-- Preferred: Integration Suite, SAP BTP, Kafka, DevOps, CI/CD.`,
-
-    sap_abap: `Role: SAP ABAP Developer - S/4HANA / BRIM / FI-CA / Fiori (C2H)
-Experience: 10+ Years SAP ABAP | 6+ Years BRIM / FI-CA
-
-Key Requirements:
-- Deep expertise in SAP ABAP, SAP S/4HANA, SAP BRIM, FI-CA, ABAP OO, CDS Views, AMDP, RAP, and OData.
-- Experience building Fiori, UI5 applications, REST API, SOAP, IDocs, and RFC integrations.
-- Experience with Migration Cockpit, LSMW, EMIGALL, SAP BODS, GENIL, BOL, and One Order.
-- Preferred: SAP BTP, Agile, DevOps.`,
-
-    sap_bods: `Role: SAP BRIM Data Analyst / Developer - BODS + EMIGALL (C2H)
-Experience: 9+ Years overall | 5+ Years BODS | 3+ Years EMIGALL
-
-Key Requirements:
-- Strong expertise in SAP BODS, EMIGALL, SAP BRIM, and FI-CA data migration across SOM, SAP CC, and SAP CI.
-- Hands-on ETL, Data Mapping, Data Transformation, SQL, and Reconciliation.
-- Integration with SAP S/4HANA, Migration Cockpit, SAP HANA, and Datasphere.`,
-
-    sap_brim: `Role: SAP BRIM Developer - SOM / CC / CI / FI-CA (C2H)
-Experience: 9+ Years overall | 5+ Years SAP BRIM
-
-Key Requirements:
-- End-to-end SAP BRIM development across SOM, Convergent Charging, Convergent Invoicing, and FI-CA.
-- Strong SAP ABAP, SAP HANA, SAP S/4HANA, REST API, OData, and Middleware skills.
-- Preferred: SAP BTP, Integration Suite, Fiori, Datasphere, DevOps, CI/CD.`,
-
-    fullstack: `Role: Senior Full-Stack Cloud Engineer
-Experience: 5+ Years
-
-Key Requirements:
-- Deep expertise in React, Next.js, TypeScript, Node.js, and Python (FastAPI/Django).
-- Database engineering with PostgreSQL, MongoDB, and SQL.
-- Cloud & DevOps experience with Docker, Kubernetes, AWS, Terraform, Git, and CI/CD.`,
-
-    ai_ml: `Role: AI / Machine Learning Specialist
-Experience: 4+ Years
-
-Key Requirements:
-- Advanced proficiency in Python, PyTorch, TensorFlow, Scikit-Learn, and NLP.
-- Data pipelines using Pandas, NumPy, and SQL.
-- Model deployment with FastAPI, Docker, AWS, GCP, and CI/CD.`
-  };
-
-  let hrCandidates = [
-    {
-      id: 1001,
-      name: "Priya Sharma",
-      email: "priya.sharma@sap-architects.in",
-      phone: "+91 98480 12345",
-      role: "SAP ABAP & BRIM Lead",
-      score: 95,
-      recommendation: "Strong Fit",
-      matchedSkills: ["SAP ABAP", "SAP S/4HANA", "SAP BRIM", "FI-CA", "CDS Views", "RAP", "OData", "Fiori"],
-      missingSkills: ["GENIL"]
-    },
-    {
-      id: 1002,
-      name: "Karthik Reddy",
-      email: "karthik.r@cloudbridge.io",
-      phone: "+91 99890 54321",
-      role: "SAP Convergent Mediation Dev",
-      score: 88,
-      recommendation: "Strong Fit",
-      matchedSkills: ["SAP Convergent Mediation", "SAP BRIM", "SAP CC", "SAP CI", "FI-CA", "SQL", "Linux"],
-      missingSkills: ["Kafka"]
-    },
-    {
-      id: 1003,
-      name: "Sneha Iyer",
-      email: "sneha.iyer@datatech.co",
-      phone: "+91 97011 88776",
-      role: "SAP BODS / EMIGALL Analyst",
-      score: 76,
-      recommendation: "Shortlisted",
-      matchedSkills: ["SAP BODS", "EMIGALL", "ETL", "SQL", "Data Mapping", "SAP S/4HANA"],
-      missingSkills: ["SAP CC", "Datasphere"]
-    }
-  ];
-
-  let activeResumeText = "";
-  let activeCandidateName = "";
-  let activeCandidateEmail = "";
-  let activeCandidatePhone = "";
+  let hrCandidates = [];
+  let queuedCvs = []; // Array of { id, fileName, fileSize, text, candidateName, email, phone, status }
 
   async function hashPasscode(str) {
     if (window.crypto && window.crypto.subtle) {
@@ -152,6 +91,34 @@ Key Requirements:
     sessionStorage.removeItem(SESSION_KEY);
   }
 
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function showHrToast(message) {
+    const container = document.getElementById("hrToastContainer");
+    if (!container) return;
+    const toast = document.createElement("div");
+    toast.className = "hr-toast";
+    toast.innerHTML = `<span style="color:var(--teal); font-weight:800;">⚡</span> <span>${escapeHtml(message)}</span>`;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = "0";
+      toast.style.transform = "translateY(12px)";
+      setTimeout(() => toast.remove(), 300);
+    }, 3400);
+  }
+
   function updatePortalVisibility() {
     const lockedBanner = document.getElementById("hrLockedGate");
     const workspace = document.getElementById("hrScreenerWorkspace");
@@ -174,20 +141,6 @@ Key Requirements:
     }
   }
 
-  function showHrToast(message) {
-    const container = document.getElementById("hrToastContainer");
-    if (!container) return;
-    const toast = document.createElement("div");
-    toast.className = "hr-toast";
-    toast.innerHTML = `<span style="color:var(--teal); font-weight:800;">⚡</span> <span>${message}</span>`;
-    container.appendChild(toast);
-    setTimeout(() => {
-      toast.style.opacity = "0";
-      toast.style.transform = "translateY(12px)";
-      setTimeout(() => toast.remove(), 300);
-    }, 3400);
-  }
-
   function updateHrStats() {
     const totalEl = document.getElementById("hrStatTotal");
     const strongEl = document.getElementById("hrStatStrong");
@@ -202,104 +155,298 @@ Key Requirements:
     }
   }
 
-  function loadHrJdTemplate(key) {
-    const jdInput = document.getElementById("hrJdInput");
-    if (jdInput && JD_TEMPLATES[key]) {
-      jdInput.value = JD_TEMPLATES[key];
-      document.querySelectorAll(".hr-tpl-btn").forEach(b => b.classList.remove("active"));
-      const active = document.querySelector(`.hr-tpl-btn[data-tpl="${key}"]`);
-      if (active) active.classList.add("active");
+  // ============================================================
+  // FILE TEXT EXTRACTION (PDF via pdf.js, DOCX via mammoth, TXT fallback)
+  // ============================================================
+  function extractFallbackPdfText(binary) {
+    const matches = binary.match(/\(([^()]{2,})\)/g);
+    if (matches && matches.length > 5) {
+      return matches.map(m => m.slice(1, -1)).join(" ");
     }
+    return binary.replace(/[^\x20-\x7E\n\r\t]/g, " ");
   }
 
-  function extractRawTextFromPdf(binary) {
-    let text = "";
-    const matches = binary.match(/\((.*?)\)/g);
-    if (matches) {
-      text = matches.map(m => m.slice(1, -1)).join(" ");
+  async function extractTextFromFile(file) {
+    const lowerName = file.name.toLowerCase();
+
+    // 1. PDF via PDF.js
+    if (lowerName.endsWith(".pdf") || file.type === "application/pdf") {
+      if (typeof window.pdfjsLib !== "undefined") {
+        try {
+          const arrayBuffer = await file.arrayBuffer();
+          const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          let fullText = "";
+          for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+            const page = await pdf.getPage(pageNum);
+            const content = await page.getTextContent();
+            const strings = content.items.map(item => item.str);
+            fullText += strings.join(" ") + "\n";
+          }
+          if (fullText.trim().length > 20) return fullText.trim();
+        } catch (err) {
+          console.warn("PDF.js parse fallback:", err);
+        }
+      }
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(extractFallbackPdfText(e.target.result || ""));
+        reader.onerror = () => resolve("");
+        reader.readAsBinaryString(file);
+      });
     }
-    return text.length > 40 ? text : binary;
-  }
 
-  function extractContactMetadata(text, fallbackName) {
-    const emailMatch = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
-    const phoneMatch = text.match(/(\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3,5}[-.\s]?\d{4,5}/);
-
-    activeCandidateEmail = emailMatch ? emailMatch[0] : `${fallbackName.toLowerCase().replace(/\s+/g, ".")}@candidate.in`;
-    activeCandidatePhone = phoneMatch ? phoneMatch[0] : "+91 98000 00000";
-
-    const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 2);
-    if (lines.length > 0 && lines[0].length < 36 && !lines[0].toLowerCase().includes("resume") && !lines[0].toLowerCase().includes("curriculum")) {
-      const cleaned = lines[0].replace(/[^a-zA-Z\s]/g, "").trim();
-      activeCandidateName = cleaned.length > 2 ? cleaned : fallbackName;
-    } else {
-      activeCandidateName = fallbackName;
+    // 2. DOCX via Mammoth.js
+    if (lowerName.endsWith(".docx")) {
+      if (typeof window.mammoth !== "undefined") {
+        try {
+          const arrayBuffer = await file.arrayBuffer();
+          const result = await window.mammoth.extractRawText({ arrayBuffer });
+          if (result && result.value && result.value.trim().length > 10) {
+            return result.value.trim();
+          }
+        } catch (err) {
+          console.warn("Mammoth DOCX parse fallback:", err);
+        }
+      }
     }
-  }
 
-  function handleHrResumeFile(file) {
-    if (!file) return;
-    const titleEl = document.getElementById("hrDropTitle");
-    const subEl = document.getElementById("hrDropSub");
-    if (titleEl) titleEl.textContent = `📄 ${file.name}`;
-    if (subEl) subEl.textContent = `${(file.size / 1024).toFixed(1)} KB • Ready for AI Screening`;
-
-    let cleanName = file.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ");
-    cleanName = cleanName.replace(/\b\w/g, l => l.toUpperCase());
-    activeCandidateName = cleanName;
-
-    const reader = new FileReader();
-    if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
+    // 3. TXT / DOC / Fallback text read
+    return new Promise((resolve) => {
+      const reader = new FileReader();
       reader.onload = (e) => {
-        activeResumeText = extractRawTextFromPdf(e.target.result);
-        extractContactMetadata(activeResumeText, cleanName);
-        showHrToast(`Loaded resume: ${file.name}`);
+        const raw = e.target.result || "";
+        resolve(raw.replace(/[^\x20-\x7E\n\r\t]/g, " "));
       };
-      reader.readAsBinaryString(file);
-    } else {
-      reader.onload = (e) => {
-        activeResumeText = e.target.result;
-        extractContactMetadata(activeResumeText, cleanName);
-        showHrToast(`Loaded resume: ${file.name}`);
-      };
+      reader.onerror = () => resolve("");
       reader.readAsText(file);
+    });
+  }
+
+  function extractContactMetadata(text, fallbackFileName) {
+    let cleanFallback = fallbackFileName
+      .replace(/\.[^/.]+$/, "")
+      .replace(/[-_]+/g, " ")
+      .replace(/\b(resume|cv|curriculum|vitae|profile|updated|final|202\d)\b/gi, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    cleanFallback = cleanFallback
+      ? cleanFallback.replace(/\b\w/g, l => l.toUpperCase())
+      : "Candidate";
+
+    const emailMatch = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+    const phoneMatch = text.match(/(\+?\d{1,3}[-.\s]?)?\(?\d{3,4}\)?[-.\s]?\d{3,5}[-.\s]?\d{4,5}/);
+
+    const email = emailMatch ? emailMatch[0] : "Not found in CV";
+    const phone = phoneMatch ? phoneMatch[0].trim() : "Not found in CV";
+
+    let name = cleanFallback;
+    const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 2 && l.length < 40);
+    if (lines.length > 0) {
+      const firstLine = lines[0];
+      const looksLikeName =
+        /^[A-Za-z][A-Za-z.\s'-]{2,32}$/.test(firstLine) &&
+        !/resume|curriculum|vitae|profile|summary|contact|email|phone|mobile/i.test(firstLine);
+      if (looksLikeName) {
+        name = firstLine;
+      }
+    }
+
+    return { name, email, phone };
+  }
+
+  // ============================================================
+  // 1. CUSTOM JD FILE UPLOAD HANDLER
+  // ============================================================
+  async function handleHrJdFile(file) {
+    if (!file) return;
+    const jdInput = document.getElementById("hrJdInput");
+    const profileInput = document.getElementById("hrJobProfileInput");
+    const jdChip = document.getElementById("hrJdChip");
+    const jdFileName = document.getElementById("hrJdFileName");
+    const jdFileSize = document.getElementById("hrJdFileSize");
+    const jdDropTitle = document.getElementById("hrJdDropTitle");
+
+    if (jdDropTitle) jdDropTitle.textContent = "Parsing Job Description...";
+    const extracted = await extractTextFromFile(file);
+
+    if (jdInput) jdInput.value = extracted;
+    if (jdFileName) jdFileName.textContent = file.name;
+    if (jdFileSize) jdFileSize.textContent = formatBytes(file.size);
+    if (jdChip) jdChip.classList.add("active");
+    if (jdDropTitle) jdDropTitle.textContent = "Upload Job Description (JD) File";
+
+    // Auto-suggest Job Profile from filename only if user hasn't typed one yet
+    if (profileInput && !profileInput.value.trim()) {
+      const suggested = file.name
+        .replace(/\.[^/.]+$/, "")
+        .replace(/[-_]+/g, " ")
+        .replace(/\b(jd|job description)\b/gi, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (suggested) {
+        profileInput.value = suggested.replace(/\b\w/g, l => l.toUpperCase());
+      }
+    }
+
+    showHrToast(`JD "${file.name}" loaded successfully.`);
+  }
+
+  // ============================================================
+  // 2. MULTI-CV QUEUE MANAGEMENT
+  // ============================================================
+  async function addCvsToQueue(fileList) {
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+
+    const dropTitle = document.getElementById("hrDropTitle");
+    if (dropTitle) dropTitle.textContent = `Parsing ${files.length} CV${files.length > 1 ? "s" : ""}...`;
+
+    let addedCount = 0;
+    for (const file of files) {
+      // Avoid exact duplicate filename in active queue
+      if (queuedCvs.some(item => item.fileName === file.name && item.fileSize === file.size)) {
+        continue;
+      }
+      const text = await extractTextFromFile(file);
+      const meta = extractContactMetadata(text, file.name);
+      queuedCvs.push({
+        id: "cv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        fileName: file.name,
+        fileSize: file.size,
+        text: text,
+        candidateName: meta.name,
+        email: meta.email,
+        phone: meta.phone,
+        status: text.trim().length > 20 ? "Parsed" : "Low Text"
+      });
+      addedCount++;
+    }
+
+    if (dropTitle) dropTitle.textContent = "Click or drag & drop multiple CVs here";
+    renderCvQueue();
+    if (addedCount > 0) {
+      showHrToast(`Added ${addedCount} CV${addedCount > 1 ? "s" : ""} to screening queue (${queuedCvs.length} total).`);
     }
   }
 
-  function runHrScreening() {
-    const jdInput = document.getElementById("hrJdInput");
-    const pasteInput = document.getElementById("hrResumePaste");
-    const jdText = jdInput ? jdInput.value.trim() : "";
+  function renderCvQueue() {
+    const listEl = document.getElementById("hrCvQueueList");
+    const headerEl = document.getElementById("hrCvQueueHeader");
+    const countEl = document.getElementById("hrCvQueueCount");
 
-    if (!jdText) {
-      showHrToast("Please enter or select a Job Description first.");
+    if (countEl) {
+      countEl.textContent = `${queuedCvs.length} CV${queuedCvs.length === 1 ? "" : "s"} Queued`;
+    }
+    if (headerEl) {
+      headerEl.style.display = queuedCvs.length > 0 ? "flex" : "none";
+    }
+    if (!listEl) return;
+
+    if (queuedCvs.length === 0) {
+      listEl.innerHTML = "";
       return;
     }
 
-    if (pasteInput && pasteInput.value.trim().length > 20) {
-      activeResumeText = pasteInput.value.trim();
-      extractContactMetadata(activeResumeText, "Candidate Profile");
-    }
+    listEl.innerHTML = queuedCvs.map(item => `
+      <div class="hr-cv-item">
+        <div class="hr-cv-item-info">
+          <span style="color:var(--teal); font-weight:800;">📄</span>
+          <span class="hr-cv-filename" title="${escapeHtml(item.fileName)}">${escapeHtml(item.fileName)}</span>
+          <span class="file-size-badge">${formatBytes(item.fileSize)}</span>
+        </div>
+        <button type="button" class="hr-cv-remove" data-cv-id="${item.id}" title="Remove CV">&times;</button>
+      </div>
+    `).join("");
 
-    if (!activeResumeText) {
-      showHrToast("Please upload a resume file or paste resume text to screen.");
-      return;
-    }
+    listEl.querySelectorAll(".hr-cv-remove").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-cv-id");
+        queuedCvs = queuedCvs.filter(c => c.id !== id);
+        renderCvQueue();
+      });
+    });
+  }
 
+  // ============================================================
+  // 3. DYNAMIC SKILL & KEYWORD EXTRACTION ENGINE
+  // ============================================================
+  function extractTargetKeywords(jdText, jobProfile) {
+    const combined = `${jobProfile}\n${jdText}`;
     const escapeReg = (s) => s.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&");
 
-    const jdSkills = SKILLS_MASTER.filter(skill =>
-      new RegExp(`\\b${escapeReg(skill)}\\b`, "i").test(jdText)
-    );
-    const resumeSkills = SKILLS_MASTER.filter(skill =>
-      new RegExp(`\\b${escapeReg(skill)}\\b`, "i").test(activeResumeText)
+    // 1. Known master skills present in JD
+    const matchedMaster = SKILLS_MASTER.filter(skill =>
+      new RegExp(`(^|[^a-zA-Z0-9])${escapeReg(skill)}([^a-zA-Z0-9]|$)`, "i").test(combined)
     );
 
-    const matchedSkills = jdSkills.filter(s => resumeSkills.includes(s));
-    const missingSkills = jdSkills.filter(s => !resumeSkills.includes(s));
+    // 2. Dynamic technical acronyms & domain keywords from custom JD (for any industry)
+    const dynamicTerms = new Set();
+    const acronymMatches = combined.match(/\b[A-Z][A-Z0-9/#&+-]{1,10}\b/g) || [];
+    acronymMatches.forEach(tok => {
+      const lower = tok.toLowerCase();
+      if (!STOPWORDS.has(lower) && tok.length >= 2 && !/^\d+$/.test(tok)) {
+        dynamicTerms.add(tok);
+      }
+    });
 
-    const skillRatio = jdSkills.length > 0 ? (matchedSkills.length / jdSkills.length) * 100 : 75;
-    const score = Math.min(98, Math.max(35, Math.round(skillRatio * 0.85 + (matchedSkills.length >= 3 ? 14 : 6))));
+    // High-frequency meaningful domain words from JD
+    const wordFreq = {};
+    const words = combined.match(/\b[A-Za-z][A-Za-z0-9+#.-]{2,}\b/g) || [];
+    words.forEach(w => {
+      const lower = w.toLowerCase();
+      if (!STOPWORDS.has(lower) && !/^\d+$/.test(lower)) {
+        wordFreq[lower] = (wordFreq[lower] || 0) + 1;
+      }
+    });
+
+    const topDynamicWords = Object.entries(wordFreq)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 14)
+      .map(([w]) => w.charAt(0).toUpperCase() + w.slice(1));
+
+    // Merge master skills + dynamic terms (case-insensitive dedup)
+    const finalTerms = [];
+    const seen = new Set();
+    [...matchedMaster, ...Array.from(dynamicTerms), ...topDynamicWords].forEach(term => {
+      const key = term.toLowerCase();
+      if (!seen.has(key) && finalTerms.length < 22) {
+        seen.add(key);
+        finalTerms.push(term);
+      }
+    });
+
+    return finalTerms;
+  }
+
+  function evaluateSingleResume(resumeText, candidateMeta, targetTerms, jdText, jobProfile, fileName) {
+    const escapeReg = (s) => s.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&");
+
+    const matchedSkills = [];
+    const missingSkills = [];
+
+    targetTerms.forEach(term => {
+      const rx = new RegExp(`(^|[^a-zA-Z0-9])${escapeReg(term)}([^a-zA-Z0-9]|$)`, "i");
+      if (rx.test(resumeText)) {
+        matchedSkills.push(term);
+      } else {
+        missingSkills.push(term);
+      }
+    });
+
+    // Secondary general vocabulary overlap for nuance
+    const jdWords = new Set(
+      (jdText.toLowerCase().match(/\b[a-z]{4,}\b/g) || []).filter(w => !STOPWORDS.has(w))
+    );
+    const cvWords = new Set(
+      (resumeText.toLowerCase().match(/\b[a-z]{4,}\b/g) || []).filter(w => !STOPWORDS.has(w))
+    );
+    let overlapCount = 0;
+    jdWords.forEach(w => { if (cvWords.has(w)) overlapCount++; });
+    const lexicalOverlap = jdWords.size > 0 ? (overlapCount / Math.min(jdWords.size, 60)) * 100 : 50;
+
+    const skillRatio = targetTerms.length > 0 ? (matchedSkills.length / targetTerms.length) * 100 : lexicalOverlap;
+    const rawScore = skillRatio * 0.78 + Math.min(100, lexicalOverlap) * 0.22;
+    const score = Math.min(99, Math.max(15, Math.round(rawScore)));
 
     let recommendation = "Shortlisted";
     let recClass = "hr-rec-moderate";
@@ -311,47 +458,109 @@ Key Requirements:
       recClass = "hr-rec-low";
     }
 
-    const roleLine = jdText.split(/\r?\n/)[0].replace(/^Role:\s*/i, "").slice(0, 42);
-
-    renderHrResult({
+    return {
+      id: "cand_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      name: candidateMeta.name,
+      email: candidateMeta.email,
+      phone: candidateMeta.phone,
+      role: jobProfile,
+      fileName: fileName,
       score,
       recommendation,
       recClass,
-      name: activeCandidateName || "Evaluated Candidate",
-      email: activeCandidateEmail || "not-extracted@candidate.in",
-      phone: activeCandidatePhone || "Not extracted",
-      role: roleLine || "Enterprise Role",
-      matchedSkills: matchedSkills.length ? matchedSkills : resumeSkills.slice(0, 6),
-      missingSkills
-    });
-
-    const existingIdx = hrCandidates.findIndex(c => c.email === activeCandidateEmail);
-    const record = {
-      id: Date.now(),
-      name: activeCandidateName || "Evaluated Candidate",
-      email: activeCandidateEmail || "not-extracted@candidate.in",
-      phone: activeCandidatePhone || "Not extracted",
-      role: roleLine || "Enterprise Role",
-      score,
-      recommendation,
       matchedSkills,
       missingSkills
     };
+  }
 
-    if (existingIdx >= 0) {
-      hrCandidates[existingIdx] = record;
-    } else {
-      hrCandidates.unshift(record);
+  function runBatchScreening() {
+    const profileInput = document.getElementById("hrJobProfileInput");
+    const jdInput = document.getElementById("hrJdInput");
+    const pasteInput = document.getElementById("hrResumePaste");
+
+    const jobProfile = profileInput ? profileInput.value.trim() : "";
+    const jdText = jdInput ? jdInput.value.trim() : "";
+    const pastedResume = pasteInput ? pasteInput.value.trim() : "";
+
+    if (!jobProfile) {
+      showHrToast("Please mention the Job Profile / Position Title first.");
+      profileInput?.focus();
+      return;
+    }
+
+    if (!jdText || jdText.length < 15) {
+      showHrToast("Please upload a Job Description file or paste the JD text.");
+      jdInput?.focus();
+      return;
+    }
+
+    const batchItems = [...queuedCvs];
+    if (pastedResume.length > 20) {
+      const meta = extractContactMetadata(pastedResume, "Pasted Resume");
+      batchItems.push({
+        id: "paste_" + Date.now(),
+        fileName: "Pasted Text",
+        text: pastedResume,
+        candidateName: meta.name,
+        email: meta.email,
+        phone: meta.phone
+      });
+    }
+
+    if (batchItems.length === 0) {
+      showHrToast("Please upload one or more Candidate CVs (or paste resume text).");
+      return;
+    }
+
+    const targetTerms = extractTargetKeywords(jdText, jobProfile);
+    const newlyScreened = [];
+
+    batchItems.forEach(item => {
+      const result = evaluateSingleResume(
+        item.text,
+        { name: item.candidateName, email: item.email, phone: item.phone },
+        targetTerms,
+        jdText,
+        jobProfile,
+        item.fileName
+      );
+      newlyScreened.push(result);
+
+      // Update existing candidate for same file+profile or append new
+      const existingIdx = hrCandidates.findIndex(
+        c => c.fileName === result.fileName && c.role.toLowerCase() === result.role.toLowerCase()
+      );
+      if (existingIdx >= 0) {
+        hrCandidates[existingIdx] = result;
+      } else {
+        hrCandidates.push(result);
+      }
+    });
+
+    // Sort entire pipeline descending by Match Score
+    hrCandidates.sort((a, b) => b.score - a.score);
+    newlyScreened.sort((a, b) => b.score - a.score);
+
+    // Clear queue & paste box after screening
+    queuedCvs = [];
+    renderCvQueue();
+    if (pasteInput) pasteInput.value = "";
+    const fileInput = document.getElementById("hrResumeFileInput");
+    if (fileInput) fileInput.value = "";
+
+    // Show top candidate from this batch in detail viewer
+    if (newlyScreened.length > 0) {
+      renderHrResult(newlyScreened[0]);
     }
 
     renderHrLeaderboard();
     updateHrStats();
-    showHrToast(`Screening complete: ${score}% (${recommendation})`);
+    showHrToast(`Batch screening complete: ${newlyScreened.length} CV${newlyScreened.length > 1 ? "s" : ""} evaluated for "${jobProfile}".`);
   }
 
   function renderHrResult(data) {
     const area = document.getElementById("hrResultArea");
-    if (!area) return;
+    if (!area || !data) return;
 
     const radius = 64;
     const circumference = 2 * Math.PI * radius;
@@ -384,24 +593,24 @@ Key Requirements:
           </div>
 
           <div class="hr-cand-meta">
-            <span class="hr-rec-badge ${data.recClass}">${data.recommendation}</span>
-            <h4>${data.name}</h4>
-            <p class="hr-cand-sub">${data.role}</p>
+            <span class="hr-rec-badge ${data.recClass}">${escapeHtml(data.recommendation)}</span>
+            <h4>${escapeHtml(data.name)}</h4>
+            <p class="hr-cand-sub">Job Profile: <strong style="color:#ffffff;">${escapeHtml(data.role)}</strong> &nbsp;•&nbsp; Source: ${escapeHtml(data.fileName)}</p>
             <div class="hr-contact-pills">
-              <span>✉ ${data.email}</span>
-              <span>📞 ${data.phone}</span>
+              <span>✉ ${escapeHtml(data.email)}</span>
+              <span>📞 ${escapeHtml(data.phone)}</span>
             </div>
           </div>
         </div>
 
         <div class="hr-matrix-box">
           <div class="hr-matrix-header">
-            <span>SKILL EVALUATION MATRIX</span>
+            <span>JD SKILL &amp; KEYWORD EVALUATION MATRIX</span>
             <span>${data.matchedSkills.length} Matched • ${data.missingSkills.length} Gaps</span>
           </div>
           <div class="hr-chips-wrap">
-            ${data.matchedSkills.map(s => `<span class="hr-chip-match">✓ ${s}</span>`).join("")}
-            ${data.missingSkills.map(s => `<span class="hr-chip-miss">✕ ${s}</span>`).join("")}
+            ${data.matchedSkills.map(s => `<span class="hr-chip-match">✓ ${escapeHtml(s)}</span>`).join("")}
+            ${data.missingSkills.map(s => `<span class="hr-chip-miss">✕ ${escapeHtml(s)}</span>`).join("")}
           </div>
         </div>
       </div>
@@ -419,40 +628,79 @@ Key Requirements:
       c.name.toLowerCase().includes(q) ||
       c.email.toLowerCase().includes(q) ||
       (c.role || "").toLowerCase().includes(q) ||
+      (c.fileName || "").toLowerCase().includes(q) ||
       c.recommendation.toLowerCase().includes(q)
     );
 
     if (!filtered.length) {
-      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-dim);">No matching candidates found.</td></tr>`;
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="7" style="text-align:center; padding:32px 16px; color:var(--text-dim);">
+            ${hrCandidates.length === 0
+              ? "No CVs screened yet. Enter a Job Profile, upload a JD, attach one or more CVs, and click <strong>Run AI Batch Screening</strong>."
+              : "No candidates match your filter query."}
+          </td>
+        </tr>`;
       return;
     }
 
-    tbody.innerHTML = filtered.map(c => {
+    tbody.innerHTML = filtered.map((c, index) => {
       const cls = c.score >= 85 ? "hr-rec-strong" : (c.score >= 65 ? "hr-rec-moderate" : "hr-rec-low");
       return `
-        <tr>
+        <tr class="hr-cand-row" data-cand-id="${c.id}">
+          <td><span class="hr-rank-badge">#${index + 1}</span></td>
           <td>
             <div class="hr-cand-cell">
-              <div class="hr-avatar">${c.name.charAt(0).toUpperCase()}</div>
+              <div class="hr-avatar">${escapeHtml(c.name.charAt(0).toUpperCase())}</div>
               <div>
-                <div style="font-weight:700; color:#fff;">${c.name}</div>
-                <div style="font-size:0.8rem; color:var(--text-dim);">${c.email}</div>
+                <div style="font-weight:700; color:#fff;">${escapeHtml(c.name)}</div>
+                <div style="font-size:0.78rem; color:var(--text-dim);">${escapeHtml(c.email)}</div>
               </div>
             </div>
           </td>
-          <td style="color:var(--text-secondary); font-size:0.88rem;">${c.role || "General"}</td>
+          <td style="color:var(--text-primary); font-size:0.86rem; font-weight:600;">${escapeHtml(c.role)}</td>
           <td><span class="hr-rec-badge ${cls}">${c.score}%</span></td>
-          <td><span style="font-size:0.86rem; font-weight:600; color:#fff;">${c.recommendation}</span></td>
-          <td style="font-size:0.82rem; color:var(--text-secondary);">${(c.matchedSkills || []).slice(0, 4).join(", ")}${(c.matchedSkills || []).length > 4 ? "..." : ""}</td>
+          <td><span style="font-size:0.84rem; font-weight:600; color:#fff;">${escapeHtml(c.recommendation)}</span></td>
+          <td style="font-size:0.8rem; color:var(--text-secondary);">${escapeHtml((c.matchedSkills || []).slice(0, 4).join(", "))}${(c.matchedSkills || []).length > 4 ? "..." : ""}</td>
+          <td>
+            <button type="button" class="hr-tpl-btn hr-inspect-btn" data-cand-id="${c.id}" style="padding:5px 10px; font-size:0.74rem;">Inspect</button>
+          </td>
         </tr>
       `;
     }).join("");
+
+    tbody.querySelectorAll(".hr-cand-row").forEach(row => {
+      row.addEventListener("click", () => {
+        const id = row.getAttribute("data-cand-id");
+        const cand = hrCandidates.find(c => c.id === id);
+        if (cand) {
+          renderHrResult(cand);
+          document.getElementById("hrResultArea")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    });
   }
 
   function exportHrCsv() {
-    let csv = "ID,Name,Email,Phone,Target Role,Match Score,Recommendation,Matched Skills,Missing Skills\n";
-    hrCandidates.forEach(c => {
-      csv += `"${c.id}","${c.name}","${c.email}","${c.phone}","${c.role || ""}","${c.score}%","${c.recommendation}","${(c.matchedSkills || []).join("; ")}","${(c.missingSkills || []).join("; ")}"\n`;
+    if (!hrCandidates.length) {
+      showHrToast("No screened candidates to export yet.");
+      return;
+    }
+    let csv = "Rank,Candidate Name,Email,Phone,Job Profile,Match Score,Recommendation,Matched Skills,Missing Skills,Source File\n";
+    hrCandidates.forEach((c, idx) => {
+      const esc = (v) => `"${String(v || "").replace(/"/g, '""')}"`;
+      csv += [
+        idx + 1,
+        esc(c.name),
+        esc(c.email),
+        esc(c.phone),
+        esc(c.role),
+        esc(c.score + "%"),
+        esc(c.recommendation),
+        esc((c.matchedSkills || []).join("; ")),
+        esc((c.missingSkills || []).join("; ")),
+        esc(c.fileName)
+      ].join(",") + "\n";
     });
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
@@ -463,9 +711,12 @@ Key Requirements:
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showHrToast("Exported HR candidate pipeline to CSV.");
+    showHrToast(`Exported ${hrCandidates.length} ranked candidate(s) to CSV.`);
   }
 
+  // ============================================================
+  // INITIALIZE PORTAL EVENTS
+  // ============================================================
   document.addEventListener("DOMContentLoaded", () => {
     const authModal = document.getElementById("hrAuthModal");
     const openAuthBtn = document.getElementById("openHrAuthBtn");
@@ -536,7 +787,6 @@ Key Requirements:
       authForm.reset();
       closeAuth();
       updatePortalVisibility();
-      loadHrJdTemplate("sap_cm");
       showHrToast(`Welcome, ${email} — ProCXel-Screener Unlocked`);
     });
 
@@ -546,38 +796,89 @@ Key Requirements:
       showHrToast("HR Session locked securely.");
     });
 
-    document.querySelectorAll(".hr-tpl-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        loadHrJdTemplate(btn.getAttribute("data-tpl"));
-      });
-    });
+    // JD Upload Dropzone
+    const jdDropzone = document.getElementById("hrJdDropzone");
+    const jdFileInput = document.getElementById("hrJdFileInput");
+    const jdRemoveBtn = document.getElementById("hrJdRemoveBtn");
+    const clearJdBtn = document.getElementById("hrClearJdBtn");
 
-    const dropzone = document.getElementById("hrResumeDropzone");
-    const fileInput = document.getElementById("hrResumeFileInput");
-    if (dropzone && fileInput) {
-      dropzone.addEventListener("click", () => fileInput.click());
-      fileInput.addEventListener("change", (e) => {
-        if (e.target.files.length) handleHrResumeFile(e.target.files[0]);
+    if (jdDropzone && jdFileInput) {
+      jdDropzone.addEventListener("click", () => jdFileInput.click());
+      jdFileInput.addEventListener("change", (e) => {
+        if (e.target.files.length) handleHrJdFile(e.target.files[0]);
       });
-      dropzone.addEventListener("dragover", (e) => {
+      jdDropzone.addEventListener("dragover", (e) => {
         e.preventDefault();
-        dropzone.classList.add("dragover");
+        jdDropzone.classList.add("dragover");
       });
-      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
-      dropzone.addEventListener("drop", (e) => {
+      jdDropzone.addEventListener("dragleave", () => jdDropzone.classList.remove("dragover"));
+      jdDropzone.addEventListener("drop", (e) => {
         e.preventDefault();
-        dropzone.classList.remove("dragover");
-        if (e.dataTransfer.files.length) handleHrResumeFile(e.dataTransfer.files[0]);
+        jdDropzone.classList.remove("dragover");
+        if (e.dataTransfer.files.length) handleHrJdFile(e.dataTransfer.files[0]);
       });
     }
 
-    document.getElementById("hrRunScreenBtn")?.addEventListener("click", runHrScreening);
+    function clearJdFields() {
+      if (jdFileInput) jdFileInput.value = "";
+      document.getElementById("hrJdChip")?.classList.remove("active");
+      const jdInput = document.getElementById("hrJdInput");
+      if (jdInput) jdInput.value = "";
+      const profInput = document.getElementById("hrJobProfileInput");
+      if (profInput) profInput.value = "";
+    }
+
+    jdRemoveBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (jdFileInput) jdFileInput.value = "";
+      document.getElementById("hrJdChip")?.classList.remove("active");
+    });
+
+    clearJdBtn?.addEventListener("click", () => {
+      clearJdFields();
+      showHrToast("Cleared Job Profile and JD.");
+    });
+
+    // Multi-CV Dropzone
+    const cvDropzone = document.getElementById("hrResumeDropzone");
+    const cvFileInput = document.getElementById("hrResumeFileInput");
+    if (cvDropzone && cvFileInput) {
+      cvDropzone.addEventListener("click", () => cvFileInput.click());
+      cvFileInput.addEventListener("change", (e) => {
+        if (e.target.files.length) addCvsToQueue(e.target.files);
+      });
+      cvDropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        cvDropzone.classList.add("dragover");
+      });
+      cvDropzone.addEventListener("dragleave", () => cvDropzone.classList.remove("dragover"));
+      cvDropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        cvDropzone.classList.remove("dragover");
+        if (e.dataTransfer.files.length) addCvsToQueue(e.dataTransfer.files);
+      });
+    }
+
+    document.getElementById("hrClearQueueBtn")?.addEventListener("click", () => {
+      queuedCvs = [];
+      if (cvFileInput) cvFileInput.value = "";
+      renderCvQueue();
+      showHrToast("Cleared queued CVs.");
+    });
+
+    document.getElementById("hrClearPipelineBtn")?.addEventListener("click", () => {
+      hrCandidates = [];
+      const area = document.getElementById("hrResultArea");
+      if (area) area.innerHTML = "";
+      renderHrLeaderboard();
+      updateHrStats();
+      showHrToast("Candidate shortlist reset.");
+    });
+
+    document.getElementById("hrRunScreenBtn")?.addEventListener("click", runBatchScreening);
     document.getElementById("hrExportCsvBtn")?.addEventListener("click", exportHrCsv);
     document.getElementById("hrSearchFilter")?.addEventListener("input", renderHrLeaderboard);
 
     updatePortalVisibility();
-    if (getActiveSession()) {
-      loadHrJdTemplate("sap_cm");
-    }
   });
 })();

@@ -326,55 +326,79 @@
             <!-- Live HR Stats -->
             <div class="hr-stats-row">
               <div class="hr-stat-box">
-                <span>Screened Candidates</span>
-                <strong id="hrStatTotal">3</strong>
+                <span>Screened CVs</span>
+                <strong id="hrStatTotal">0</strong>
               </div>
               <div class="hr-stat-box">
                 <span>Strong Fit (≥ 85%)</span>
-                <strong id="hrStatStrong" style="color:var(--green);">2</strong>
+                <strong id="hrStatStrong" style="color:var(--green);">0</strong>
               </div>
               <div class="hr-stat-box">
                 <span>Average Match Score</span>
-                <strong id="hrStatAvg" style="color:var(--teal);">86%</strong>
+                <strong id="hrStatAvg" style="color:var(--teal);">0%</strong>
               </div>
             </div>
 
-            <!-- Workbench: JD Input & Resume Dropzone -->
+            <!-- Workbench: Custom Job Profile & JD Upload + Multi-CV Upload -->
             <div class="hr-workbench-grid">
-              <!-- Left: Job Description Panel -->
+              <!-- Left: Job Profile & JD Upload Panel -->
               <div class="hr-panel">
                 <div class="hr-panel-title">
-                  <span>1. Target Job Description (JD)</span>
-                  <span style="font-size:0.75rem; color:var(--teal);">Quick Templates</span>
+                  <span>1. Job Profile &amp; Target JD</span>
+                  <button type="button" class="hr-tpl-btn" id="hrClearJdBtn" style="font-size:0.74rem;">Clear JD</button>
                 </div>
-                <div class="hr-tpl-bar">
-                  <button type="button" class="hr-tpl-btn active" data-tpl="sap_cm">SAP Convergent Mediation</button>
-                  <button type="button" class="hr-tpl-btn" data-tpl="sap_abap">SAP ABAP / BRIM</button>
-                  <button type="button" class="hr-tpl-btn" data-tpl="sap_bods">SAP BODS + EMIGALL</button>
-                  <button type="button" class="hr-tpl-btn" data-tpl="sap_brim">SAP BRIM End-to-End</button>
-                  <button type="button" class="hr-tpl-btn" data-tpl="fullstack">Full-Stack Cloud</button>
-                  <button type="button" class="hr-tpl-btn" data-tpl="ai_ml">AI / ML</button>
+
+                <div class="form-group" style="margin-bottom:14px;">
+                  <label for="hrJobProfileInput" style="font-size:0.84rem; margin-bottom:6px;">Job Profile / Position Title *</label>
+                  <input type="text" id="hrJobProfileInput" class="form-control" style="padding:11px 14px; font-size:0.9rem;" placeholder="e.g. Senior SAP S/4HANA FICO Consultant">
                 </div>
-                <textarea id="hrJdInput" class="hr-textarea" placeholder="Paste target Job Description or select a template above..."></textarea>
+
+                <div class="upload-dropzone" id="hrJdDropzone" style="padding:16px 14px; margin-bottom:12px;">
+                  <input type="file" id="hrJdFileInput" accept=".pdf,.docx,.doc,.txt" style="display:none;">
+                  <div class="upload-icon" style="width:34px; height:34px; font-size:1.1rem; margin-bottom:6px;">📋</div>
+                  <div class="upload-text" id="hrJdDropTitle" style="font-size:0.86rem;">Upload Job Description (JD) File</div>
+                  <div class="upload-subtext" id="hrJdDropSub">Click or drag &amp; drop PDF, DOCX, or TXT</div>
+                </div>
+
+                <div class="file-preview-chip" id="hrJdChip" style="margin-bottom:12px; margin-top:0;">
+                  <div class="file-preview-info">
+                    <span>✓</span>
+                    <span id="hrJdFileName">jd.pdf</span>
+                    <span class="file-size-badge" id="hrJdFileSize">0 KB</span>
+                  </div>
+                  <button type="button" class="file-remove-btn" id="hrJdRemoveBtn" title="Remove JD file">&times;</button>
+                </div>
+
+                <textarea id="hrJdInput" class="hr-textarea" style="min-height:140px;" placeholder="Uploaded JD text will appear here automatically — or paste your Job Description directly..."></textarea>
               </div>
 
-              <!-- Right: Candidate Resume Upload -->
+              <!-- Right: Multi-CV Upload Panel -->
               <div class="hr-panel" style="display:flex; flex-direction:column; justify-content:space-between;">
                 <div>
                   <div class="hr-panel-title">
-                    <span>2. Candidate Resume Input</span>
-                    <span style="font-size:0.75rem; color:var(--pink);">PDF / TXT / Paste</span>
+                    <span>2. Upload Multiple Candidate CVs</span>
+                    <span id="hrCvQueueCount" style="font-size:0.76rem; color:var(--pink); font-weight:800;">0 CVs Queued</span>
                   </div>
-                  <div class="upload-dropzone" id="hrResumeDropzone" style="padding:22px 16px; margin-bottom:14px;">
-                    <input type="file" id="hrResumeFileInput" accept=".pdf,.txt,.doc,.docx" style="display:none;">
-                    <div class="upload-icon" style="width:38px; height:38px; font-size:1.2rem;">📄</div>
-                    <div class="upload-text" id="hrDropTitle" style="font-size:0.9rem;">Click or drag &amp; drop candidate resume</div>
-                    <div class="upload-subtext" id="hrDropSub">Supports PDF, DOCX, or TXT files</div>
+
+                  <div class="upload-dropzone" id="hrResumeDropzone" style="padding:22px 16px; margin-bottom:12px;">
+                    <input type="file" id="hrResumeFileInput" accept=".pdf,.docx,.doc,.txt" multiple style="display:none;">
+                    <div class="upload-icon" style="width:38px; height:38px; font-size:1.2rem;">📂</div>
+                    <div class="upload-text" id="hrDropTitle" style="font-size:0.9rem;">Click or drag &amp; drop multiple CVs here</div>
+                    <div class="upload-subtext" id="hrDropSub">Select 1 or many resumes at once (PDF, DOCX, TXT)</div>
                   </div>
-                  <textarea id="hrResumePaste" class="hr-textarea" style="min-height:92px;" placeholder="Or paste candidate resume text directly here for instant screening..."></textarea>
+
+                  <!-- Queued CVs List -->
+                  <div class="hr-cv-queue-header" id="hrCvQueueHeader" style="display:none;">
+                    <span style="font-size:0.78rem; color:var(--text-secondary); font-weight:700;">UPLOADED CV QUEUE</span>
+                    <button type="button" class="hr-tpl-btn" id="hrClearQueueBtn" style="padding:3px 10px; font-size:0.72rem; color:#ff80ab; border-color:rgba(230,57,115,0.4);">Clear All</button>
+                  </div>
+                  <div class="hr-cv-queue-list" id="hrCvQueueList"></div>
+
+                  <textarea id="hrResumePaste" class="hr-textarea" style="min-height:76px; margin-top:10px;" placeholder="Optional: Or paste a single resume text directly here..."></textarea>
                 </div>
+
                 <button type="button" class="btn btn-primary" id="hrRunScreenBtn" style="width:100%; margin-top:16px;">
-                  ⚡ Run AI Candidate Screening
+                  ⚡ Run AI Batch Screening
                 </button>
               </div>
             </div>
@@ -385,18 +409,23 @@
             <!-- Screened Candidates Leaderboard -->
             <div class="hr-panel">
               <div class="hr-panel-title" style="flex-wrap:wrap; gap:12px;">
-                <span>3. Internal Candidate Pipeline &amp; Leaderboard</span>
-                <input type="text" id="hrSearchFilter" class="form-control" style="max-width:280px; padding:8px 14px; font-size:0.85rem;" placeholder="Filter by name, role, status...">
+                <span>3. Ranked Candidate Shortlist <small style="font-weight:500; color:var(--text-dim); font-size:0.8rem;">(Click any row to inspect details)</small></span>
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                  <input type="text" id="hrSearchFilter" class="form-control" style="max-width:240px; padding:8px 14px; font-size:0.85rem;" placeholder="Filter by name, profile, status...">
+                  <button type="button" class="hr-tpl-btn" id="hrClearPipelineBtn" style="padding:8px 12px; color:#ff80ab; border-color:rgba(230,57,115,0.35);">Reset List</button>
+                </div>
               </div>
               <div class="hr-table-wrap">
                 <table class="hr-table">
                   <thead>
                     <tr>
+                      <th>Rank</th>
                       <th>Candidate</th>
-                      <th>Target Role</th>
+                      <th>Job Profile</th>
                       <th>Match</th>
                       <th>Status</th>
                       <th>Verified Skills</th>
+                      <th>Action</th>
                     </tr>
                   </thead>
                   <tbody id="hrLeaderboardTbody"></tbody>
@@ -515,6 +544,8 @@
   </div>
   <div class="hr-toast-container" id="hrToastContainer"></div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
   <script src="script.js"></script>
   <script src="hr-screener.js"></script>
 
