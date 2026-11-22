@@ -1,10 +1,9 @@
 /**
- * ProCXel-Screener Enterprise ATS — Internal HR Portal Engine (Batch Multi-CV & Custom JD)
+ * ProCXel-Screener Enterprise ATS — Internal HR Portal Engine (Full Multi-CV Batch Reader & Scorer)
  * Restricted to Authorized ProwessBridge Tech & ProCXel HR Personnel
  */
 
 (function () {
-  // Configure PDF.js worker if available
   if (typeof window.pdfjsLib !== "undefined") {
     window.pdfjsLib.GlobalWorkerOptions.workerSrc =
       "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -15,7 +14,6 @@
   const ALLOWED_DOMAINS = ["@procxel.com", "@prowessbridgetech.com"];
   const SESSION_KEY = "procxel_hr_auth_session_v1";
 
-  // Broad cross-industry skill dictionary + dynamic JD keyword extraction
   const SKILLS_MASTER = [
     // SAP & Enterprise ERP
     "SAP S/4HANA", "S/4HANA", "SAP BRIM", "BRIM", "SAP Convergent Mediation", "Convergent Mediation",
@@ -57,7 +55,8 @@
   ]);
 
   let hrCandidates = [];
-  let queuedCvs = []; // Array of { id, fileName, fileSize, text, candidateName, email, phone, status }
+  let queuedCvs = []; // { id, fileName, fileSize, text, candidateName, email, phone, charCount, status }
+  let activeParsingCount = 0;
 
   async function hashPasscode(str) {
     if (window.crypto && window.crypto.subtle) {
@@ -105,6 +104,13 @@
       .replace(/"/g, "&quot;");
   }
 
+  function withTimeout(promise, ms) {
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => setTimeout(() => reject(new Error("Parse timeout")), ms))
+    ]);
+  }
+
   function showHrToast(message) {
     const container = document.getElementById("hrToastContainer");
     if (!container) return;
@@ -116,7 +122,21 @@
       toast.style.opacity = "0";
       toast.style.transform = "translateY(12px)";
       setTimeout(() => toast.remove(), 300);
-    }, 3400);
+    }, 3600);
+  }
+
+  function updateRunButtonState() {
+    const btn = document.getElementById("hrRunScreenBtn");
+    if (!btn) return;
+    if (activeParsingCount > 0) {
+      btn.disabled = true;
+      btn.textContent = `⏳ Reading uploaded CVs (${queuedCvs.length} ready)...`;
+    } else {
+      btn.disabled = false;
+      btn.textContent = queuedCvs.length > 1
+        ? `⚡ Run AI Batch Screening (${queuedCvs.length} CVs)`
+        : "⚡ Run AI Batch Screening";
+    }
   }
 
   function updatePortalVisibility() {
@@ -156,74 +176,78 @@
   }
 
   // ============================================================
-  // FILE TEXT EXTRACTION (PDF via pdf.js, DOCX via mammoth, TXT fallback)
+  // RESILIENT FILE TEXT EXTRACTION (PDF.js + Mammoth + Fallback)
   // ============================================================
   function extractFallbackPdfText(binary) {
     const matches = binary.match(/\(([^()]{2,})\)/g);
     if (matches && matches.length > 5) {
       return matches.map(m => m.slice(1, -1)).join(" ");
     }
-    return binary.replace(/[^\x20-\x7E\n\r\t]/g, " ");
+    return binary.replace(/[^\x20-\x7E\n\r\t]/g, " ").replace(/\s+/g, " ");
   }
 
-  async function extractTextFromFile(file) {
-    const lowerName = file.name.toLowerCase();
-
-    // 1. PDF via PDF.js
-    if (lowerName.endsWith(".pdf") || file.type === "application/pdf") {
-      if (typeof window.pdfjsLib !== "undefined") {
-        try {
-          const arrayBuffer = await file.arrayBuffer();
-          const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-          let fullText = "";
-          for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-            const page = await pdf.getPage(pageNum);
-            const content = await page.getTextContent();
-            const strings = content.items.map(item => item.str);
-            fullText += strings.join(" ") + "\n";
-          }
-          if (fullText.trim().length > 20) return fullText.trim();
-        } catch (err) {
-          console.warn("PDF.js parse fallback:", err);
-        }
-      }
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => resolve(extractFallbackPdfText(e.target.result || ""));
-        reader.onerror = () => resolve("");
-        reader.readAsBinaryString(file);
-      });
-    }
-
-    // 2. DOCX via Mammoth.js
-    if (lowerName.endsWith(".docx")) {
-      if (typeof window.mammoth !== "undefined") {
-        try {
-          const arrayBuffer = await file.arrayBuffer();
-          const result = await window.mammoth.extractRawText({ arrayBuffer });
-          if (result && result.value && result.value.trim().length > 10) {
-            return result.value.trim();
-          }
-        } catch (err) {
-          console.warn("Mammoth DOCX parse fallback:", err);
-        }
-      }
-    }
-
-    // 3. TXT / DOC / Fallback text read
+  function readFileFallbackText(file, isBinary) {
     return new Promise((resolve) => {
       const reader = new FileReader();
       reader.onload = (e) => {
         const raw = e.target.result || "";
-        resolve(raw.replace(/[^\x20-\x7E\n\r\t]/g, " "));
+        resolve(isBinary ? extractFallbackPdfText(raw) : raw.replace(/[^\x20-\x7E\n\r\t]/g, " "));
       };
       reader.onerror = () => resolve("");
-      reader.readAsText(file);
+      if (isBinary) {
+        reader.readAsBinaryString(file);
+      } else {
+        reader.readAsText(file);
+      }
     });
   }
 
+  async function extractTextFromFile(file) {
+    const lowerName = (file.name || "").toLowerCase();
+
+    // 1. PDF via PDF.js with 6s timeout + fallback
+    if (lowerName.endsWith(".pdf") || file.type === "application/pdf") {
+      if (typeof window.pdfjsLib !== "undefined") {
+        try {
+          const arrayBuffer = await file.arrayBuffer();
+          const loadingTask = window.pdfjsLib.getDocument({ data: arrayBuffer });
+          const pdf = await withTimeout(loadingTask.promise, 6000);
+          let fullText = "";
+          for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+            const page = await pdf.getPage(pageNum);
+            const content = await page.getTextContent();
+            const strings = content.items.map(item => item.str || "");
+            fullText += strings.join(" ") + "\n";
+          }
+          if (fullText.trim().length > 15) return fullText.trim();
+        } catch (err) {
+          console.warn(`PDF.js fallback for ${file.name}:`, err);
+        }
+      }
+      return await readFileFallbackText(file, true);
+    }
+
+    // 2. DOCX via Mammoth.js with 6s timeout + fallback
+    if (lowerName.endsWith(".docx")) {
+      if (typeof window.mammoth !== "undefined") {
+        try {
+          const arrayBuffer = await file.arrayBuffer();
+          const result = await withTimeout(window.mammoth.extractRawText({ arrayBuffer }), 6000);
+          if (result && result.value && result.value.trim().length > 10) {
+            return result.value.trim();
+          }
+        } catch (err) {
+          console.warn(`Mammoth fallback for ${file.name}:`, err);
+        }
+      }
+    }
+
+    // 3. TXT / Legacy DOC / Fallback
+    return await readFileFallbackText(file, false);
+  }
+
   function extractContactMetadata(text, fallbackFileName) {
-    let cleanFallback = fallbackFileName
+    let cleanFallback = String(fallbackFileName || "Candidate")
       .replace(/\.[^/.]+$/, "")
       .replace(/[-_]+/g, " ")
       .replace(/\b(resume|cv|curriculum|vitae|profile|updated|final|202\d)\b/gi, "")
@@ -233,19 +257,20 @@
       ? cleanFallback.replace(/\b\w/g, l => l.toUpperCase())
       : "Candidate";
 
-    const emailMatch = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
-    const phoneMatch = text.match(/(\+?\d{1,3}[-.\s]?)?\(?\d{3,4}\)?[-.\s]?\d{3,5}[-.\s]?\d{4,5}/);
+    const safeText = String(text || "");
+    const emailMatch = safeText.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+    const phoneMatch = safeText.match(/(\+?\d{1,3}[-.\s]?)?\(?\d{3,4}\)?[-.\s]?\d{3,5}[-.\s]?\d{4,5}/);
 
     const email = emailMatch ? emailMatch[0] : "Not found in CV";
     const phone = phoneMatch ? phoneMatch[0].trim() : "Not found in CV";
 
     let name = cleanFallback;
-    const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 2 && l.length < 40);
+    const lines = safeText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 2 && l.length < 40);
     if (lines.length > 0) {
       const firstLine = lines[0];
       const looksLikeName =
         /^[A-Za-z][A-Za-z.\s'-]{2,32}$/.test(firstLine) &&
-        !/resume|curriculum|vitae|profile|summary|contact|email|phone|mobile/i.test(firstLine);
+        !/resume|curriculum|vitae|profile|summary|contact|email|phone|mobile|experience|objective/i.test(firstLine);
       if (looksLikeName) {
         name = firstLine;
       }
@@ -266,66 +291,97 @@
     const jdFileSize = document.getElementById("hrJdFileSize");
     const jdDropTitle = document.getElementById("hrJdDropTitle");
 
-    if (jdDropTitle) jdDropTitle.textContent = "Parsing Job Description...";
-    const extracted = await extractTextFromFile(file);
+    if (jdDropTitle) jdDropTitle.textContent = "Reading Job Description...";
+    try {
+      const extracted = await extractTextFromFile(file);
+      if (jdInput) jdInput.value = extracted;
+      if (jdFileName) jdFileName.textContent = file.name;
+      if (jdFileSize) jdFileSize.textContent = formatBytes(file.size);
+      if (jdChip) jdChip.classList.add("active");
 
-    if (jdInput) jdInput.value = extracted;
-    if (jdFileName) jdFileName.textContent = file.name;
-    if (jdFileSize) jdFileSize.textContent = formatBytes(file.size);
-    if (jdChip) jdChip.classList.add("active");
-    if (jdDropTitle) jdDropTitle.textContent = "Upload Job Description (JD) File";
-
-    // Auto-suggest Job Profile from filename only if user hasn't typed one yet
-    if (profileInput && !profileInput.value.trim()) {
-      const suggested = file.name
-        .replace(/\.[^/.]+$/, "")
-        .replace(/[-_]+/g, " ")
-        .replace(/\b(jd|job description)\b/gi, "")
-        .replace(/\s+/g, " ")
-        .trim();
-      if (suggested) {
-        profileInput.value = suggested.replace(/\b\w/g, l => l.toUpperCase());
+      if (profileInput && !profileInput.value.trim()) {
+        const suggested = file.name
+          .replace(/\.[^/.]+$/, "")
+          .replace(/[-_]+/g, " ")
+          .replace(/\b(jd|job description)\b/gi, "")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (suggested) {
+          profileInput.value = suggested.replace(/\b\w/g, l => l.toUpperCase());
+        }
       }
-    }
 
-    showHrToast(`JD "${file.name}" loaded successfully.`);
+      showHrToast(`JD "${file.name}" loaded (${extracted.length} chars).`);
+    } catch (err) {
+      console.error("JD read error:", err);
+      showHrToast(`Could not parse "${file.name}". Please paste the JD text manually.`);
+    } finally {
+      if (jdDropTitle) jdDropTitle.textContent = "Upload Job Description (JD) File";
+    }
   }
 
   // ============================================================
-  // 2. MULTI-CV QUEUE MANAGEMENT
+  // 2. MULTI-CV QUEUE MANAGEMENT (ISOLATED PER-FILE TRY/CATCH)
   // ============================================================
   async function addCvsToQueue(fileList) {
     const files = Array.from(fileList || []);
     if (!files.length) return;
 
     const dropTitle = document.getElementById("hrDropTitle");
-    if (dropTitle) dropTitle.textContent = `Parsing ${files.length} CV${files.length > 1 ? "s" : ""}...`;
+    activeParsingCount += files.length;
+    updateRunButtonState();
 
     let addedCount = 0;
-    for (const file of files) {
-      // Avoid exact duplicate filename in active queue
-      if (queuedCvs.some(item => item.fileName === file.name && item.fileSize === file.size)) {
-        continue;
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      if (dropTitle) {
+        dropTitle.textContent = `Reading CV ${i + 1} of ${files.length}: ${file.name}`;
       }
-      const text = await extractTextFromFile(file);
-      const meta = extractContactMetadata(text, file.name);
-      queuedCvs.push({
-        id: "cv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-        fileName: file.name,
-        fileSize: file.size,
-        text: text,
-        candidateName: meta.name,
-        email: meta.email,
-        phone: meta.phone,
-        status: text.trim().length > 20 ? "Parsed" : "Low Text"
-      });
-      addedCount++;
+
+      try {
+        if (queuedCvs.some(item => item.fileName === file.name && item.fileSize === file.size)) {
+          continue;
+        }
+        const text = await extractTextFromFile(file);
+        const meta = extractContactMetadata(text, file.name);
+        queuedCvs.push({
+          id: "cv_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2, 6),
+          fileName: file.name,
+          fileSize: file.size,
+          text: text || "",
+          candidateName: meta.name,
+          email: meta.email,
+          phone: meta.phone,
+          charCount: (text || "").trim().length,
+          status: (text || "").trim().length > 25 ? "Ready" : "Low Text"
+        });
+        addedCount++;
+        renderCvQueue();
+      } catch (err) {
+        console.error(`Error reading CV ${file.name}:`, err);
+        queuedCvs.push({
+          id: "cv_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2, 6),
+          fileName: file.name,
+          fileSize: file.size,
+          text: file.name,
+          candidateName: file.name.replace(/\.[^/.]+$/, ""),
+          email: "Not found in CV",
+          phone: "Not found in CV",
+          charCount: 0,
+          status: "Parse Warning"
+        });
+        addedCount++;
+        renderCvQueue();
+      } finally {
+        activeParsingCount = Math.max(0, activeParsingCount - 1);
+        updateRunButtonState();
+      }
     }
 
     if (dropTitle) dropTitle.textContent = "Click or drag & drop multiple CVs here";
-    renderCvQueue();
+    updateRunButtonState();
     if (addedCount > 0) {
-      showHrToast(`Added ${addedCount} CV${addedCount > 1 ? "s" : ""} to screening queue (${queuedCvs.length} total).`);
+      showHrToast(`Loaded ${addedCount} CV${addedCount > 1 ? "s" : ""} (${queuedCvs.length} total ready to screen).`);
     }
   }
 
@@ -347,12 +403,13 @@
       return;
     }
 
-    listEl.innerHTML = queuedCvs.map(item => `
+    listEl.innerHTML = queuedCvs.map((item, idx) => `
       <div class="hr-cv-item">
         <div class="hr-cv-item-info">
-          <span style="color:var(--teal); font-weight:800;">📄</span>
+          <span style="color:var(--teal); font-weight:800; font-size:0.78rem;">#${idx + 1}</span>
           <span class="hr-cv-filename" title="${escapeHtml(item.fileName)}">${escapeHtml(item.fileName)}</span>
           <span class="file-size-badge">${formatBytes(item.fileSize)}</span>
+          <span class="file-size-badge" style="color:${item.status === "Ready" ? "#a6f254" : "#ffab4d"};">${item.status}</span>
         </div>
         <button type="button" class="hr-cv-remove" data-cv-id="${item.id}" title="Remove CV">&times;</button>
       </div>
@@ -363,6 +420,7 @@
         const id = btn.getAttribute("data-cv-id");
         queuedCvs = queuedCvs.filter(c => c.id !== id);
         renderCvQueue();
+        updateRunButtonState();
       });
     });
   }
@@ -374,12 +432,10 @@
     const combined = `${jobProfile}\n${jdText}`;
     const escapeReg = (s) => s.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&");
 
-    // 1. Known master skills present in JD
     const matchedMaster = SKILLS_MASTER.filter(skill =>
       new RegExp(`(^|[^a-zA-Z0-9])${escapeReg(skill)}([^a-zA-Z0-9]|$)`, "i").test(combined)
     );
 
-    // 2. Dynamic technical acronyms & domain keywords from custom JD (for any industry)
     const dynamicTerms = new Set();
     const acronymMatches = combined.match(/\b[A-Z][A-Z0-9/#&+-]{1,10}\b/g) || [];
     acronymMatches.forEach(tok => {
@@ -389,7 +445,6 @@
       }
     });
 
-    // High-frequency meaningful domain words from JD
     const wordFreq = {};
     const words = combined.match(/\b[A-Za-z][A-Za-z0-9+#.-]{2,}\b/g) || [];
     words.forEach(w => {
@@ -404,7 +459,6 @@
       .slice(0, 14)
       .map(([w]) => w.charAt(0).toUpperCase() + w.slice(1));
 
-    // Merge master skills + dynamic terms (case-insensitive dedup)
     const finalTerms = [];
     const seen = new Set();
     [...matchedMaster, ...Array.from(dynamicTerms), ...topDynamicWords].forEach(term => {
@@ -418,27 +472,27 @@
     return finalTerms;
   }
 
-  function evaluateSingleResume(resumeText, candidateMeta, targetTerms, jdText, jobProfile, fileName) {
+  function evaluateSingleResume(resumeText, candidateMeta, targetTerms, jdText, jobProfile, fileName, idx) {
     const escapeReg = (s) => s.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&");
+    const safeResume = String(resumeText || "");
 
     const matchedSkills = [];
     const missingSkills = [];
 
     targetTerms.forEach(term => {
       const rx = new RegExp(`(^|[^a-zA-Z0-9])${escapeReg(term)}([^a-zA-Z0-9]|$)`, "i");
-      if (rx.test(resumeText)) {
+      if (rx.test(safeResume)) {
         matchedSkills.push(term);
       } else {
         missingSkills.push(term);
       }
     });
 
-    // Secondary general vocabulary overlap for nuance
     const jdWords = new Set(
       (jdText.toLowerCase().match(/\b[a-z]{4,}\b/g) || []).filter(w => !STOPWORDS.has(w))
     );
     const cvWords = new Set(
-      (resumeText.toLowerCase().match(/\b[a-z]{4,}\b/g) || []).filter(w => !STOPWORDS.has(w))
+      (safeResume.toLowerCase().match(/\b[a-z]{4,}\b/g) || []).filter(w => !STOPWORDS.has(w))
     );
     let overlapCount = 0;
     jdWords.forEach(w => { if (cvWords.has(w)) overlapCount++; });
@@ -446,7 +500,7 @@
 
     const skillRatio = targetTerms.length > 0 ? (matchedSkills.length / targetTerms.length) * 100 : lexicalOverlap;
     const rawScore = skillRatio * 0.78 + Math.min(100, lexicalOverlap) * 0.22;
-    const score = Math.min(99, Math.max(15, Math.round(rawScore)));
+    const score = safeResume.trim().length < 25 ? 10 : Math.min(99, Math.max(15, Math.round(rawScore)));
 
     let recommendation = "Shortlisted";
     let recClass = "hr-rec-moderate";
@@ -459,7 +513,7 @@
     }
 
     return {
-      id: "cand_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      id: "cand_" + Date.now() + "_" + idx + "_" + Math.random().toString(36).slice(2, 6),
       name: candidateMeta.name,
       email: candidateMeta.email,
       phone: candidateMeta.phone,
@@ -474,6 +528,11 @@
   }
 
   function runBatchScreening() {
+    if (activeParsingCount > 0) {
+      showHrToast("Please wait a moment while remaining CVs finish reading...");
+      return;
+    }
+
     const profileInput = document.getElementById("hrJobProfileInput");
     const jdInput = document.getElementById("hrJdInput");
     const pasteInput = document.getElementById("hrResumePaste");
@@ -515,18 +574,18 @@
     const targetTerms = extractTargetKeywords(jdText, jobProfile);
     const newlyScreened = [];
 
-    batchItems.forEach(item => {
+    batchItems.forEach((item, idx) => {
       const result = evaluateSingleResume(
         item.text,
         { name: item.candidateName, email: item.email, phone: item.phone },
         targetTerms,
         jdText,
         jobProfile,
-        item.fileName
+        item.fileName,
+        idx
       );
       newlyScreened.push(result);
 
-      // Update existing candidate for same file+profile or append new
       const existingIdx = hrCandidates.findIndex(
         c => c.fileName === result.fileName && c.role.toLowerCase() === result.role.toLowerCase()
       );
@@ -537,65 +596,63 @@
       }
     });
 
-    // Sort entire pipeline descending by Match Score
     hrCandidates.sort((a, b) => b.score - a.score);
     newlyScreened.sort((a, b) => b.score - a.score);
 
-    // Clear queue & paste box after screening
     queuedCvs = [];
     renderCvQueue();
+    updateRunButtonState();
     if (pasteInput) pasteInput.value = "";
     const fileInput = document.getElementById("hrResumeFileInput");
     if (fileInput) fileInput.value = "";
 
-    // Show top candidate from this batch in detail viewer
-    if (newlyScreened.length > 0) {
-      renderHrResult(newlyScreened[0]);
-    }
-
+    // Render ALL screened CV result cards (not just the top 1!)
+    renderBatchResults(newlyScreened, jobProfile);
     renderHrLeaderboard();
     updateHrStats();
-    showHrToast(`Batch screening complete: ${newlyScreened.length} CV${newlyScreened.length > 1 ? "s" : ""} evaluated for "${jobProfile}".`);
+
+    document.getElementById("hrResultArea")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    showHrToast(`Screened ALL ${newlyScreened.length} CV${newlyScreened.length > 1 ? "s" : ""} against "${jobProfile}".`);
   }
 
-  function renderHrResult(data) {
-    const area = document.getElementById("hrResultArea");
-    if (!area || !data) return;
-
-    const radius = 64;
+  function buildSingleResultCardHtml(data, rankNumber) {
+    const radius = 56;
     const circumference = 2 * Math.PI * radius;
     const offset = circumference - (data.score / 100) * circumference;
+    const gradId = `hrGrad_${data.id}`;
 
-    area.innerHTML = `
-      <div class="hr-result-card">
+    return `
+      <div class="hr-result-card" id="card_${data.id}">
         <div class="hr-result-top">
-          <div class="hr-gauge-wrap">
-            <svg width="150" height="150" viewBox="0 0 150 150">
+          <div class="hr-gauge-wrap" style="width:132px; height:132px;">
+            <svg width="132" height="132" viewBox="0 0 132 132">
               <defs>
-                <linearGradient id="hrGaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#2caab0"/>
                   <stop offset="50%" stop-color="#7bc62d"/>
                   <stop offset="100%" stop-color="#e63973"/>
                 </linearGradient>
               </defs>
-              <circle cx="75" cy="75" r="${radius}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
-              <circle cx="75" cy="75" r="${radius}" fill="none" stroke="url(#hrGaugeGrad)" stroke-width="10"
+              <circle cx="66" cy="66" r="${radius}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
+              <circle cx="66" cy="66" r="${radius}" fill="none" stroke="url(#${gradId})" stroke-width="10"
                 stroke-linecap="round"
                 stroke-dasharray="${circumference}"
                 stroke-dashoffset="${offset}"
-                transform="rotate(-90 75 75)"
-                style="transition: stroke-dashoffset 0.7s ease;"/>
+                transform="rotate(-90 66 66)"/>
             </svg>
             <div class="hr-gauge-text">
-              <span class="hr-gauge-num">${data.score}%</span>
+              <span class="hr-gauge-num" style="font-size:1.6rem;">${data.score}%</span>
               <span class="hr-gauge-lbl">MATCH</span>
             </div>
           </div>
 
-          <div class="hr-cand-meta">
-            <span class="hr-rec-badge ${data.recClass}">${escapeHtml(data.recommendation)}</span>
+          <div class="hr-cand-meta" style="flex:1; min-width:220px;">
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+              ${rankNumber ? `<span class="hr-rank-badge">RANK #${rankNumber}</span>` : ""}
+              <span class="hr-rec-badge ${data.recClass}">${escapeHtml(data.recommendation)}</span>
+            </div>
             <h4>${escapeHtml(data.name)}</h4>
-            <p class="hr-cand-sub">Job Profile: <strong style="color:#ffffff;">${escapeHtml(data.role)}</strong> &nbsp;•&nbsp; Source: ${escapeHtml(data.fileName)}</p>
+            <p class="hr-cand-sub">Job Profile: <strong style="color:#ffffff;">${escapeHtml(data.role)}</strong> &nbsp;•&nbsp; File: ${escapeHtml(data.fileName)}</p>
             <div class="hr-contact-pills">
               <span>✉ ${escapeHtml(data.email)}</span>
               <span>📞 ${escapeHtml(data.phone)}</span>
@@ -605,7 +662,7 @@
 
         <div class="hr-matrix-box">
           <div class="hr-matrix-header">
-            <span>JD SKILL &amp; KEYWORD EVALUATION MATRIX</span>
+            <span>JD SKILL &amp; KEYWORD MATCH BREAKDOWN</span>
             <span>${data.matchedSkills.length} Matched • ${data.missingSkills.length} Gaps</span>
           </div>
           <div class="hr-chips-wrap">
@@ -615,6 +672,32 @@
         </div>
       </div>
     `;
+  }
+
+  function renderBatchResults(candidatesList, jobProfile) {
+    const area = document.getElementById("hrResultArea");
+    if (!area || !candidatesList || !candidatesList.length) return;
+
+    area.innerHTML = `
+      <div class="hr-batch-results-header">
+        <div>
+          <span style="font-size:0.78rem; font-weight:800; color:var(--teal); letter-spacing:0.12em; text-transform:uppercase;">BATCH SCREENING REPORT</span>
+          <h4 style="font-family:var(--font-heading); font-size:1.35rem; color:#ffffff; margin-top:4px;">
+            Evaluated All ${candidatesList.length} Uploaded CV${candidatesList.length > 1 ? "s" : ""} for "${escapeHtml(jobProfile)}"
+          </h4>
+        </div>
+        <span style="font-size:0.85rem; color:var(--text-secondary);">Sorted by Highest Match Score</span>
+      </div>
+      <div class="hr-batch-cards-stack">
+        ${candidatesList.map((cand, idx) => buildSingleResultCardHtml(cand, idx + 1)).join("")}
+      </div>
+    `;
+  }
+
+  function renderSingleFocusedResult(cand, rankNumber) {
+    const area = document.getElementById("hrResultArea");
+    if (!area || !cand) return;
+    area.innerHTML = buildSingleResultCardHtml(cand, rankNumber);
   }
 
   function renderHrLeaderboard() {
@@ -647,14 +730,14 @@
     tbody.innerHTML = filtered.map((c, index) => {
       const cls = c.score >= 85 ? "hr-rec-strong" : (c.score >= 65 ? "hr-rec-moderate" : "hr-rec-low");
       return `
-        <tr class="hr-cand-row" data-cand-id="${c.id}">
+        <tr class="hr-cand-row" data-cand-id="${c.id}" data-rank="${index + 1}">
           <td><span class="hr-rank-badge">#${index + 1}</span></td>
           <td>
             <div class="hr-cand-cell">
               <div class="hr-avatar">${escapeHtml(c.name.charAt(0).toUpperCase())}</div>
               <div>
                 <div style="font-weight:700; color:#fff;">${escapeHtml(c.name)}</div>
-                <div style="font-size:0.78rem; color:var(--text-dim);">${escapeHtml(c.email)}</div>
+                <div style="font-size:0.78rem; color:var(--text-dim);">${escapeHtml(c.fileName)}</div>
               </div>
             </div>
           </td>
@@ -672,9 +755,15 @@
     tbody.querySelectorAll(".hr-cand-row").forEach(row => {
       row.addEventListener("click", () => {
         const id = row.getAttribute("data-cand-id");
+        const rank = row.getAttribute("data-rank");
+        const existingCard = document.getElementById(`card_${id}`);
+        if (existingCard) {
+          existingCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
         const cand = hrCandidates.find(c => c.id === id);
         if (cand) {
-          renderHrResult(cand);
+          renderSingleFocusedResult(cand, rank);
           document.getElementById("hrResultArea")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
       });
@@ -796,7 +885,7 @@
       showHrToast("HR Session locked securely.");
     });
 
-    // JD Upload Dropzone (native <label for="hrJdFileInput"> handles clicks reliably)
+    // JD Upload Dropzone
     const jdDropzone = document.getElementById("hrJdDropzone");
     const jdFileInput = document.getElementById("hrJdFileInput");
     const jdRemoveBtn = document.getElementById("hrJdRemoveBtn");
@@ -844,15 +933,15 @@
       showHrToast("Cleared Job Profile and JD.");
     });
 
-    // Multi-CV Dropzone (native <label for="hrResumeFileInput"> handles multi-select clicks reliably)
+    // Multi-CV Dropzone
     const cvDropzone = document.getElementById("hrResumeDropzone");
     const cvFileInput = document.getElementById("hrResumeFileInput");
     if (cvDropzone && cvFileInput) {
       cvFileInput.addEventListener("change", async (e) => {
         if (e.target.files && e.target.files.length) {
           const pickedFiles = Array.from(e.target.files);
-          await addCvsToQueue(pickedFiles);
           e.target.value = "";
+          await addCvsToQueue(pickedFiles);
         }
       });
       cvDropzone.addEventListener("dragover", (e) => {
@@ -873,6 +962,7 @@
       queuedCvs = [];
       if (cvFileInput) cvFileInput.value = "";
       renderCvQueue();
+      updateRunButtonState();
       showHrToast("Cleared queued CVs.");
     });
 

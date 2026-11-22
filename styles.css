@@ -2530,3 +2530,25 @@ footer {
   font-weight: 800;
   color: var(--teal);
 }
+
+/* Batch Results Stack Header */
+.hr-batch-results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+
+.hr-batch-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.hr-batch-cards-stack .hr-result-card {
+  margin-bottom: 0;
+}
