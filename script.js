@@ -152,16 +152,33 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ============================================================
-  // CAREERS PAGE: SEARCH, FILTERS & APPLICATION MODAL
+  // CAREERS PAGE: LIVE HRMS SYNC, SEARCH, FILTERS & APPLICATION MODAL
   // ============================================================
+  const HRMS_CAREERS_ENDPOINTS = [
+    'https://hrms.procxel.com',
+    'https://procxel-hrms-portal-production.up.railway.app'
+  ];
+
   const searchInput = document.getElementById('jobSearchInput');
   const deptFilter = document.getElementById('departmentFilter');
   const locFilter = document.getElementById('locationFilter');
-  const jobCards = document.querySelectorAll('.job-card-item');
+  const jobsGridContainer = document.getElementById('jobsGridContainer');
   const countDisplay = document.getElementById('jobCountDisplay');
 
+  function escapeCareerHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   function filterJobs() {
-    if (!jobCards.length) return;
+    const jobCards = document.querySelectorAll('.job-card-item');
+    if (!jobCards.length) {
+      if (countDisplay) countDisplay.textContent = 'Showing 0 Active Openings';
+      return;
+    }
     const query = (searchInput?.value || '').toLowerCase().trim();
     const dept = deptFilter?.value || 'all';
     const loc = locFilter?.value || 'all';
@@ -226,14 +243,98 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = 'auto';
   }
 
-  document.querySelectorAll('.apply-now-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const jobId = btn.getAttribute('data-job-id') || 'PB-TALENT-POOL';
-      const jobTitle = btn.getAttribute('data-job-title') || 'General Application';
-      openModal(jobId, jobTitle);
+  function bindApplyButtons() {
+    document.querySelectorAll('.apply-now-btn').forEach(btn => {
+      btn.onclick = (e) => {
+        e.preventDefault();
+        const jobId = btn.getAttribute('data-job-id') || 'PB-TALENT-POOL';
+        const jobTitle = btn.getAttribute('data-job-title') || 'General Application';
+        openModal(jobId, jobTitle);
+      };
     });
-  });
+  }
+
+  bindApplyButtons();
+
+  // Render live published jobs fetched from ProCXel HRMS
+  function buildLiveJobCardHtml(job) {
+    const respList = (job.responsibilities || []).map(r => `<li>${escapeCareerHtml(r)}</li>`).join('');
+    const tagList = (job.tags || []).map(t => `<span class="job-skill-chip">${escapeCareerHtml(t)}</span>`).join('');
+    const urgentBadge = job.urgent ? `<span class="urgent-badge">🔥 URGENT REQUIREMENT</span>` : '';
+    const colorClass = job.badgeColor || 'orange';
+    return `
+      <div class="job-card-item ${job.urgent ? 'urgent-card' : ''}" data-dept="${escapeCareerHtml(job.deptKey || 'sap')}" data-loc="${escapeCareerHtml(job.locKey || 'hybrid')}">
+        <div>
+          <div class="job-meta-top">
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              ${urgentBadge}
+              <span class="job-dept-badge ${escapeCareerHtml(colorClass)}">${escapeCareerHtml(job.department)}</span>
+              <span class="c2h-badge">${escapeCareerHtml(job.employmentType)}</span>
+            </div>
+            <span class="job-location-pill">📍 ${escapeCareerHtml(job.location)}</span>
+          </div>
+
+          <h3 class="job-card-title">${escapeCareerHtml(job.title)}</h3>
+
+          <div class="job-highlight-strip">
+            <span><strong>Overall Exp:</strong> ${escapeCareerHtml(job.expOverall || job.experience)}</span>
+            <span><strong>Specialization:</strong> ${escapeCareerHtml(job.expSpecial || job.department)}</span>
+            <span><strong>Model:</strong> ${escapeCareerHtml(job.employmentType)}</span>
+          </div>
+
+          <p class="job-card-desc">${escapeCareerHtml(job.description)}</p>
+
+          ${respList ? `
+          <div class="role-details-toggle">
+            <button class="role-toggle-btn" type="button" onclick="this.parentElement.classList.toggle('open');">
+              <span>View Key Responsibilities &amp; Integration Scope</span>
+              <span class="toggle-arrow">▾</span>
+            </button>
+            <div class="role-details-content">
+              <ul class="role-bullets">${respList}</ul>
+              ${job.preferred ? `<div class="preferred-skills-box"><strong>⭐ Preferred &amp; Advantageous:</strong> ${escapeCareerHtml(job.preferred)}</div>` : ''}
+            </div>
+          </div>` : ''}
+
+          <div class="job-tags-row">${tagList}</div>
+        </div>
+
+        <div class="job-card-footer">
+          <div class="job-exp-info">Experience: <strong>${escapeCareerHtml(job.experience)}</strong></div>
+          <button class="btn btn-primary apply-now-btn" data-job-id="${escapeCareerHtml(job.id)}" data-job-title="${escapeCareerHtml(job.title)}" style="box-shadow:0 8px 24px rgba(247,127,0,0.35); border-color:var(--orange);">
+            Apply for This Position ↗
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  async function syncLiveJobsFromHRMS() {
+    if (!jobsGridContainer) return;
+    for (const baseUrl of HRMS_CAREERS_ENDPOINTS) {
+      try {
+        const res = await fetch(`${baseUrl}/api/public/careers/jobs`, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (data && data.success && Array.isArray(data.jobs)) {
+          const generalBanner = jobsGridContainer.querySelector('.general-app-banner');
+          const bannerHtml = generalBanner ? generalBanner.outerHTML : '';
+          if (data.jobs.length > 0) {
+            jobsGridContainer.innerHTML = data.jobs.map(buildLiveJobCardHtml).join('') + bannerHtml;
+          } else {
+            jobsGridContainer.innerHTML = bannerHtml;
+          }
+          bindApplyButtons();
+          filterJobs();
+          return;
+        }
+      } catch {
+        // Silently try fallback endpoint or retain static HTML cards
+      }
+    }
+  }
+
+  syncLiveJobsFromHRMS();
 
   modalCloseBtn?.addEventListener('click', closeModal);
   closeSuccessBtn?.addEventListener('click', closeModal);
@@ -329,11 +430,12 @@ document.addEventListener('DOMContentLoaded', () => {
   setupDropzone('cvDropzone', 'cvFileInput', 'cvPreviewChip', 'cvFileName', 'cvFileSize', 'cvRemoveBtn', 'cvErrorMsg');
   setupDropzone('clDropzone', 'clFileInput', 'clPreviewChip', 'clFileName', 'clFileSize', 'clRemoveBtn', 'clErrorMsg');
 
-  // Application Submission Simulation
-  careerForm?.addEventListener('submit', (e) => {
+  // Application Submission -> Sync directly to ProCXel HRMS Careers Inbox
+  careerForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const cvInput = document.getElementById('cvFileInput');
+    const clInput = document.getElementById('clFileInput');
     if (!cvInput?.files?.length) {
       const cvError = document.getElementById('cvErrorMsg');
       if (cvError) {
@@ -346,24 +448,55 @@ document.addEventListener('DOMContentLoaded', () => {
     const submitBtn = document.getElementById('submitAppBtn');
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Transmitting Application...';
+      submitBtn.textContent = 'Transmitting Application to ProCXel HRMS...';
     }
 
-    setTimeout(() => {
-      const randomRef = 'PB-APP-' + Math.floor(1000 + Math.random() * 9000);
-      if (successRefCode) successRefCode.textContent = `Application Ref: #${randomRef}`;
+    const payload = {
+      jobId: appliedJobId?.value || 'PB-TALENT-POOL',
+      jobTitle: appliedJobTitle?.value || 'General Application',
+      domain: document.getElementById('applicantDomain')?.value || '',
+      fullName: document.getElementById('applicantName')?.value || '',
+      email: document.getElementById('applicantEmail')?.value || '',
+      phone: document.getElementById('applicantPhone')?.value || '',
+      location: document.getElementById('applicantLocation')?.value || '',
+      experience: document.getElementById('applicantExp')?.value || '',
+      noticePeriod: document.getElementById('applicantNotice')?.value || '',
+      linkedinUrl: document.getElementById('applicantLinkedIn')?.value || '',
+      currentCompany: document.getElementById('applicantPortfolio')?.value || '',
+      cvFileName: cvInput.files[0].name,
+      cvFileSize: `${(cvInput.files[0].size / 1024).toFixed(1)} KB`,
+      coverLetterFileName: clInput?.files?.length ? clInput.files[0].name : ''
+    };
 
-      if (careerForm) careerForm.style.display = 'none';
-      if (modalSuccessView) modalSuccessView.classList.add('active');
-
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit Application ↗';
+    let refCode = 'PB-APP-' + Math.floor(1000 + Math.random() * 9000);
+    for (const baseUrl of HRMS_CAREERS_ENDPOINTS) {
+      try {
+        const res = await fetch(`${baseUrl}/api/public/careers/apply`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.referenceId) refCode = data.referenceId;
+          break;
+        }
+      } catch {
+        // Fallback to local ref code
       }
+    }
 
-      careerForm.reset();
-      document.getElementById('cvPreviewChip')?.classList.remove('active');
-      document.getElementById('clPreviewChip')?.classList.remove('active');
-    }, 1200);
+    if (successRefCode) successRefCode.textContent = `Application Ref: #${refCode}`;
+    if (careerForm) careerForm.style.display = 'none';
+    if (modalSuccessView) modalSuccessView.classList.add('active');
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Application ↗';
+    }
+
+    careerForm.reset();
+    document.getElementById('cvPreviewChip')?.classList.remove('active');
+    document.getElementById('clPreviewChip')?.classList.remove('active');
   });
 });

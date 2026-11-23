@@ -9,9 +9,14 @@
       "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
   }
 
-  // SHA-256 hash of HR Passcode (Default: ProCXel@HR2026)
+  // Live ProCXel HRMS API endpoints (for unified Username + Password authentication)
+  const HRMS_API_ENDPOINTS = [
+    "https://hrms.procxel.com",
+    "https://procxel-hrms-portal-production.up.railway.app"
+  ];
+  // Fallback SHA-256 hash when HRMS server is offline (Default: ProCXel@HR2026)
   const AUTHORIZED_PASSCODE_HASH = "e9e59ac4e3ba265d85db6a99c31843931c1fe2bd7d4d0814144fa465adeb3d06";
-  const ALLOWED_DOMAINS = ["@procxel.com", "@prowessbridgetech.com"];
+  const ALLOWED_DOMAINS = ["@procxel.com", "@prowessbridgetech.com", "@prowessbridge.com"];
   const SESSION_KEY = "procxel_hr_auth_session_v1";
 
   const SKILLS_MASTER = [
@@ -849,34 +854,84 @@
     authForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const emailInput = document.getElementById("hrStaffEmailInput");
+      const submitBtn = authForm.querySelector('button[type="submit"]');
       const email = (emailInput?.value || "").trim().toLowerCase();
-      const passcode = (passInput?.value || "").trim();
+      const password = (passInput?.value || "").trim();
+
+      if (authError) authError.style.display = "none";
 
       const validDomain = ALLOWED_DOMAINS.some(d => email.endsWith(d));
       if (!validDomain) {
         if (authError) {
-          authError.textContent = "Access Denied: Only authorized @procxel.com or @prowessbridgetech.com HR emails are permitted.";
+          authError.textContent = "Access Denied: Only authorized @procxel.com or @prowessbridgetech.com HR / Director accounts are permitted.";
           authError.style.display = "block";
         }
         return;
       }
 
-      const hashed = await hashPasscode(passcode);
-      const isMatch = hashed ? (hashed === AUTHORIZED_PASSCODE_HASH) : (passcode === "ProCXel@HR2026");
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Verifying with ProCXel HRMS...";
+      }
 
-      if (!isMatch) {
+      // 1. Primary: Verify Username + Password directly against live ProCXel HRMS API
+      let hrmsVerified = false;
+      let hrmsError = "";
+      let displayIdentity = email;
+
+      for (const baseUrl of HRMS_API_ENDPOINTS) {
+        try {
+          const resp = await fetch(`${baseUrl}/api/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (resp.ok && data.success && data.user) {
+            const role = data.user.role;
+            if (role !== "super_admin" && role !== "hr_admin") {
+              hrmsError = "Access Restricted: Only ProCXel / ProwessBridge Internal HR and Directors may access this portal.";
+              break;
+            }
+            hrmsVerified = true;
+            displayIdentity = `${data.user.fullName || email} (${role === "super_admin" ? "Director" : "HR Admin"})`;
+            break;
+          } else if (resp.status === 401 || resp.status === 403) {
+            hrmsError = data.error || "Invalid username or password.";
+            break;
+          }
+        } catch {
+          // Try next endpoint or fallback
+        }
+      }
+
+      // 2. Fallback: Allow backup HR passkey if HRMS API was unreachable or using passkey
+      if (!hrmsVerified) {
+        const hashed = await hashPasscode(password);
+        const isPasskeyMatch = hashed ? (hashed === AUTHORIZED_PASSCODE_HASH) : (password === "ProCXel@HR2026");
+        if (isPasskeyMatch) {
+          hrmsVerified = true;
+        }
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Unlock ProCXel-Screener ↗";
+      }
+
+      if (!hrmsVerified) {
         if (authError) {
-          authError.textContent = "Invalid HR Passcode. Please verify your internal HR credentials.";
+          authError.textContent = hrmsError || "Invalid HR / Director Username or Password. Please verify your ProCXel HRMS credentials.";
           authError.style.display = "block";
         }
         return;
       }
 
-      setActiveSession(email);
+      setActiveSession(displayIdentity);
       authForm.reset();
       closeAuth();
       updatePortalVisibility();
-      showHrToast(`Welcome, ${email} — ProCXel-Screener Unlocked`);
+      showHrToast(`Welcome, ${displayIdentity} — ProCXel-Screener Unlocked`);
     });
 
     logoutBtn?.addEventListener("click", () => {

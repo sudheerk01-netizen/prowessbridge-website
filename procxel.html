@@ -21,7 +21,9 @@
         <span class="badge-item"><span class="dot" style="background:var(--pink); box-shadow:0 0 10px var(--pink);"></span> <strong>ProCXel:</strong> Specialized Recruitment Consultancy</span>
       </div>
       <div>
-        <span>Global Delivery Center • India • Serving Worldwide</span>
+        <span>Global Delivery Center • India</span>
+        <span style="margin:0 10px; opacity:0.35;">|</span>
+        <a href="https://hrms.procxel.com" target="_blank" rel="noopener noreferrer" style="color:var(--teal-light); font-weight:700;">🔒 HRMS Portal (HR &amp; Directors) ↗</a>
       </div>
     </div>
   </div>
@@ -283,23 +285,42 @@
         </div>
 
         <!-- ========================================================== -->
-        <!-- INTERNAL HR TEAM: PROCXEL-SCREENER ENTERPRISE PORTAL       -->
+        <!-- INTERNAL HR & DIRECTORS: HRMS PORTAL & SCREENER CONSOLE    -->
         <!-- ========================================================== -->
         <div class="hr-portal-section" id="hr-portal">
-          <!-- LOCKED STATE (Public View) -->
+          <!-- INTERLINKED PROXCEL HRMS PORTAL CARD -->
+          <div class="hr-locked-card" style="margin-bottom:22px; border-color:rgba(44, 170, 176, 0.45); background:linear-gradient(135deg, rgba(5, 22, 40, 0.96) 0%, rgba(12, 42, 68, 0.92) 100%);">
+            <div style="max-width:680px;">
+              <span class="hr-lock-badge" style="background:rgba(44,170,176,0.16); border-color:rgba(44,170,176,0.45); color:var(--teal-light);">🏢 INTERLINKED WORKFORCE PORTAL • HR &amp; DIRECTORS ONLY</span>
+              <h4 style="font-family:var(--font-heading); font-size:1.65rem; color:#ffffff; margin-bottom:8px;">
+                ProCXel HRMS &amp; Careers Publishing Portal
+              </h4>
+              <p style="color:var(--text-secondary); font-size:0.96rem; line-height:1.7;">
+                Username &amp; password protected internal portal for ProwessBridge &amp; ProCXel HR and Directors. Manage employee lifecycle, CTC &amp; payroll, offer letters, upload raw JDs for automated professional rephrasing, and publish live openings directly to the ProwessBridge Careers page.
+              </p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px; align-items:flex-end;">
+              <a href="https://hrms.procxel.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:15px 28px; font-size:0.98rem; border-color:var(--teal);">
+                🔒 Open ProCXel HRMS Portal ↗
+              </a>
+              <span style="font-size:0.78rem; color:var(--text-dim);">Restricted to Internal HR &amp; Directors • hrms.procxel.com</span>
+            </div>
+          </div>
+
+          <!-- LOCKED STATE (Public View for ATS Screener) -->
           <div class="hr-locked-card" id="hrLockedGate">
             <div style="max-width:680px;">
-              <span class="hr-lock-badge">🔒 RESTRICTED ACCESS • INTERNAL HR TEAM ONLY</span>
+              <span class="hr-lock-badge">🔒 RESTRICTED ACCESS • INTERNAL HR &amp; DIRECTORS ONLY</span>
               <h4 style="font-family:var(--font-heading); font-size:1.65rem; color:#ffffff; margin-bottom:8px;">
                 ProCXel-Screener Enterprise ATS Console
               </h4>
               <p style="color:var(--text-secondary); font-size:0.96rem; line-height:1.7;">
-                This live screening workspace is restricted exclusively to authorized ProwessBridge Tech &amp; ProCXel internal HR personnel. Sign in with your corporate HR credentials to parse candidate resumes, run live JD match evaluations, and export talent pipelines.
+                Sign in with your ProCXel HRMS Username (Official Email) and Password to upload custom JDs, batch-screen multiple candidate CVs simultaneously, and export ranked shortlists.
               </p>
             </div>
             <div>
               <button type="button" class="btn btn-pink" id="openHrAuthBtn" style="padding:15px 28px; font-size:0.98rem;">
-                🔑 HR Team Sign In ↗
+                🔑 HR / Director Sign In ↗
               </button>
             </div>
           </div>
@@ -314,6 +335,9 @@
                 </span>
               </div>
               <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                <a href="https://hrms.procxel.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:10px 18px; font-size:0.86rem; border-color:var(--teal); color:#ffffff;">
+                  🏢 Open HRMS Portal ↗
+                </a>
                 <button type="button" class="btn btn-outline" id="hrExportCsvBtn" style="padding:10px 18px; font-size:0.86rem;">
                   📥 Export Pipeline CSV
                 </button>
@@ -482,6 +506,7 @@
           <a href="procxel.html#industries-served">Industries We Staff For</a>
           <a href="procxel.html#screener">ProCXel AI Screener (ATS)</a>
           <a href="procxel.html#hr-portal" style="color:var(--pink); font-weight:600;">🔒 Internal HR Screener Login</a>
+          <a href="https://hrms.procxel.com" target="_blank" rel="noopener noreferrer" style="color:var(--teal); font-weight:600;">🔒 ProCXel HRMS Portal ↗</a>
           <a href="procxel.html#models">Hiring & Staffing Models</a>
           <a href="procxel.html#hire">Submit Hiring Requirement</a>
         </div>
@@ -513,24 +538,24 @@
     <div class="modal-box" style="max-width:500px;">
       <div class="modal-header">
         <div class="modal-header-text">
-          <span class="modal-role-pill" style="color:var(--pink);">🔒 INTERNAL ACCESS CONTROL</span>
-          <h3 id="hrAuthTitle">HR Team Sign In</h3>
+          <span class="modal-role-pill" style="color:var(--pink);">🔒 INTERNAL HR &amp; DIRECTORS ONLY</span>
+          <h3 id="hrAuthTitle">ProCXel HR / Director Sign In</h3>
         </div>
         <button class="modal-close-btn" id="closeHrAuthBtn" aria-label="Close HR sign in">&times;</button>
       </div>
       <div class="modal-body">
         <p style="color:var(--text-secondary); font-size:0.92rem; margin-bottom:22px; line-height:1.6;">
-          Enter your authorized corporate HR email (<code style="color:var(--teal);">@procxel.com</code> or <code style="color:var(--teal);">@prowessbridgetech.com</code>) and internal HR passcode to unlock the ProCXel-Screener ATS Console.
+          Sign in with your authorized ProCXel HRMS Username (<code style="color:var(--teal);">@procxel.com</code> or <code style="color:var(--teal);">@prowessbridgetech.com</code>) and Password to unlock the ProCXel-Screener ATS Console.
         </p>
         <form id="hrAuthForm">
           <div class="form-group">
-            <label for="hrStaffEmailInput">Corporate HR Email *</label>
-            <input type="email" id="hrStaffEmailInput" class="form-control" placeholder="e.g. hrbp@procxel.com" required>
+            <label for="hrStaffEmailInput">Username / Official Email *</label>
+            <input type="email" id="hrStaffEmailInput" class="form-control" placeholder="e.g. hrbp@procxel.com or pdasineni@procxel.com" required>
           </div>
           <div class="form-group">
-            <label for="hrPasscodeInput">Internal HR Passcode *</label>
+            <label for="hrPasscodeInput">HRMS Password *</label>
             <div style="position:relative;">
-              <input type="password" id="hrPasscodeInput" class="form-control" placeholder="Enter HR passcode" style="padding-right:70px;" required>
+              <input type="password" id="hrPasscodeInput" class="form-control" placeholder="Enter your HRMS password" style="padding-right:70px;" required>
               <button type="button" id="toggleHrPassBtn" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--teal); font-weight:700; font-size:0.82rem; cursor:pointer;">Show</button>
             </div>
           </div>
@@ -546,8 +571,8 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
-  <script src="script.js?v=20261122c"></script>
-  <script src="hr-screener.js?v=20261122c"></script>
+  <script src="script.js?v=20261123"></script>
+  <script src="hr-screener.js?v=20261123"></script>
 
 </body>
 </html>
