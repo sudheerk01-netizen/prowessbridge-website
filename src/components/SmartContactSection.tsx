@@ -79,20 +79,20 @@ export default function SmartContactSection() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-t border-white/[0.08] bg-[#040811] py-24"
+      className="relative overflow-hidden border-t border-[#C5DFF3] bg-gradient-to-b from-[#EAF5FD] to-[#E2F0FB] py-24"
     >
       <div className="pointer-events-none absolute inset-0 bg-arch-grid opacity-55" />
-      <div className="pointer-events-none absolute -bottom-32 left-1/2 -translate-x-1/2 h-80 w-[38rem] rounded-full bg-[#2CAAB0]/12 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 h-80 w-[38rem] rounded-full bg-[#38BDF8]/18 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADCE2]">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#0E8A91]">
             Get in Touch
           </p>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-white">
+          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-[#0B2239]">
             Let&apos;s Discuss Your Requirements
           </h2>
-          <p className="mt-4 text-base text-slate-400 leading-relaxed">
+          <p className="mt-4 text-base text-[#3D5B78] leading-relaxed">
             Whether you are modernizing SAP S/4HANA &amp; BRIM, launching multi-cloud platforms, or
             scaling specialist teams through ProCXel, our advisory leads route your brief directly.
           </p>
@@ -101,21 +101,21 @@ export default function SmartContactSection() {
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Advisory Desk Cards */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="glass-panel rounded-2xl p-6 space-y-4 border-l-2 border-l-[#2CAAB0]">
+            <div className="glass-panel rounded-2xl p-6 space-y-4 border-l-4 border-l-[#0284C7]">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4ADCE2]">
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0E7490]">
                   <Building2 className="h-4 w-4" />
                   Enterprise IT &amp; SAP Advisory
                 </span>
               </div>
-              <h3 className="text-xl font-bold text-white">Technology &amp; SAP Solutions</h3>
-              <p className="text-sm text-slate-400 leading-relaxed">
+              <h3 className="text-xl font-bold text-[#0B2239]">Technology &amp; SAP Solutions</h3>
+              <p className="text-sm text-[#466380] leading-relaxed">
                 Custom software engineering, SAP S/4HANA &amp; BRIM migrations, multi-cloud
                 architecture, supply chain control towers, and 24/7 AMS.
               </p>
               <a
                 href="mailto:info@prowessbridgetech.com"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#4ADCE2] hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0E7490] hover:text-[#0B2239] transition-colors"
               >
                 <Mail className="h-4 w-4" />
                 info@prowessbridgetech.com
@@ -123,21 +123,21 @@ export default function SmartContactSection() {
               </a>
             </div>
 
-            <div className="glass-panel rounded-2xl p-6 space-y-4 border-l-2 border-l-[#E63973]">
+            <div className="glass-panel rounded-2xl p-6 space-y-4 border-l-4 border-l-[#E63973]">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF5E95]">
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#C8235D]">
                   <Users className="h-4 w-4" />
                   Recruitment &amp; Talent Desk
                 </span>
               </div>
-              <h3 className="text-xl font-bold text-white">ProCXel Recruitment Consultancy</h3>
-              <p className="text-sm text-slate-400 leading-relaxed">
+              <h3 className="text-xl font-bold text-[#0B2239]">ProCXel Recruitment Consultancy</h3>
+              <p className="text-sm text-[#466380] leading-relaxed">
                 Permanent lateral &amp; executive search, contract-to-hire (C2H) staffing, dedicated
                 offshore developer pods, and candidate submissions.
               </p>
               <a
                 href="mailto:info@procxel.com"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#FF5E95] hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#C8235D] hover:text-[#0B2239] transition-colors"
               >
                 <Mail className="h-4 w-4" />
                 info@procxel.com
@@ -154,23 +154,23 @@ export default function SmartContactSection() {
                 layout
                 className={`mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-xs sm:text-sm transition-colors duration-300 ${
                   isProcxelRoute
-                    ? 'border-[#FF5E95]/30 bg-[#E63973]/10 text-slate-200'
-                    : 'border-[#4ADCE2]/30 bg-[#2CAAB0]/10 text-slate-200'
+                    ? 'border-[#E63973]/30 bg-[#FFF0F6] text-[#33506D]'
+                    : 'border-[#0284C7]/30 bg-[#E6F4FD] text-[#33506D]'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
                   <Sparkles
                     className={`h-4 w-4 shrink-0 ${
-                      isProcxelRoute ? 'text-[#FF5E95]' : 'text-[#4ADCE2]'
+                      isProcxelRoute ? 'text-[#D42461]' : 'text-[#0E7490]'
                     }`}
                   />
                   <span>
-                    <strong className="text-white">Active Routing Desk:</strong> {targetDeskLabel}
+                    <strong className="text-[#0B2239]">Active Routing Desk:</strong> {targetDeskLabel}
                   </span>
                 </div>
                 <span
-                  className={`font-mono text-xs font-semibold ${
-                    isProcxelRoute ? 'text-[#FF5E95]' : 'text-[#4ADCE2]'
+                  className={`font-mono text-xs font-bold ${
+                    isProcxelRoute ? 'text-[#C8235D]' : 'text-[#0E7490]'
                   }`}
                 >
                   {targetDeskEmail}
@@ -178,35 +178,35 @@ export default function SmartContactSection() {
               </motion.div>
 
               {result ? (
-                <div className="rounded-2xl border border-white/10 bg-[#060D1A] p-6 space-y-5">
+                <div className="rounded-2xl border border-[#CBE2F6] bg-[#F5FAFF] p-6 space-y-5">
                   <div className="flex items-start gap-3.5">
                     <div
                       className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
                         result.deliveredViaApi
-                          ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                          : 'bg-[#2CAAB0]/15 text-[#4ADCE2] border border-[#4ADCE2]/30'
+                          ? 'bg-emerald-50 text-emerald-600 border border-emerald-200'
+                          : 'bg-[#E1F4FC] text-[#0E7490] border border-[#B0D7F2]'
                       }`}
                     >
                       <CheckCircle2 className="h-5 w-5" />
                     </div>
                     <div className="space-y-1.5">
-                      <h3 className="text-lg font-bold text-white">
+                      <h3 className="text-lg font-bold text-[#0B2239]">
                         {result.deliveredViaApi
                           ? 'Enquiry Delivered to Advisory Desk'
                           : 'Brief Prepared — Complete Direct Email Dispatch'}
                       </h3>
-                      <p className="text-sm text-slate-400 leading-relaxed">
+                      <p className="text-sm text-[#466380] leading-relaxed">
                         {result.deliveredViaApi ? (
                           <>
                             Your enquiry has been transmitted to{' '}
-                            <strong className="text-white">{targetDeskEmail}</strong>. Our advisory
+                            <strong className="text-[#0B2239]">{targetDeskEmail}</strong>. Our advisory
                             team responds within 1 business day.
                           </>
                         ) : (
                           <>
                             Our automated intake API is currently offline from this browser session.
                             Your formatted brief is ready—launch your email client pre-addressed to{' '}
-                            <strong className="text-white">{targetDeskEmail}</strong> or copy the
+                            <strong className="text-[#0B2239]">{targetDeskEmail}</strong> or copy the
                             summary below so nothing is lost.
                           </>
                         )}
@@ -217,10 +217,10 @@ export default function SmartContactSection() {
                   <div className="flex flex-wrap items-center gap-3 pt-1">
                     <a
                       href={result.mailtoUrl}
-                      className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors ${
+                      className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition-all ${
                         isProcxelRoute
-                          ? 'bg-[#E63973] text-white hover:bg-[#FF5E95]'
-                          : 'bg-[#2CAAB0] text-[#040811] hover:bg-[#4ADCE2]'
+                          ? 'bg-[#E63973] hover:bg-[#D42461]'
+                          : 'bg-gradient-to-r from-[#0E7490] to-[#0284C7] hover:brightness-110'
                       }`}
                     >
                       <Mail className="h-4 w-4" />
@@ -231,7 +231,7 @@ export default function SmartContactSection() {
                     <button
                       type="button"
                       onClick={handleCopyBrief}
-                      className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/[0.08] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-[#BDD9F0] bg-white px-4 py-2.5 text-sm font-semibold text-[#1D3E5E] hover:bg-[#E8F4FD] transition-colors cursor-pointer"
                     >
                       <Copy className="h-4 w-4" />
                       {copied ? 'Copied Brief' : 'Copy Brief'}
@@ -240,7 +240,7 @@ export default function SmartContactSection() {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="text-xs font-medium text-slate-400 hover:text-white underline underline-offset-4 ml-auto cursor-pointer"
+                      className="text-xs font-semibold text-[#466380] hover:text-[#0B2239] underline underline-offset-4 ml-auto cursor-pointer"
                     >
                       Send another enquiry
                     </button>
@@ -252,7 +252,7 @@ export default function SmartContactSection() {
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5"
                       >
                         Full Name *
                       </label>
@@ -263,13 +263,13 @@ export default function SmartContactSection() {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="e.g. Vikram Mehta"
-                        className="w-full rounded-xl border border-white/12 bg-[#060D1A] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-[#4ADCE2] focus:outline-none focus:ring-2 focus:ring-[#4ADCE2]/20"
+                        className="w-full rounded-xl border border-[#BDD9F0] bg-white px-4 py-3 text-sm text-[#0B2239] placeholder-[#89A4BE] focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5"
                       >
                         Business Email *
                       </label>
@@ -280,7 +280,7 @@ export default function SmartContactSection() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@company.com"
-                        className="w-full rounded-xl border border-white/12 bg-[#060D1A] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-[#4ADCE2] focus:outline-none focus:ring-2 focus:ring-[#4ADCE2]/20"
+                        className="w-full rounded-xl border border-[#BDD9F0] bg-white px-4 py-3 text-sm text-[#0B2239] placeholder-[#89A4BE] focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15"
                       />
                     </div>
                   </div>
@@ -289,7 +289,7 @@ export default function SmartContactSection() {
                     <div>
                       <label
                         htmlFor="contact-company"
-                        className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5"
                       >
                         Organization
                       </label>
@@ -299,13 +299,13 @@ export default function SmartContactSection() {
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="Company or Enterprise Name"
-                        className="w-full rounded-xl border border-white/12 bg-[#060D1A] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-[#4ADCE2] focus:outline-none focus:ring-2 focus:ring-[#4ADCE2]/20"
+                        className="w-full rounded-xl border border-[#BDD9F0] bg-white px-4 py-3 text-sm text-[#0B2239] placeholder-[#89A4BE] focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="contact-category"
-                        className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5"
                       >
                         Area of Interest *
                       </label>
@@ -313,10 +313,10 @@ export default function SmartContactSection() {
                         id="contact-category"
                         value={categoryKey}
                         onChange={(e) => setCategoryKey(e.target.value)}
-                        className="w-full rounded-xl border border-white/12 bg-[#060D1A] px-4 py-3 text-sm text-white focus:border-[#4ADCE2] focus:outline-none focus:ring-2 focus:ring-[#4ADCE2]/20"
+                        className="w-full rounded-xl border border-[#BDD9F0] bg-white px-4 py-3 text-sm text-[#0B2239] focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15"
                       >
                         {CATEGORIES.map((cat) => (
-                          <option key={cat.value} value={cat.value} className="bg-[#081120]">
+                          <option key={cat.value} value={cat.value}>
                             {cat.label}
                           </option>
                         ))}
@@ -327,7 +327,7 @@ export default function SmartContactSection() {
                   <div>
                     <label
                       htmlFor="contact-details"
-                      className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5"
+                      className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5"
                     >
                       Project Requirements / Details *
                     </label>
@@ -338,22 +338,22 @@ export default function SmartContactSection() {
                       value={details}
                       onChange={(e) => setDetails(e.target.value)}
                       placeholder="Share your SAP landscape, cloud roadmap, pod size, or hiring mandate..."
-                      className="w-full rounded-xl border border-white/12 bg-[#060D1A] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-[#4ADCE2] focus:outline-none focus:ring-2 focus:ring-[#4ADCE2]/20 resize-y"
+                      className="w-full rounded-xl border border-[#BDD9F0] bg-white px-4 py-3 text-sm text-[#0B2239] placeholder-[#89A4BE] focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15 resize-y"
                     />
                   </div>
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#4F6D8A]">
                       Direct dispatch to{' '}
-                      <span className="text-slate-300 font-medium">{targetDeskEmail}</span>
+                      <span className="text-[#0B2239] font-semibold">{targetDeskEmail}</span>
                     </p>
                     <button
                       type="submit"
                       disabled={submitting}
-                      className={`inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition-all cursor-pointer disabled:opacity-60 ${
+                      className={`inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all cursor-pointer disabled:opacity-60 ${
                         isProcxelRoute
-                          ? 'bg-[#E63973] text-white shadow-[0_10px_28px_-8px_rgba(230,57,115,0.6)] hover:bg-[#FF5E95]'
-                          : 'bg-[#2CAAB0] text-[#040811] shadow-[0_10px_28px_-8px_rgba(44,170,176,0.6)] hover:bg-[#4ADCE2]'
+                          ? 'bg-[#E63973] shadow-[0_10px_28px_-8px_rgba(230,57,115,0.45)] hover:bg-[#D42461]'
+                          : 'bg-gradient-to-r from-[#0E7490] to-[#0284C7] shadow-[0_10px_28px_-8px_rgba(2,132,199,0.45)] hover:brightness-110'
                       }`}
                     >
                       <Send className="h-4 w-4" />

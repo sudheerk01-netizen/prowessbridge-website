@@ -48,7 +48,6 @@ export default function AtsConsolePage() {
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState('');
 
-  // ATS Workbench State
   const [jobProfile, setJobProfile] = useState('');
   const [jdText, setJdText] = useState('');
   const [jdFileMeta, setJdFileMeta] = useState<{ name: string; size: number } | null>(null);
@@ -68,7 +67,6 @@ export default function AtsConsolePage() {
   const cvFileRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
-  // Add robots noindex while on internal /ats route
   useEffect(() => {
     const meta = document.createElement('meta');
     meta.name = 'robots';
@@ -253,7 +251,9 @@ export default function AtsConsolePage() {
     setActiveBatchRole(jobProfile.trim());
     setQueuedCvs([]);
     setPastedResume('');
-    flashNotice(`Screened ${newlyScreened.length} CV${newlyScreened.length === 1 ? '' : 's'} against "${jobProfile.trim()}".`);
+    flashNotice(
+      `Screened ${newlyScreened.length} CV${newlyScreened.length === 1 ? '' : 's'} against "${jobProfile.trim()}".`
+    );
 
     window.setTimeout(() => {
       resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -293,20 +293,20 @@ export default function AtsConsolePage() {
   };
 
   return (
-    <div className="min-h-[82vh] bg-[#040811] py-14">
+    <div className="min-h-[82vh] bg-ice-hero py-14 text-[#0B2239]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Top Breadcrumb & Portal Title */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#C5DFF3] pb-6">
           <div>
-            <div className="flex items-center gap-2 font-mono text-xs text-slate-400">
-              <Link to="/procxel" className="hover:text-[#FF5E95] transition-colors">
+            <div className="flex items-center gap-2 font-mono text-xs text-[#4F6D8A]">
+              <Link to="/procxel" className="hover:text-[#C8235D] transition-colors">
                 ProCXel
               </Link>
               <span>/</span>
-              <span className="text-[#4ADCE2]">Internal ATS Console</span>
+              <span className="font-semibold text-[#0E7490]">Internal ATS Console</span>
             </div>
-            <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-2.5">
-              <ShieldCheck className="h-7 w-7 text-[#4ADCE2]" />
+            <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0B2239] flex items-center gap-2.5">
+              <ShieldCheck className="h-7 w-7 text-[#0E8A91]" />
               ProCXel-Screener Enterprise ATS
             </h1>
           </div>
@@ -315,7 +315,7 @@ export default function AtsConsolePage() {
             href="https://hrms.procxel.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-[#FF5E95]/30 bg-[#E63973]/12 px-4 py-2.5 text-xs font-semibold text-[#FF5E95] hover:bg-[#E63973]/22 transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#FBC7DA] bg-[#FFF0F6] px-4 py-2.5 text-xs font-semibold text-[#C8235D] hover:bg-[#E63973] hover:text-white transition-colors"
           >
             Open ProCXel HRMS Portal
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -324,33 +324,33 @@ export default function AtsConsolePage() {
 
         {/* Transient Toast Notification */}
         {notice && (
-          <div className="rounded-xl border border-[#4ADCE2]/35 bg-[#2CAAB0]/12 px-4 py-3 text-sm text-slate-100 flex items-center gap-2.5">
-            <Sparkles className="h-4 w-4 text-[#4ADCE2] shrink-0" />
+          <div className="rounded-xl border border-[#B0D7F2] bg-[#E3F4FD] px-4 py-3 text-sm font-medium text-[#0B2239] flex items-center gap-2.5 shadow-xs">
+            <Sparkles className="h-4 w-4 text-[#0E7490] shrink-0" />
             <span>{notice}</span>
           </div>
         )}
 
-        {/* AUTHENTICATION GATE (STRICT LIVE HRMS VERIFICATION ONLY) */}
+        {/* AUTHENTICATION GATE */}
         {!session ? (
           <div className="mx-auto max-w-lg py-6">
             <div className="glass-panel rounded-3xl p-7 sm:p-9 space-y-6">
               <div className="space-y-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-300">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-amber-800">
                   <Lock className="h-3 w-3" />
                   Restricted • Internal HR &amp; Directors Only
                 </span>
-                <h2 className="text-2xl font-bold text-white">ProCXel HRMS Sign In</h2>
-                <p className="text-sm text-slate-400 leading-relaxed">
+                <h2 className="text-2xl font-extrabold text-[#0B2239]">ProCXel HRMS Sign In</h2>
+                <p className="text-sm text-[#466380] leading-relaxed">
                   Authenticate directly with your live ProCXel HRMS credentials (
-                  <code className="text-slate-200">@procxel.com</code> or{' '}
-                  <code className="text-slate-200">@prowessbridgetech.com</code>) to unlock batch
-                  CV screening and shortlist export.
+                  <code className="text-[#0E7490] font-semibold">@procxel.com</code> or{' '}
+                  <code className="text-[#0E7490] font-semibold">@prowessbridgetech.com</code>) to
+                  unlock batch CV screening and shortlist export.
                 </p>
               </div>
 
               {authError && (
-                <div className="rounded-xl border border-rose-500/35 bg-rose-500/12 p-3.5 text-xs text-rose-200 flex items-start gap-2.5">
-                  <AlertCircle className="h-4 w-4 shrink-0 text-rose-400 mt-0.5" />
+                <div className="rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs font-medium text-rose-800 flex items-start gap-2.5">
+                  <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
                   <span>{authError}</span>
                 </div>
               )}
@@ -359,7 +359,7 @@ export default function AtsConsolePage() {
                 <div>
                   <label
                     htmlFor="hr-email"
-                    className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5"
+                    className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5"
                   >
                     Official Email / HRMS Username *
                   </label>
@@ -370,14 +370,14 @@ export default function AtsConsolePage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@procxel.com"
-                    className="w-full rounded-xl border border-white/12 bg-[#060D1A] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-[#4ADCE2] focus:outline-none"
+                    className="w-full rounded-xl border border-[#BDD9F0] bg-white px-4 py-3 text-sm text-[#0B2239] placeholder-[#89A4BE] focus:border-[#0284C7] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="hr-password"
-                    className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5"
+                    className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5"
                   >
                     HRMS Password *
                   </label>
@@ -389,13 +389,13 @@ export default function AtsConsolePage() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Enter your HRMS password"
-                      className="w-full rounded-xl border border-white/12 bg-[#060D1A] px-4 pr-11 py-3 text-sm text-white placeholder-slate-500 focus:border-[#4ADCE2] focus:outline-none"
+                      className="w-full rounded-xl border border-[#BDD9F0] bg-white px-4 pr-11 py-3 text-sm text-[#0B2239] placeholder-[#89A4BE] focus:border-[#0284C7] focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPass((v) => !v)}
                       aria-label={showPass ? 'Hide password' : 'Show password'}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#587492] hover:text-[#0B2239] cursor-pointer"
                     >
                       {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
@@ -405,31 +405,32 @@ export default function AtsConsolePage() {
                 <button
                   type="submit"
                   disabled={authLoading}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#2CAAB0] px-5 py-3.5 text-sm font-semibold text-[#040811] hover:bg-[#4ADCE2] transition-colors disabled:opacity-60 cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0E7490] to-[#0284C7] px-5 py-3.5 text-sm font-semibold text-white hover:brightness-110 transition-all disabled:opacity-60 cursor-pointer"
                 >
                   <ShieldCheck className="h-4 w-4" />
                   {authLoading ? 'Verifying with ProCXel HRMS...' : 'Unlock ATS Console'}
                 </button>
               </form>
 
-              <p className="text-[11px] text-slate-500 border-t border-white/[0.08] pt-4">
+              <p className="text-[11px] text-[#587492] border-t border-[#D4E6F6] pt-4">
                 Credentials are verified directly against{' '}
-                <span className="font-mono text-slate-400">hrms.procxel.com/api/auth/login</span>.
-                No passwords are stored in client code.
+                <span className="font-mono font-semibold text-[#1D3E5E]">
+                  hrms.procxel.com/api/auth/login
+                </span>
+                . No passwords are stored in client code.
               </p>
             </div>
           </div>
         ) : (
           /* AUTHENTICATED MULTI-CV BATCH SCREENING WORKBENCH */
           <div className="space-y-8">
-            {/* Active Session & Actions Bar */}
             <div className="glass-panel rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
                 <div className="text-sm">
-                  <span className="text-slate-400">Authorized Session: </span>
-                  <strong className="text-white">{session.displayIdentity}</strong>
-                  <span className="ml-2 font-mono text-xs text-slate-500">
+                  <span className="text-[#4F6D8A]">Authorized Session: </span>
+                  <strong className="text-[#0B2239]">{session.displayIdentity}</strong>
+                  <span className="ml-2 font-mono text-xs text-[#587492]">
                     (Signed in {session.loginTime})
                   </span>
                 </div>
@@ -440,7 +441,7 @@ export default function AtsConsolePage() {
                   type="button"
                   onClick={() => exportCandidatesCsv(candidates)}
                   disabled={candidates.length === 0}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#4ADCE2]/35 bg-[#2CAAB0]/12 px-3.5 py-2 text-xs font-semibold text-[#4ADCE2] hover:bg-[#2CAAB0]/22 disabled:opacity-40 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#B0D7F2] bg-[#E3F4FD] px-3.5 py-2 text-xs font-semibold text-[#0E7490] hover:bg-[#0284C7] hover:text-white disabled:opacity-40 cursor-pointer transition-colors"
                 >
                   <Download className="h-3.5 w-3.5" />
                   Export Shortlist CSV
@@ -448,7 +449,7 @@ export default function AtsConsolePage() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#BDD9F0] bg-white px-3.5 py-2 text-xs font-semibold text-[#1D3E5E] hover:bg-[#E8F4FD] cursor-pointer transition-colors"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                   Lock &amp; Sign Out
@@ -459,26 +460,26 @@ export default function AtsConsolePage() {
             {/* KPI Strip */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="glass-panel rounded-2xl p-5">
-                <div className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#587492]">
                   Screened CVs
                 </div>
-                <div className="mt-1 font-heading text-3xl font-extrabold text-white">
+                <div className="mt-1 font-heading text-3xl font-extrabold text-[#0B2239]">
                   {stats.total}
                 </div>
               </div>
               <div className="glass-panel rounded-2xl p-5">
-                <div className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#587492]">
                   Strong Fit (≥ 85%)
                 </div>
-                <div className="mt-1 font-heading text-3xl font-extrabold text-emerald-400">
+                <div className="mt-1 font-heading text-3xl font-extrabold text-emerald-600">
                   {stats.strong}
                 </div>
               </div>
               <div className="glass-panel rounded-2xl p-5">
-                <div className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#587492]">
                   Average Match Score
                 </div>
-                <div className="mt-1 font-heading text-3xl font-extrabold text-[#4ADCE2]">
+                <div className="mt-1 font-heading text-3xl font-extrabold text-[#0E7490]">
                   {stats.avg}%
                 </div>
               </div>
@@ -486,10 +487,9 @@ export default function AtsConsolePage() {
 
             {/* Two-Column JD & Multi-CV Input Workbench */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Step 1: Job Profile & Target JD */}
               <div className="glass-panel rounded-3xl p-6 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-bold text-white">1. Job Profile &amp; Target JD</h2>
+                  <h2 className="text-lg font-extrabold text-[#0B2239]">1. Job Profile &amp; Target JD</h2>
                   <button
                     type="button"
                     onClick={() => {
@@ -497,14 +497,14 @@ export default function AtsConsolePage() {
                       setJdText('');
                       setJdFileMeta(null);
                     }}
-                    className="text-xs font-medium text-slate-400 hover:text-white cursor-pointer"
+                    className="text-xs font-semibold text-[#4F6D8A] hover:text-[#0B2239] cursor-pointer"
                   >
                     Clear JD
                   </button>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5">
                     Job Profile / Position Title *
                   </label>
                   <input
@@ -512,7 +512,7 @@ export default function AtsConsolePage() {
                     value={jobProfile}
                     onChange={(e) => setJobProfile(e.target.value)}
                     placeholder="e.g. SAP BRIM Convergent Mediation Lead"
-                    className="w-full rounded-xl border border-white/12 bg-[#060D1A] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#4ADCE2] focus:outline-none"
+                    className="w-full rounded-xl border border-[#BDD9F0] bg-white px-3.5 py-2.5 text-sm text-[#0B2239] placeholder-[#89A4BE] focus:border-[#0284C7] focus:outline-none"
                   />
                 </div>
 
@@ -520,7 +520,7 @@ export default function AtsConsolePage() {
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={onDropJd}
                   onClick={() => jdFileRef.current?.click()}
-                  className="rounded-2xl border border-dashed border-white/20 bg-[#060D1A]/80 p-4 text-center hover:border-[#4ADCE2]/60 transition-colors cursor-pointer"
+                  className="rounded-2xl border border-dashed border-[#8EC3EA] bg-[#F4FAFF] p-4 text-center hover:border-[#0284C7] transition-colors cursor-pointer"
                 >
                   <input
                     ref={jdFileRef}
@@ -532,21 +532,21 @@ export default function AtsConsolePage() {
                       e.target.value = '';
                     }}
                   />
-                  <Upload className="mx-auto h-5 w-5 text-[#4ADCE2]" />
-                  <p className="mt-1.5 text-xs font-semibold text-slate-200">
+                  <Upload className="mx-auto h-5 w-5 text-[#0284C7]" />
+                  <p className="mt-1.5 text-xs font-semibold text-[#1D3E5E]">
                     {jdParsing
                       ? 'Parsing Job Description...'
                       : 'Upload Job Description (PDF, DOCX, TXT)'}
                   </p>
                   {jdFileMeta && (
-                    <p className="mt-1 font-mono text-[11px] text-emerald-400">
+                    <p className="mt-1 font-mono text-[11px] font-semibold text-emerald-700">
                       Loaded: {jdFileMeta.name} ({formatBytes(jdFileMeta.size)})
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5">
                     Job Description Text *
                   </label>
                   <textarea
@@ -554,17 +554,18 @@ export default function AtsConsolePage() {
                     value={jdText}
                     onChange={(e) => setJdText(e.target.value)}
                     placeholder="Paste target Job Description requirements, skills, and module scope..."
-                    className="w-full rounded-xl border border-white/12 bg-[#060D1A] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#4ADCE2] focus:outline-none resize-y"
+                    className="w-full rounded-xl border border-[#BDD9F0] bg-white px-3.5 py-2.5 text-sm text-[#0B2239] placeholder-[#89A4BE] focus:border-[#0284C7] focus:outline-none resize-y"
                   />
                 </div>
               </div>
 
-              {/* Step 2: Upload Multiple Candidate CVs */}
               <div className="glass-panel rounded-3xl p-6 flex flex-col justify-between space-y-4">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <h2 className="text-lg font-bold text-white">2. Upload Multiple Candidate CVs</h2>
-                    <span className="font-mono text-xs text-[#4ADCE2]">
+                    <h2 className="text-lg font-extrabold text-[#0B2239]">
+                      2. Upload Multiple Candidate CVs
+                    </h2>
+                    <span className="font-mono text-xs font-bold text-[#0E7490]">
                       {queuedCvs.length} CV{queuedCvs.length === 1 ? '' : 's'} Queued
                     </span>
                   </div>
@@ -573,7 +574,7 @@ export default function AtsConsolePage() {
                     onDragOver={(e) => e.preventDefault()}
                     onDrop={onDropCvs}
                     onClick={() => cvFileRef.current?.click()}
-                    className="rounded-2xl border border-dashed border-white/20 bg-[#060D1A]/80 p-5 text-center hover:border-[#FF5E95]/60 transition-colors cursor-pointer"
+                    className="rounded-2xl border border-dashed border-[#F49CBA] bg-[#FFF7FA] p-5 text-center hover:border-[#E63973] transition-colors cursor-pointer"
                   >
                     <input
                       ref={cvFileRef}
@@ -586,25 +587,25 @@ export default function AtsConsolePage() {
                         e.target.value = '';
                       }}
                     />
-                    <FileText className="mx-auto h-6 w-6 text-[#FF5E95]" />
-                    <p className="mt-2 text-sm font-semibold text-white">
+                    <FileText className="mx-auto h-6 w-6 text-[#D42461]" />
+                    <p className="mt-2 text-sm font-bold text-[#0B2239]">
                       {parsingCount > 0
                         ? `Parsing uploaded CVs (${parsingCount} remaining)...`
                         : 'Click or drag & drop multiple CVs here'}
                     </p>
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-[#587492]">
                       Select multiple PDF, DOCX, or TXT files simultaneously
                     </p>
                   </div>
 
                   {queuedCvs.length > 0 && (
                     <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
-                      <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                      <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[#587492]">
                         <span>Queued Files</span>
                         <button
                           type="button"
                           onClick={() => setQueuedCvs([])}
-                          className="text-rose-400 hover:text-rose-300 cursor-pointer"
+                          className="text-rose-600 hover:text-rose-700 font-semibold cursor-pointer"
                         >
                           Clear Queue
                         </button>
@@ -612,15 +613,15 @@ export default function AtsConsolePage() {
                       {queuedCvs.map((cv, idx) => (
                         <div
                           key={cv.id}
-                          className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#060D1A] px-3 py-2 text-xs"
+                          className="flex items-center justify-between gap-2 rounded-xl border border-[#D4E6F6] bg-[#F4FAFF] px-3 py-2 text-xs"
                         >
                           <div className="flex items-center gap-2 min-w-0">
-                            <span className="font-mono text-[#4ADCE2]">#{idx + 1}</span>
-                            <span className="truncate font-medium text-white">{cv.fileName}</span>
-                            <span className="text-slate-500">{formatBytes(cv.fileSize)}</span>
+                            <span className="font-mono font-bold text-[#0E7490]">#{idx + 1}</span>
+                            <span className="truncate font-semibold text-[#0B2239]">{cv.fileName}</span>
+                            <span className="text-[#587492]">{formatBytes(cv.fileSize)}</span>
                             <span
-                              className={`font-mono text-[10px] ${
-                                cv.status === 'Ready' ? 'text-emerald-400' : 'text-amber-400'
+                              className={`font-mono text-[10px] font-semibold ${
+                                cv.status === 'Ready' ? 'text-emerald-700' : 'text-amber-700'
                               }`}
                             >
                               {cv.status}
@@ -631,7 +632,7 @@ export default function AtsConsolePage() {
                             onClick={() =>
                               setQueuedCvs((prev) => prev.filter((item) => item.id !== cv.id))
                             }
-                            className="text-slate-400 hover:text-white cursor-pointer"
+                            className="text-[#587492] hover:text-[#0B2239] cursor-pointer"
                             aria-label={`Remove ${cv.fileName}`}
                           >
                             <X className="h-3.5 w-3.5" />
@@ -642,7 +643,7 @@ export default function AtsConsolePage() {
                   )}
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5">
                       Or Paste Resume Text Directly (Optional)
                     </label>
                     <textarea
@@ -650,7 +651,7 @@ export default function AtsConsolePage() {
                       value={pastedResume}
                       onChange={(e) => setPastedResume(e.target.value)}
                       placeholder="Paste plain resume text to include in the batch..."
-                      className="w-full rounded-xl border border-white/12 bg-[#060D1A] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#4ADCE2] focus:outline-none resize-y"
+                      className="w-full rounded-xl border border-[#BDD9F0] bg-white px-3.5 py-2.5 text-sm text-[#0B2239] placeholder-[#89A4BE] focus:border-[#0284C7] focus:outline-none resize-y"
                     />
                   </div>
                 </div>
@@ -659,7 +660,7 @@ export default function AtsConsolePage() {
                   type="button"
                   disabled={parsingCount > 0}
                   onClick={handleRunScreening}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2CAAB0] to-[#4ADCE2] px-5 py-3.5 text-sm font-bold text-[#040811] hover:opacity-95 transition-opacity disabled:opacity-50 cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0E7490] to-[#0284C7] px-5 py-3.5 text-sm font-bold text-white hover:brightness-110 transition-all disabled:opacity-50 cursor-pointer"
                 >
                   <Sparkles className="h-4 w-4" />
                   {parsingCount > 0
@@ -676,15 +677,17 @@ export default function AtsConsolePage() {
               <div ref={resultsRef} className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4ADCE2]">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0E8A91]">
                       Batch Screening Report
                     </span>
-                    <h3 className="text-xl font-bold text-white">
+                    <h3 className="text-xl font-extrabold text-[#0B2239]">
                       Evaluated {activeBatch.length} CV{activeBatch.length === 1 ? '' : 's'} for
                       &ldquo;{activeBatchRole}&rdquo;
                     </h3>
                   </div>
-                  <span className="text-xs text-slate-400">Sorted by Highest Match Score</span>
+                  <span className="text-xs font-medium text-[#4F6D8A]">
+                    Sorted by Highest Match Score
+                  </span>
                 </div>
 
                 <div className="grid grid-cols-1 gap-5">
@@ -693,10 +696,7 @@ export default function AtsConsolePage() {
                     const circ = 2 * Math.PI * radius;
                     const offset = circ - (cand.score / 100) * circ;
                     return (
-                      <div
-                        key={cand.id}
-                        className="glass-panel rounded-3xl p-6 space-y-5"
-                      >
+                      <div key={cand.id} className="glass-panel rounded-3xl p-6 space-y-5">
                         <div className="flex flex-col sm:flex-row sm:items-center gap-5">
                           <div className="relative h-24 w-24 shrink-0">
                             <svg className="h-24 w-24 -rotate-90" viewBox="0 0 104 104">
@@ -705,7 +705,7 @@ export default function AtsConsolePage() {
                                 cy="52"
                                 r={radius}
                                 fill="none"
-                                stroke="rgba(148,163,184,0.14)"
+                                stroke="#DCECF8"
                                 strokeWidth="8"
                               />
                               <circle
@@ -715,10 +715,10 @@ export default function AtsConsolePage() {
                                 fill="none"
                                 stroke={
                                   cand.score >= 85
-                                    ? '#34D399'
+                                    ? '#059669'
                                     : cand.score >= 65
-                                      ? '#4ADCE2'
-                                      : '#FB7185'
+                                      ? '#0284C7'
+                                      : '#E11D48'
                                 }
                                 strokeWidth="8"
                                 strokeLinecap="round"
@@ -727,7 +727,7 @@ export default function AtsConsolePage() {
                               />
                             </svg>
                             <div className="absolute inset-0 flex flex-col items-center justify-center">
-                              <span className="font-heading text-xl font-extrabold text-white">
+                              <span className="font-heading text-xl font-extrabold text-[#0B2239]">
                                 {cand.score}%
                               </span>
                             </div>
@@ -735,31 +735,31 @@ export default function AtsConsolePage() {
 
                           <div className="space-y-1.5 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
+                              <span className="rounded-md bg-[#E3F4FD] border border-[#BDE0F7] px-2 py-0.5 font-mono text-[11px] font-bold text-[#0B2239]">
                                 RANK #{idx + 1}
                               </span>
                               <span
-                                className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                                className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold border ${
                                   cand.score >= 85
-                                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                     : cand.score >= 65
-                                      ? 'bg-[#2CAAB0]/15 text-[#4ADCE2] border border-[#4ADCE2]/30'
-                                      : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
+                                      ? 'bg-[#E3F4FD] text-[#0E7490] border-[#BDE0F7]'
+                                      : 'bg-rose-50 text-rose-700 border-rose-200'
                                 }`}
                               >
                                 {cand.recommendation}
                               </span>
                             </div>
-                            <h4 className="text-lg font-bold text-white">{cand.name}</h4>
-                            <p className="text-xs text-slate-400">
-                              Role: <strong className="text-slate-200">{cand.role}</strong> • File:{' '}
+                            <h4 className="text-lg font-extrabold text-[#0B2239]">{cand.name}</h4>
+                            <p className="text-xs text-[#4F6D8A]">
+                              Role: <strong className="text-[#0B2239]">{cand.role}</strong> • File:{' '}
                               {cand.fileName} • {cand.email} • {cand.phone}
                             </p>
                           </div>
                         </div>
 
-                        <div className="rounded-2xl border border-white/[0.07] bg-[#060D1A]/80 p-4 space-y-3">
-                          <div className="flex items-center justify-between font-mono text-[11px] text-slate-400">
+                        <div className="rounded-2xl border border-[#D4E6F6] bg-[#F4FAFF] p-4 space-y-3">
+                          <div className="flex items-center justify-between font-mono text-[11px] font-semibold text-[#587492]">
                             <span>JD SKILL &amp; KEYWORD MATCH BREAKDOWN</span>
                             <span>
                               {cand.matchedSkills.length} Matched • {cand.missingSkills.length} Gaps
@@ -769,7 +769,7 @@ export default function AtsConsolePage() {
                             {cand.matchedSkills.map((s) => (
                               <span
                                 key={`m-${s}`}
-                                className="inline-flex items-center gap-1 rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-200"
+                                className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-800"
                               >
                                 <CheckCircle2 className="h-3 w-3" />
                                 {s}
@@ -778,7 +778,7 @@ export default function AtsConsolePage() {
                             {cand.missingSkills.map((s) => (
                               <span
                                 key={`g-${s}`}
-                                className="inline-flex items-center gap-1 rounded-md border border-rose-500/25 bg-rose-500/10 px-2 py-0.5 text-xs text-rose-200"
+                                className="inline-flex items-center gap-1 rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-800"
                               >
                                 <X className="h-3 w-3" />
                                 {s}
@@ -796,16 +796,18 @@ export default function AtsConsolePage() {
             {/* Step 3: Ranked Candidate Leaderboard */}
             <div className="glass-panel rounded-3xl p-6 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <h3 className="text-lg font-bold text-white">3. Ranked Candidate Shortlist</h3>
+                <h3 className="text-lg font-extrabold text-[#0B2239]">
+                  3. Ranked Candidate Shortlist
+                </h3>
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="relative">
-                    <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                    <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#587492]" />
                     <input
                       type="search"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Filter shortlist..."
-                      className="rounded-xl border border-white/12 bg-[#060D1A] pl-9 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-[#4ADCE2] focus:outline-none"
+                      className="rounded-xl border border-[#BDD9F0] bg-white pl-9 pr-3 py-1.5 text-xs text-[#0B2239] placeholder-[#89A4BE] focus:border-[#0284C7] focus:outline-none"
                     />
                   </div>
                   <button
@@ -815,7 +817,7 @@ export default function AtsConsolePage() {
                       setActiveBatch([]);
                       flashNotice('Candidate shortlist reset.');
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-rose-300 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#CBE2F6] bg-white px-3 py-1.5 text-xs font-semibold text-[#33506D] hover:text-rose-600 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Reset List
@@ -826,7 +828,7 @@ export default function AtsConsolePage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="border-b border-white/[0.08] font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                    <tr className="border-b border-[#CBE2F6] font-mono text-[11px] uppercase tracking-wider text-[#587492]">
                       <th className="py-3 pr-4">Rank</th>
                       <th className="py-3 pr-4">Candidate</th>
                       <th className="py-3 pr-4">Job Profile</th>
@@ -836,10 +838,10 @@ export default function AtsConsolePage() {
                       <th className="py-3">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/[0.06]">
+                  <tbody className="divide-y divide-[#DFEEF9]">
                     {filteredLeaderboard.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="py-10 text-center text-xs text-slate-400">
+                        <td colSpan={7} className="py-10 text-center text-xs text-[#587492]">
                           {candidates.length === 0
                             ? 'No CVs screened yet. Enter a Job Profile, upload a JD, attach CVs, and run batch screening.'
                             : 'No candidates match your filter query.'}
@@ -847,18 +849,22 @@ export default function AtsConsolePage() {
                       </tr>
                     ) : (
                       filteredLeaderboard.map((c, idx) => (
-                        <tr key={c.id} className="hover:bg-white/[0.02]">
-                          <td className="py-3.5 pr-4 font-mono text-xs text-[#4ADCE2]">
+                        <tr key={c.id} className="hover:bg-[#EFF7FD]/70">
+                          <td className="py-3.5 pr-4 font-mono text-xs font-bold text-[#0E7490]">
                             #{idx + 1}
                           </td>
                           <td className="py-3.5 pr-4">
-                            <div className="font-semibold text-white">{c.name}</div>
-                            <div className="text-xs text-slate-500">{c.fileName}</div>
+                            <div className="font-bold text-[#0B2239]">{c.name}</div>
+                            <div className="text-xs text-[#587492]">{c.fileName}</div>
                           </td>
-                          <td className="py-3.5 pr-4 text-xs text-slate-300">{c.role}</td>
-                          <td className="py-3.5 pr-4 font-mono font-bold text-white">{c.score}%</td>
-                          <td className="py-3.5 pr-4 text-xs text-slate-200">{c.recommendation}</td>
-                          <td className="py-3.5 pr-4 text-xs text-slate-400 max-w-xs truncate">
+                          <td className="py-3.5 pr-4 text-xs font-medium text-[#33506D]">{c.role}</td>
+                          <td className="py-3.5 pr-4 font-mono font-extrabold text-[#0B2239]">
+                            {c.score}%
+                          </td>
+                          <td className="py-3.5 pr-4 text-xs font-semibold text-[#1D3E5E]">
+                            {c.recommendation}
+                          </td>
+                          <td className="py-3.5 pr-4 text-xs text-[#466380] max-w-xs truncate">
                             {c.matchedSkills.slice(0, 4).join(', ')}
                             {c.matchedSkills.length > 4 ? '…' : ''}
                           </td>
@@ -870,7 +876,7 @@ export default function AtsConsolePage() {
                                 setActiveBatchRole(c.role);
                                 resultsRef.current?.scrollIntoView({ behavior: 'smooth' });
                               }}
-                              className="rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-slate-200 hover:border-[#4ADCE2]/50 hover:text-white cursor-pointer"
+                              className="rounded-lg border border-[#BDD9F0] bg-white px-2.5 py-1 text-xs font-semibold text-[#0E7490] hover:bg-[#0284C7] hover:text-white cursor-pointer transition-colors"
                             >
                               Inspect
                             </button>

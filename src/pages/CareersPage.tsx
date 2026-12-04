@@ -121,29 +121,29 @@ export default function CareersPage() {
   };
 
   return (
-    <div className="bg-[#040811]">
+    <div className="bg-[#EEF6FC] text-[#0B2239]">
       {/* HERO & CULTURE VALUES */}
-      <section className="relative overflow-hidden border-b border-white/[0.08] pt-14 pb-20">
-        <div className="pointer-events-none absolute inset-0 bg-arch-grid opacity-55" />
-        <div className="pointer-events-none absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-[#2CAAB0]/15 blur-3xl" />
+      <section className="bg-ice-hero relative overflow-hidden border-b border-[#C5DFF3] pt-14 pb-20">
+        <div className="pointer-events-none absolute inset-0 bg-arch-grid opacity-65" />
+        <div className="pointer-events-none absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-[#38BDF8]/20 blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 font-mono text-xs text-slate-400">
-            <Link to="/" className="hover:text-[#4ADCE2] transition-colors">
+          <div className="flex items-center gap-2 font-mono text-xs text-[#4F6D8A]">
+            <Link to="/" className="hover:text-[#0E7490] transition-colors">
               Home
             </Link>
             <span>/</span>
-            <span className="text-[#4ADCE2]">Careers</span>
+            <span className="font-semibold text-[#0E7490]">Careers</span>
           </div>
 
           <div className="mt-6 max-w-3xl space-y-4">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADCE2]">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#0E8A91]">
               Current &amp; Urgent Openings
             </p>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight">
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-[#0B2239] leading-tight">
               Work with Global Enterprises. Make a Measurable Impact.
             </h1>
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+            <p className="text-base sm:text-lg text-[#365472] leading-relaxed">
               Explore active requisitions across our certified SAP S/4HANA &amp; BRIM transformation
               pods and enterprise engineering practice. Apply directly to our ProCXel HRMS hiring
               desk.
@@ -156,11 +156,11 @@ export default function CareersPage() {
               const Icon = pillar.icon;
               return (
                 <div key={pillar.title} className="glass-panel rounded-2xl p-6 space-y-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#4ADCE2]/30 bg-[#2CAAB0]/12 text-[#4ADCE2]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#B0D7F2] bg-[#E3F4FD] text-[#0E7490]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h2 className="text-base font-bold text-white">{pillar.title}</h2>
-                  <p className="text-xs leading-relaxed text-slate-400">{pillar.desc}</p>
+                  <h2 className="text-base font-bold text-[#0B2239]">{pillar.title}</h2>
+                  <p className="text-xs leading-relaxed text-[#466380]">{pillar.desc}</p>
                 </div>
               );
             })}
@@ -169,27 +169,26 @@ export default function CareersPage() {
       </section>
 
       {/* ACTIVE OPENINGS BOARD */}
-      <section className="py-20 bg-[#060D1A]">
+      <section className="py-20 bg-[#EEF6FC]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
-          {/* Header + Live HRMS Sync Indicator */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADCE2]">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#0E8A91]">
                 Active Requirements
               </p>
-              <h2 className="mt-1.5 text-3xl font-bold text-white">
+              <h2 className="mt-1.5 text-3xl font-extrabold text-[#0B2239]">
                 Current &amp; Priority Requisitions
               </h2>
             </div>
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#081120] px-3.5 py-1.5 font-mono text-[11px] text-slate-300 self-start sm:self-auto">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#BDD9F0] bg-white/85 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[#1D3E5E] self-start sm:self-auto">
               <Radio
                 className={`h-3.5 w-3.5 ${
                   dataSource === 'live'
-                    ? 'text-emerald-400'
+                    ? 'text-emerald-600'
                     : dataSource === 'syncing'
-                      ? 'text-[#4ADCE2] animate-pulse'
-                      : 'text-slate-400'
+                      ? 'text-[#0284C7] animate-pulse'
+                      : 'text-[#587492]'
                 }`}
               />
               {dataSource === 'live'
@@ -203,13 +202,13 @@ export default function CareersPage() {
           {/* Search Bar & Quick Filter Pills */}
           <div className="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#587492]" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search by role, SAP module (BRIM, ABAP, BODS, EMIGALL, FI-CA), or ref code..."
-                className="w-full rounded-xl border border-white/12 bg-[#040811] pl-11 pr-4 py-3 text-sm text-white placeholder-slate-500 focus:border-[#4ADCE2] focus:outline-none focus:ring-2 focus:ring-[#4ADCE2]/20"
+                className="w-full rounded-xl border border-[#BDD9F0] bg-white pl-11 pr-4 py-3 text-sm text-[#0B2239] placeholder-[#89A4BE] focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15"
               />
             </div>
 
@@ -224,8 +223,8 @@ export default function CareersPage() {
                       onClick={() => setActiveFilter(f.key)}
                       className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer border ${
                         active
-                          ? 'border-[#4ADCE2]/50 bg-[#2CAAB0]/20 text-white'
-                          : 'border-white/[0.08] bg-white/[0.025] text-slate-400 hover:text-white'
+                          ? 'border-[#0284C7] bg-[#0B2239] text-white'
+                          : 'border-[#CBE2F6] bg-white text-[#33506D] hover:border-[#0284C7]/60 hover:text-[#0B2239]'
                       }`}
                     >
                       {f.label}
@@ -234,8 +233,8 @@ export default function CareersPage() {
                 })}
               </div>
 
-              <span className="font-mono text-xs text-slate-400">
-                Showing <strong className="text-white">{filteredJobs.length}</strong> Active Opening
+              <span className="font-mono text-xs text-[#4F6D8A]">
+                Showing <strong className="text-[#0B2239]">{filteredJobs.length}</strong> Active Opening
                 {filteredJobs.length === 1 ? '' : 's'}
               </span>
             </div>
@@ -244,11 +243,11 @@ export default function CareersPage() {
           {/* Scannable Job Cards Grid or 0-Results Empty State */}
           {filteredJobs.length === 0 ? (
             <div className="glass-panel rounded-3xl p-12 text-center space-y-4">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-slate-400">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#CBE2F6] bg-[#E8F4FD] text-[#0E7490]">
                 <Search className="h-5 w-5" />
               </div>
-              <h3 className="text-xl font-bold text-white">No openings match your current filter</h3>
-              <p className="text-sm text-slate-400 max-w-md mx-auto">
+              <h3 className="text-xl font-bold text-[#0B2239]">No openings match your current filter</h3>
+              <p className="text-sm text-[#466380] max-w-md mx-auto">
                 Try clearing your search or switching practice filters—or submit your resume to our
                 general consulting talent pool below.
               </p>
@@ -258,7 +257,7 @@ export default function CareersPage() {
                   setQuery('');
                   setActiveFilter('all');
                 }}
-                className="inline-flex items-center gap-2 rounded-full border border-[#4ADCE2]/40 bg-[#2CAAB0]/15 px-5 py-2.5 text-xs font-semibold text-[#4ADCE2] hover:bg-[#2CAAB0]/25 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#0284C7]/40 bg-[#E3F4FD] px-5 py-2.5 text-xs font-semibold text-[#0E7490] hover:bg-[#0284C7] hover:text-white transition-colors cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset All Filters
@@ -283,45 +282,49 @@ export default function CareersPage() {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
                           {job.urgent && (
-                            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF5E95]/30 bg-[#E63973]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#FF5E95]">
-                              <span className="h-1.5 w-1.5 rounded-full bg-[#FF5E95]" />
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FBC7DA] bg-[#FFF0F6] px-2.5 py-0.5 text-[11px] font-bold text-[#C8235D]">
+                              <span className="h-1.5 w-1.5 rounded-full bg-[#E63973]" />
                               Priority
                             </span>
                           )}
-                          <span className="rounded-full border border-[#4ADCE2]/25 bg-[#2CAAB0]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#4ADCE2]">
+                          <span className="rounded-full border border-[#BDE0F7] bg-[#E3F4FD] px-2.5 py-0.5 text-[11px] font-bold text-[#0E7490]">
                             {job.department}
                           </span>
-                          <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-slate-300">
+                          <span className="rounded-full border border-[#D4E6F6] bg-[#F4FAFF] px-2.5 py-0.5 text-[11px] font-medium text-[#33506D]">
                             {job.employmentType}
                           </span>
                         </div>
-                        <span className="font-mono text-[11px] text-slate-500">#{job.id}</span>
+                        <span className="font-mono text-[11px] font-semibold text-[#587492]">
+                          #{job.id}
+                        </span>
                       </div>
 
                       {/* Title & Summary */}
                       <div>
-                        <h3 className="text-xl font-bold text-white leading-snug">{job.title}</h3>
-                        <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-400">
+                        <h3 className="text-xl font-extrabold text-[#0B2239] leading-snug">
+                          {job.title}
+                        </h3>
+                        <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#4F6D8A]">
                           <span className="inline-flex items-center gap-1.5">
-                            <MapPin className="h-3.5 w-3.5 text-[#4ADCE2]" />
+                            <MapPin className="h-3.5 w-3.5 text-[#0E8A91]" />
                             {job.location}
                           </span>
                           <span className="inline-flex items-center gap-1.5">
-                            <Briefcase className="h-3.5 w-3.5 text-[#4ADCE2]" />
+                            <Briefcase className="h-3.5 w-3.5 text-[#0E8A91]" />
                             {job.experience}
                           </span>
                         </div>
-                        <p className="mt-3 text-sm leading-relaxed text-slate-300 line-clamp-3">
+                        <p className="mt-3 text-sm leading-relaxed text-[#365472] line-clamp-3">
                           {job.description}
                         </p>
                       </div>
 
-                      {/* Clean Scannable Skill Chips (Max 5 + "+N more") */}
+                      {/* Clean Scannable Skill Chips */}
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {visibleTags.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-slate-200"
+                            className="rounded-lg border border-[#D4E6F6] bg-[#F4FAFF] px-2.5 py-1 text-xs font-semibold text-[#1D3E5E]"
                           >
                             {tag}
                           </span>
@@ -330,7 +333,7 @@ export default function CareersPage() {
                           <button
                             type="button"
                             onClick={() => openDrawer(job, 'overview')}
-                            className="rounded-lg border border-[#4ADCE2]/25 bg-[#2CAAB0]/10 px-2.5 py-1 text-xs font-semibold text-[#4ADCE2] hover:bg-[#2CAAB0]/20 transition-colors cursor-pointer"
+                            className="rounded-lg border border-[#BDE0F7] bg-[#E3F4FD] px-2.5 py-1 text-xs font-bold text-[#0E7490] hover:bg-[#0284C7] hover:text-white transition-colors cursor-pointer"
                           >
                             +{extraTagCount} more
                           </button>
@@ -339,18 +342,18 @@ export default function CareersPage() {
                     </div>
 
                     {/* Footer Action Strip */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-5">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D4E6F6] pt-5">
                       <button
                         type="button"
                         onClick={() => openDrawer(job, 'overview')}
-                        className="text-xs font-semibold text-slate-300 hover:text-[#4ADCE2] transition-colors cursor-pointer"
+                        className="text-xs font-bold text-[#33506D] hover:text-[#0E7490] transition-colors cursor-pointer"
                       >
                         View Scope &amp; Responsibilities →
                       </button>
                       <button
                         type="button"
                         onClick={() => openDrawer(job, 'apply')}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#2CAAB0] px-4 py-2 text-xs font-semibold text-[#040811] hover:bg-[#4ADCE2] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0E7490] to-[#0284C7] px-4 py-2 text-xs font-semibold text-white hover:brightness-110 transition-all cursor-pointer"
                       >
                         Quick Apply
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -363,16 +366,16 @@ export default function CareersPage() {
           )}
 
           {/* Talent Pool General Application Banner */}
-          <div className="glass-panel rounded-3xl p-7 sm:p-9 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 border-l-2 border-l-[#E63973]">
+          <div className="glass-panel rounded-3xl p-7 sm:p-9 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 border-l-4 border-l-[#E63973]">
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FF5E95]">
+              <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#C8235D]">
                 <Sparkles className="h-3.5 w-3.5" />
                 Talent Pool Invitation
               </div>
-              <h3 className="text-2xl font-bold text-white">
+              <h3 className="text-2xl font-extrabold text-[#0B2239]">
                 Looking for another SAP module or Cloud leadership role?
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-[#365472] leading-relaxed">
                 We continuously expand our consulting pods. Submit your resume to our ProCXel talent
                 pool and practice leads will reach out immediately when aligned client mandates
                 open.
@@ -381,7 +384,7 @@ export default function CareersPage() {
             <button
               type="button"
               onClick={() => openDrawer(TALENT_POOL_JOB, 'apply')}
-              className="shrink-0 inline-flex items-center gap-2 rounded-full bg-[#E63973] px-6 py-3 text-sm font-semibold text-white hover:bg-[#FF5E95] transition-colors cursor-pointer"
+              className="shrink-0 inline-flex items-center gap-2 rounded-full bg-[#E63973] px-6 py-3 text-sm font-semibold text-white hover:bg-[#D42461] transition-colors cursor-pointer"
             >
               Submit General Profile
               <ArrowUpRight className="h-4 w-4" />

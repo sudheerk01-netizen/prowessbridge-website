@@ -53,29 +53,29 @@ export default function ServicesPage() {
   };
 
   return (
-    <div className="bg-[#040811]">
+    <div className="bg-[#EEF6FC] text-[#0B2239]">
       {/* HERO & ANIMATED SLIDING-PILL TABS */}
-      <section className="relative overflow-hidden border-b border-white/[0.08] pt-14 pb-16">
-        <div className="pointer-events-none absolute inset-0 bg-arch-grid opacity-55" />
-        <div className="pointer-events-none absolute -top-24 left-1/3 h-80 w-80 rounded-full bg-[#2CAAB0]/15 blur-3xl" />
+      <section className="bg-ice-hero relative overflow-hidden border-b border-[#C5DFF3] pt-14 pb-16">
+        <div className="pointer-events-none absolute inset-0 bg-arch-grid opacity-65" />
+        <div className="pointer-events-none absolute -top-24 left-1/3 h-80 w-80 rounded-full bg-[#38BDF8]/20 blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 font-mono text-xs text-slate-400">
-            <Link to="/" className="hover:text-[#4ADCE2] transition-colors">
+          <div className="flex items-center gap-2 font-mono text-xs text-[#4F6D8A]">
+            <Link to="/" className="hover:text-[#0E7490] transition-colors">
               Home
             </Link>
             <span>/</span>
-            <span className="text-[#4ADCE2]">Services</span>
+            <span className="font-semibold text-[#0E7490]">Services</span>
           </div>
 
           <div className="mt-6 max-w-3xl space-y-4">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADCE2]">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#0E8A91]">
               Enterprise Capabilities
             </p>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight">
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-[#0B2239] leading-tight">
               Technology, SAP &amp; Operations Designed to Move You Forward.
             </h1>
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+            <p className="text-base sm:text-lg text-[#365472] leading-relaxed">
               Comprehensive enterprise consulting across SAP S/4HANA &amp; BRIM, Cloud &amp;
               Software Engineering, Supply Chain Logistics, and Dedicated Offshore Pods.
             </p>
@@ -83,7 +83,7 @@ export default function ServicesPage() {
 
           {/* Animated Sliding-Pill Service Tab Switcher */}
           <div
-            className="mt-10 inline-flex flex-wrap gap-1.5 rounded-2xl border border-white/10 bg-[#081120]/90 p-1.5"
+            className="mt-10 inline-flex flex-wrap gap-1.5 rounded-2xl border border-[#BDD9F0] bg-white/85 p-1.5 shadow-sm"
             role="tablist"
             aria-label="Enterprise Service Practices"
           >
@@ -99,14 +99,14 @@ export default function ServicesPage() {
                   aria-selected={isActive}
                   onClick={() => selectTab(tab.id)}
                   className={`relative flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors cursor-pointer ${
-                    isActive ? 'text-[#040811]' : 'text-slate-300 hover:text-white'
+                    isActive ? 'text-white' : 'text-[#33506D] hover:text-[#0B2239]'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="services-tab-pill"
                       transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-[#2CAAB0] shadow-[0_8px_24px_-6px_rgba(44,170,176,0.65)]"
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#0E7490] to-[#0284C7] shadow-[0_8px_22px_-6px_rgba(2,132,199,0.5)]"
                     />
                   )}
                   <Icon className="relative h-4 w-4" />
@@ -119,7 +119,7 @@ export default function ServicesPage() {
       </section>
 
       {/* ACTIVE SERVICE TAB CONTENT */}
-      <section className="py-20 bg-[#060D1A]">
+      <section className="py-20 bg-[#EEF6FC]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <AnimatePresence mode="wait">
             {activeTab === 'sap' && (
@@ -132,13 +132,13 @@ export default function ServicesPage() {
                 className="space-y-12"
               >
                 <div className="max-w-3xl space-y-2.5">
-                  <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADCE2]">
+                  <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#0E8A91]">
                     Enterprise ERP
                   </p>
-                  <h2 className="text-3xl font-bold text-white">
+                  <h2 className="text-3xl font-extrabold text-[#0B2239]">
                     SAP S/4HANA &amp; BRIM Implementation &amp; Functional Modules
                   </h2>
-                  <p className="text-slate-400">
+                  <p className="text-[#466380]">
                     From Greenfield Clean Core implementations and Brownfield migrations to high-volume
                     BRIM billing, BTP extensions, and 24/7 AMS production support.
                   </p>
@@ -148,23 +148,23 @@ export default function ServicesPage() {
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                   <div className="glass-panel rounded-3xl p-7 sm:p-8 space-y-5">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#2CAAB0]/15 border border-[#4ADCE2]/30 text-[#4ADCE2]">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E3F4FD] border border-[#B0D7F2] text-[#0E7490]">
                         <Layers className="h-5 w-5" />
                       </div>
                       <div>
-                        <span className="font-mono text-[11px] uppercase tracking-wider text-[#4ADCE2]">
+                        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0E8A91]">
                           Transformation
                         </span>
-                        <h3 className="text-xl font-bold text-white">
+                        <h3 className="text-xl font-extrabold text-[#0B2239]">
                           SAP S/4HANA Migration &amp; Implementation
                         </h3>
                       </div>
                     </div>
-                    <p className="text-sm text-slate-300 leading-relaxed">
+                    <p className="text-sm text-[#365472] leading-relaxed">
                       End-to-end transformation roadmap, architecture assessment, brownfield system
                       conversion, and clean core implementation with zero business disruption.
                     </p>
-                    <ul className="space-y-2.5 text-sm text-slate-300">
+                    <ul className="space-y-2.5 text-sm text-[#284766]">
                       {[
                         'Assessment, Business Case & Roadmap Formulation',
                         'Brownfield System Conversion & Selective Data Transition',
@@ -172,7 +172,7 @@ export default function ServicesPage() {
                         'Custom Code Remediation & Performance Tuning for SAP HANA'
                       ].map((pt) => (
                         <li key={pt} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#4ADCE2] mt-0.5" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0E8A91] mt-0.5" />
                           <span>{pt}</span>
                         </li>
                       ))}
@@ -181,23 +181,23 @@ export default function ServicesPage() {
 
                   <div className="glass-panel rounded-3xl p-7 sm:p-8 space-y-5">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#2CAAB0]/15 border border-[#4ADCE2]/30 text-[#4ADCE2]">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E3F4FD] border border-[#B0D7F2] text-[#0E7490]">
                         <ShieldCheck className="h-5 w-5" />
                       </div>
                       <div>
-                        <span className="font-mono text-[11px] uppercase tracking-wider text-[#4ADCE2]">
+                        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0E8A91]">
                           Operations
                         </span>
-                        <h3 className="text-xl font-bold text-white">
+                        <h3 className="text-xl font-extrabold text-[#0B2239]">
                           SAP Application Managed Services (AMS)
                         </h3>
                       </div>
                     </div>
-                    <p className="text-sm text-slate-300 leading-relaxed">
+                    <p className="text-sm text-[#365472] leading-relaxed">
                       Dedicated Level 1 to Level 3 production support, functional enhancements,
                       quarterly upgrade management, and SLA-guaranteed incident resolution.
                     </p>
-                    <ul className="space-y-2.5 text-sm text-slate-300">
+                    <ul className="space-y-2.5 text-sm text-[#284766]">
                       {[
                         '24/7 Production System Monitoring & Hypercare',
                         'Functional & Technical Change Requests (ABAP / Fiori / BTP)',
@@ -205,7 +205,7 @@ export default function ServicesPage() {
                         'Certified SAP Talent Pods On-Demand'
                       ].map((pt) => (
                         <li key={pt} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#4ADCE2] mt-0.5" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0E8A91] mt-0.5" />
                           <span>{pt}</span>
                         </li>
                       ))}
@@ -216,10 +216,12 @@ export default function ServicesPage() {
                 {/* Full 6 SAP Modules Grid */}
                 <div className="space-y-5">
                   <div className="flex items-center justify-between flex-wrap gap-2">
-                    <h3 className="text-xl font-bold text-white">
+                    <h3 className="text-xl font-extrabold text-[#0B2239]">
                       Supported SAP Functional &amp; Technical Modules
                     </h3>
-                    <span className="font-mono text-xs text-slate-400">6 Core Practice Areas</span>
+                    <span className="font-mono text-xs font-semibold text-[#587492]">
+                      6 Core Practice Areas
+                    </span>
                   </div>
                   <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                     {SAP_MODULES.map((mod) => (
@@ -227,11 +229,11 @@ export default function ServicesPage() {
                         key={mod.code}
                         className="glass-panel glass-panel-hover rounded-2xl p-6 space-y-2.5"
                       >
-                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4ADCE2]">
+                        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0E7490]">
                           {mod.code}
                         </span>
-                        <h4 className="text-lg font-bold text-white">{mod.title}</h4>
-                        <p className="text-sm leading-relaxed text-slate-400">{mod.description}</p>
+                        <h4 className="text-lg font-bold text-[#0B2239]">{mod.title}</h4>
+                        <p className="text-sm leading-relaxed text-[#466380]">{mod.description}</p>
                       </div>
                     ))}
                   </div>
@@ -249,13 +251,13 @@ export default function ServicesPage() {
                 className="space-y-10"
               >
                 <div className="max-w-3xl space-y-2.5">
-                  <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADCE2]">
+                  <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#0E8A91]">
                     Modern Tech Stack
                   </p>
-                  <h2 className="text-3xl font-bold text-white">
+                  <h2 className="text-3xl font-extrabold text-[#0B2239]">
                     Software Engineering, Multi-Cloud &amp; DevOps
                   </h2>
-                  <p className="text-slate-400">
+                  <p className="text-[#466380]">
                     Architecting resilient full-stack applications, distributed microservices,
                     multi-cloud infrastructure, and automated quality engineering suites.
                   </p>
@@ -300,20 +302,20 @@ export default function ServicesPage() {
                     const Icon = card.icon;
                     return (
                       <div key={card.title} className="glass-panel rounded-3xl p-7 space-y-5">
-                        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#2CAAB0]/15 border border-[#4ADCE2]/30 text-[#4ADCE2]">
+                        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E3F4FD] border border-[#B0D7F2] text-[#0E7490]">
                           <Icon className="h-5 w-5" />
                         </div>
                         <div>
-                          <span className="font-mono text-[11px] uppercase tracking-wider text-[#4ADCE2]">
+                          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0E8A91]">
                             {card.tag}
                           </span>
-                          <h3 className="mt-1 text-xl font-bold text-white">{card.title}</h3>
+                          <h3 className="mt-1 text-xl font-extrabold text-[#0B2239]">{card.title}</h3>
                         </div>
-                        <p className="text-sm text-slate-300 leading-relaxed">{card.desc}</p>
-                        <ul className="space-y-2 text-sm text-slate-300">
+                        <p className="text-sm text-[#365472] leading-relaxed">{card.desc}</p>
+                        <ul className="space-y-2 text-sm text-[#284766]">
                           {card.bullets.map((b) => (
                             <li key={b} className="flex items-center gap-2">
-                              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#4ADCE2]" />
+                              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0E8A91]" />
                               <span>{b}</span>
                             </li>
                           ))}
@@ -335,13 +337,13 @@ export default function ServicesPage() {
                 className="space-y-10"
               >
                 <div className="max-w-3xl space-y-2.5">
-                  <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADCE2]">
+                  <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#0E8A91]">
                     Operations &amp; Logistics
                   </p>
-                  <h2 className="text-3xl font-bold text-white">
+                  <h2 className="text-3xl font-extrabold text-[#0B2239]">
                     Supply Chain Planning &amp; Logistics Execution
                   </h2>
-                  <p className="text-slate-400">
+                  <p className="text-[#466380]">
                     Connecting enterprise technology with operational logistics to eliminate friction
                     and elevate end-to-end inventory visibility.
                   </p>
@@ -398,21 +400,21 @@ export default function ServicesPage() {
                     return (
                       <div key={card.title} className="glass-panel rounded-3xl p-7 space-y-4">
                         <div className="flex items-center gap-3">
-                          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2CAAB0]/15 border border-[#4ADCE2]/30 text-[#4ADCE2]">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E3F4FD] border border-[#B0D7F2] text-[#0E7490]">
                             <Icon className="h-5 w-5" />
                           </div>
                           <div>
-                            <span className="font-mono text-[11px] uppercase tracking-wider text-[#4ADCE2]">
+                            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0E8A91]">
                               {card.tag}
                             </span>
-                            <h3 className="text-xl font-bold text-white">{card.title}</h3>
+                            <h3 className="text-xl font-extrabold text-[#0B2239]">{card.title}</h3>
                           </div>
                         </div>
-                        <p className="text-sm text-slate-300 leading-relaxed">{card.desc}</p>
-                        <ul className="space-y-2 text-sm text-slate-300">
+                        <p className="text-sm text-[#365472] leading-relaxed">{card.desc}</p>
+                        <ul className="space-y-2 text-sm text-[#284766]">
                           {card.bullets.map((b) => (
                             <li key={b} className="flex items-center gap-2">
-                              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#4ADCE2]" />
+                              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0E8A91]" />
                               <span>{b}</span>
                             </li>
                           ))}
@@ -434,13 +436,13 @@ export default function ServicesPage() {
                 className="space-y-10"
               >
                 <div className="max-w-3xl space-y-2.5">
-                  <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADCE2]">
+                  <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#0E8A91]">
                     Delivery Models
                   </p>
-                  <h2 className="text-3xl font-bold text-white">
+                  <h2 className="text-3xl font-extrabold text-[#0B2239]">
                     Dedicated Offshore Engineering Pods &amp; 24/7 AMS
                   </h2>
-                  <p className="text-slate-400">
+                  <p className="text-[#466380]">
                     Flexible engagement models with sprint transparency, time-zone aligned technical
                     leads, and guaranteed production SLAs.
                   </p>
@@ -448,15 +450,17 @@ export default function ServicesPage() {
 
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                   <div className="glass-panel rounded-3xl p-8 space-y-5">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4ADCE2]">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0E8A91]">
                       Agile Sprints
                     </span>
-                    <h3 className="text-2xl font-bold text-white">Dedicated Offshore Engineering Pods</h3>
-                    <p className="text-sm text-slate-300 leading-relaxed">
+                    <h3 className="text-2xl font-extrabold text-[#0B2239]">
+                      Dedicated Offshore Engineering Pods
+                    </h3>
+                    <p className="text-sm text-[#365472] leading-relaxed">
                       Turnkey remote pods comprising Solution Architects, Senior Full-Stack / SAP
                       Engineers, QA Automation Leads, and Scrum Masters aligned to your timezone.
                     </p>
-                    <ul className="space-y-2.5 text-sm text-slate-300">
+                    <ul className="space-y-2.5 text-sm text-[#284766]">
                       {[
                         'Timezone-Aligned Daily Standups & Sprint Demos',
                         'Direct Slack / Microsoft Teams & Jira Integration',
@@ -464,7 +468,7 @@ export default function ServicesPage() {
                         'Zero Overhead Scalability via ProCXel Bench'
                       ].map((pt) => (
                         <li key={pt} className="flex items-center gap-2.5">
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#4ADCE2]" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0E8A91]" />
                           <span>{pt}</span>
                         </li>
                       ))}
@@ -472,15 +476,17 @@ export default function ServicesPage() {
                   </div>
 
                   <div className="glass-panel rounded-3xl p-8 space-y-5">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4ADCE2]">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0E8A91]">
                       Managed SLA
                     </span>
-                    <h3 className="text-2xl font-bold text-white">Application Managed Services (AMS)</h3>
-                    <p className="text-sm text-slate-300 leading-relaxed">
+                    <h3 className="text-2xl font-extrabold text-[#0B2239]">
+                      Application Managed Services (AMS)
+                    </h3>
+                    <p className="text-sm text-[#365472] leading-relaxed">
                       Round-the-clock application operations, incident remediation, security patching,
                       and SLA-backed continuous optimization contracts.
                     </p>
-                    <ul className="space-y-2.5 text-sm text-slate-300">
+                    <ul className="space-y-2.5 text-sm text-[#284766]">
                       {[
                         'Tier 1, Tier 2, and Tier 3 Support Coverage',
                         'SLA-Backed Incident Response & Resolution Timelines',
@@ -488,7 +494,7 @@ export default function ServicesPage() {
                         'Monthly Executive Governance & SLA Scorecards'
                       ].map((pt) => (
                         <li key={pt} className="flex items-center gap-2.5">
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#4ADCE2]" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0E8A91]" />
                           <span>{pt}</span>
                         </li>
                       ))}
@@ -501,23 +507,22 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* CONNECTED 4-PHASE HORIZONTAL DELIVERY STEPPER — LIGHT EDITORIAL CANVAS */}
-      <section className="relative bg-[#F6F9FC] text-slate-900 py-24">
+      {/* CONNECTED 4-PHASE HORIZONTAL DELIVERY STEPPER */}
+      <section className="relative border-t border-[#C5DFF3] bg-[#F6FAFF] py-24">
         <div className="pointer-events-none absolute inset-0 bg-editorial-grid" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-3">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#1E8A90]">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#0E8A91]">
               Governance &amp; Execution
             </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B2239]">
               Structured Delivery, Guaranteed Outcomes
             </h2>
           </div>
 
           <div className="relative mt-14">
-            {/* Horizontal Connector Line (Desktop) */}
             <div
-              className="hidden lg:block absolute top-8 left-10 right-10 h-[2px] bg-gradient-to-r from-[#2CAAB0] via-[#4ADCE2] to-[#244675]"
+              className="hidden lg:block absolute top-8 left-10 right-10 h-[2px] bg-gradient-to-r from-[#0E8A91] via-[#0284C7] to-[#1F4E82]"
               aria-hidden="true"
             />
 
@@ -525,18 +530,18 @@ export default function ServicesPage() {
               {DELIVERY_PHASES.map((step, idx) => (
                 <div
                   key={step.phase}
-                  className="relative rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_12px_32px_-20px_rgba(15,23,42,0.18)]"
+                  className="relative rounded-3xl border border-[#CBE2F6] bg-white p-6 shadow-[0_12px_32px_-20px_rgba(11,45,82,0.16)]"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#040811] font-mono text-sm font-bold text-[#4ADCE2] ring-4 ring-[#F6F9FC]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#0E7490] to-[#0284C7] font-mono text-sm font-bold text-white ring-4 ring-[#F6FAFF]">
                       0{idx + 1}
                     </div>
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#1E8A90]">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0E7490]">
                       {step.phase}
                     </span>
                   </div>
-                  <h3 className="mt-5 text-lg font-bold text-slate-950">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.description}</p>
+                  <h3 className="mt-5 text-lg font-bold text-[#0B2239]">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#466380]">{step.description}</p>
                 </div>
               ))}
             </div>
@@ -545,17 +550,17 @@ export default function ServicesPage() {
       </section>
 
       {/* BOTTOM CONSULTATION CTA */}
-      <section className="border-t border-white/[0.08] bg-[#040811] py-20">
+      <section className="border-t border-[#C5DFF3] bg-[#E8F4FD] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="glass-panel rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#4ADCE2]">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#0E8A91]">
                 Discuss Your Project
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B2239]">
                 Need enterprise technology or SAP S/4HANA consulting?
               </h2>
-              <p className="text-sm sm:text-base text-slate-400">
+              <p className="text-sm sm:text-base text-[#466380]">
                 Talk with our solution architects today to receive a tailored transformation blueprint
                 and pod estimate.
               </p>
@@ -563,16 +568,16 @@ export default function ServicesPage() {
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 to="/#contact"
-                className="inline-flex items-center gap-2 rounded-full bg-[#2CAAB0] px-6 py-3 text-sm font-semibold text-[#040811] hover:bg-[#4ADCE2] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0E7490] to-[#0284C7] px-6 py-3 text-sm font-semibold text-white hover:brightness-110 transition-all"
               >
                 Submit Requirements
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <a
                 href="mailto:info@prowessbridgetech.com"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-3 text-sm font-medium text-slate-200 hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-[#B8D7F0] bg-white px-5 py-3 text-sm font-semibold text-[#0B2239] hover:border-[#0284C7] transition-colors"
               >
-                <Mail className="h-4 w-4" />
+                <Mail className="h-4 w-4 text-[#0E7490]" />
                 info@prowessbridgetech.com
               </a>
             </div>

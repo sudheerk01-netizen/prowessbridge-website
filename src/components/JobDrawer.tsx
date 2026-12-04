@@ -133,40 +133,42 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#02050B]/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0B2239]/40 backdrop-blur-sm"
           />
 
-          {/* Slide-Over Panel */}
+          {/* Slide-Over Ice Blue Drawer */}
           <motion.aside
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 340, damping: 36 }}
-            className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-white/10 bg-[#060D1A] text-slate-200 shadow-2xl"
+            className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-[#BDD9F0] bg-[#F5FAFF] text-[#0B2239] shadow-2xl"
           >
             {/* Sticky Header */}
-            <div className="border-b border-white/[0.08] bg-[#040811]/95 px-6 py-5">
+            <div className="border-b border-[#CBE2F6] bg-[#E8F4FD] px-6 py-5">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4ADCE2]">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0E7490]">
                       #{job.id}
                     </span>
-                    <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-slate-300">
+                    <span className="rounded-full border border-[#BBD9F2] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#1D3E5E]">
                       {job.department}
                     </span>
-                    <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-slate-300">
+                    <span className="rounded-full border border-[#BBD9F2] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#33506D]">
                       {job.employmentType}
                     </span>
                   </div>
-                  <h3 className="mt-2 text-xl font-bold text-white leading-snug">{job.title}</h3>
-                  <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-slate-400">
+                  <h3 className="mt-2 text-xl font-extrabold text-[#0B2239] leading-snug">
+                    {job.title}
+                  </h3>
+                  <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-[#466380]">
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-3.5 w-3.5 text-[#4ADCE2]" />
+                      <MapPin className="h-3.5 w-3.5 text-[#0E8A91]" />
                       {job.location}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <Briefcase className="h-3.5 w-3.5 text-[#4ADCE2]" />
+                      <Briefcase className="h-3.5 w-3.5 text-[#0E8A91]" />
                       {job.experience}
                     </span>
                   </div>
@@ -176,14 +178,14 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                   type="button"
                   onClick={onClose}
                   aria-label="Close role drawer"
-                  className="rounded-xl border border-white/10 bg-white/[0.04] p-2 text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                  className="rounded-xl border border-[#BDD9F0] bg-white p-2 text-[#33506D] hover:bg-[#DCF1FC] hover:text-[#0B2239] transition-colors cursor-pointer"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
               {/* Drawer Mode Tabs */}
-              <div className="mt-5 grid grid-cols-2 rounded-xl border border-white/[0.08] bg-[#081120] p-1">
+              <div className="mt-5 grid grid-cols-2 rounded-xl border border-[#C3DDF2] bg-white/85 p-1">
                 {(['overview', 'apply'] as const).map((t) => {
                   const active = tab === t;
                   return (
@@ -192,14 +194,14 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                       type="button"
                       onClick={() => setTab(t)}
                       className={`relative rounded-lg py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                        active ? 'text-[#040811]' : 'text-slate-300 hover:text-white'
+                        active ? 'text-white' : 'text-[#33506D] hover:text-[#0B2239]'
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="drawer-tab-pill"
                           transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                          className="absolute inset-0 rounded-lg bg-[#2CAAB0]"
+                          className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#0E7490] to-[#0284C7]"
                         />
                       )}
                       <span className="relative">
@@ -216,42 +218,42 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
               {tab === 'overview' ? (
                 <div className="space-y-6">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="rounded-xl border border-white/[0.08] bg-[#081120] p-3.5">
-                      <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                    <div className="rounded-xl border border-[#CBE2F6] bg-white p-3.5">
+                      <div className="font-mono text-[10px] uppercase tracking-wider text-[#587492]">
                         Overall Experience
                       </div>
-                      <div className="mt-1 text-sm font-semibold text-white">{job.expOverall}</div>
+                      <div className="mt-1 text-sm font-bold text-[#0B2239]">{job.expOverall}</div>
                     </div>
-                    <div className="rounded-xl border border-white/[0.08] bg-[#081120] p-3.5">
-                      <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                    <div className="rounded-xl border border-[#CBE2F6] bg-white p-3.5">
+                      <div className="font-mono text-[10px] uppercase tracking-wider text-[#587492]">
                         Specialization
                       </div>
-                      <div className="mt-1 text-sm font-semibold text-white">{job.expSpecial}</div>
+                      <div className="mt-1 text-sm font-bold text-[#0B2239]">{job.expSpecial}</div>
                     </div>
-                    <div className="rounded-xl border border-white/[0.08] bg-[#081120] p-3.5">
-                      <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                    <div className="rounded-xl border border-[#CBE2F6] bg-white p-3.5">
+                      <div className="font-mono text-[10px] uppercase tracking-wider text-[#587492]">
                         Engagement Model
                       </div>
-                      <div className="mt-1 text-sm font-semibold text-white">{job.employmentType}</div>
+                      <div className="mt-1 text-sm font-bold text-[#0B2239]">{job.employmentType}</div>
                     </div>
                   </div>
 
                   <div>
-                    <h4 className="text-sm font-bold uppercase tracking-wider text-slate-300">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#466380]">
                       Role Summary
                     </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-300">{job.description}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#2C4A68]">{job.description}</p>
                   </div>
 
                   {job.responsibilities.length > 0 && (
                     <div>
-                      <h4 className="text-sm font-bold uppercase tracking-wider text-slate-300">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#466380]">
                         Key Responsibilities &amp; Integration Scope
                       </h4>
                       <ul className="mt-3 space-y-2.5">
                         {job.responsibilities.map((item) => (
-                          <li key={item} className="flex items-start gap-2.5 text-sm text-slate-300">
-                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4ADCE2]" />
+                          <li key={item} className="flex items-start gap-2.5 text-sm text-[#2C4A68]">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0284C7]" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -260,25 +262,25 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                   )}
 
                   {job.preferred && (
-                    <div className="rounded-2xl border border-[#4ADCE2]/25 bg-[#2CAAB0]/10 p-4">
-                      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#4ADCE2]">
+                    <div className="rounded-2xl border border-[#B0D7F2] bg-[#E6F4FD] p-4">
+                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0E7490]">
                         <Sparkles className="h-3.5 w-3.5" />
                         Preferred &amp; Advantageous
                       </div>
-                      <p className="mt-1.5 text-sm text-slate-200">{job.preferred}</p>
+                      <p className="mt-1.5 text-sm text-[#1D3E5E]">{job.preferred}</p>
                     </div>
                   )}
 
                   {job.tags.length > 0 && (
                     <div>
-                      <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#587492]">
                         Complete Skill Stack
                       </h4>
                       <div className="mt-2.5 flex flex-wrap gap-2">
                         {job.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-slate-200"
+                            className="rounded-lg border border-[#CBE2F6] bg-white px-2.5 py-1 text-xs font-medium text-[#1D3E5E]"
                           >
                             {tag}
                           </span>
@@ -291,7 +293,7 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                     <button
                       type="button"
                       onClick={() => setTab('apply')}
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#2CAAB0] px-5 py-3.5 text-sm font-semibold text-[#040811] hover:bg-[#4ADCE2] transition-colors cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0E7490] to-[#0284C7] px-5 py-3.5 text-sm font-semibold text-white hover:brightness-110 transition-all cursor-pointer"
                     >
                       Proceed to Application Form
                       <ArrowUpRight className="h-4 w-4" />
@@ -299,31 +301,31 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                   </div>
                 </div>
               ) : result ? (
-                <div className="rounded-2xl border border-white/10 bg-[#081120] p-6 space-y-5">
+                <div className="rounded-2xl border border-[#CBE2F6] bg-white p-6 space-y-5 shadow-sm">
                   <div className="flex items-start gap-3.5">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/15 text-emerald-400">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-600">
                       <CheckCircle2 className="h-6 w-6" />
                     </div>
                     <div>
-                      <h4 className="text-lg font-bold text-white">
+                      <h4 className="text-lg font-bold text-[#0B2239]">
                         {result.deliveredToHrms
                           ? 'Application Transmitted to ProCXel HRMS'
                           : 'Application Prepared — Direct Email Fallback'}
                       </h4>
-                      <p className="mt-1 font-mono text-xs text-[#4ADCE2]">
+                      <p className="mt-1 font-mono text-xs font-semibold text-[#0E7490]">
                         Reference ID: #{result.referenceId}
                       </p>
-                      <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                      <p className="mt-2.5 text-sm text-[#33506D] leading-relaxed">
                         {result.deliveredToHrms ? (
                           <>
-                            Thank you for applying for <strong className="text-white">{job.title}</strong>.
+                            Thank you for applying for <strong className="text-[#0B2239]">{job.title}</strong>.
                             Your profile has been logged directly in our ProCXel HRMS careers inbox.
                           </>
                         ) : (
                           <>
                             We could not reach the live ProCXel HRMS endpoint from this network.
                             Click below to send your pre-filled application directly to{' '}
-                            <strong className="text-white">careers@prowessbridgetech.com</strong> and
+                            <strong className="text-[#0B2239]">careers@prowessbridgetech.com</strong> and
                             attach your CV file.
                           </>
                         )}
@@ -331,11 +333,11 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-white/[0.08] bg-[#040811] p-4 flex items-start gap-3 text-xs text-slate-300">
-                    <Clock className="h-4 w-4 text-[#4ADCE2] shrink-0 mt-0.5" />
+                  <div className="rounded-xl border border-[#D4E6F6] bg-[#F4FAFF] p-4 flex items-start gap-3 text-xs text-[#33506D]">
+                    <Clock className="h-4 w-4 text-[#0E8A91] shrink-0 mt-0.5" />
                     <span>
-                      <strong>Next Steps:</strong> Our technical recruiting panel reviews incoming
-                      applications within <strong>48 to 72 business hours</strong>. Shortlisted
+                      <strong className="text-[#0B2239]">Next Steps:</strong> Our technical recruiting panel reviews incoming
+                      applications within <strong className="text-[#0B2239]">48 to 72 business hours</strong>. Shortlisted
                       candidates are contacted directly by email or phone.
                     </span>
                   </div>
@@ -344,7 +346,7 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                     {!result.deliveredToHrms && (
                       <a
                         href={result.mailtoFallbackUrl}
-                        className="inline-flex items-center gap-2 rounded-xl bg-[#2CAAB0] px-5 py-2.5 text-sm font-semibold text-[#040811] hover:bg-[#4ADCE2] transition-colors"
+                        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#0E7490] to-[#0284C7] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110 transition-all"
                       >
                         <Mail className="h-4 w-4" />
                         Send via Email Now
@@ -354,7 +356,7 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                     <button
                       type="button"
                       onClick={onClose}
-                      className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-[#BDD9F0] bg-[#EFF7FD] px-5 py-2.5 text-sm font-semibold text-[#0B2239] hover:bg-[#DCF1FC] transition-colors cursor-pointer"
                     >
                       Browse More Openings
                     </button>
@@ -363,13 +365,13 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5">
                       Primary Practice Domain *
                     </label>
                     <select
                       value={domain}
                       onChange={(e) => setDomain(e.target.value)}
-                      className="w-full rounded-xl border border-white/12 bg-[#081120] px-3.5 py-2.5 text-sm text-white focus:border-[#4ADCE2] focus:outline-none"
+                      className="w-full rounded-xl border border-[#BDD9F0] bg-white px-3.5 py-2.5 text-sm text-[#0B2239] focus:border-[#0284C7] focus:outline-none"
                     >
                       <option value="SAP Practice (BRIM, S/4HANA, FI-CA, CC, CI, Mediation, ABAP, BODS)">
                         SAP Practice (BRIM, S/4HANA, FI-CA, CC, CI, Mediation, ABAP, BODS)
@@ -391,7 +393,7 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5">
                         Full Name *
                       </label>
                       <input
@@ -400,11 +402,11 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Your full name"
-                        className="w-full rounded-xl border border-white/12 bg-[#081120] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#4ADCE2] focus:outline-none"
+                        className="w-full rounded-xl border border-[#BDD9F0] bg-white px-3.5 py-2.5 text-sm text-[#0B2239] placeholder-[#89A4BE] focus:border-[#0284C7] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5">
                         Email Address *
                       </label>
                       <input
@@ -413,14 +415,14 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@email.com"
-                        className="w-full rounded-xl border border-white/12 bg-[#081120] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#4ADCE2] focus:outline-none"
+                        className="w-full rounded-xl border border-[#BDD9F0] bg-white px-3.5 py-2.5 text-sm text-[#0B2239] placeholder-[#89A4BE] focus:border-[#0284C7] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5">
                         Phone Number *
                       </label>
                       <input
@@ -429,11 +431,11 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98XXX XXXXX"
-                        className="w-full rounded-xl border border-white/12 bg-[#081120] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#4ADCE2] focus:outline-none"
+                        className="w-full rounded-xl border border-[#BDD9F0] bg-white px-3.5 py-2.5 text-sm text-[#0B2239] placeholder-[#89A4BE] focus:border-[#0284C7] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5">
                         Current Location / City *
                       </label>
                       <input
@@ -442,21 +444,21 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                         value={location}
                         onChange={(e) => setLocation(e.target.value)}
                         placeholder="e.g. Hyderabad, Bengaluru"
-                        className="w-full rounded-xl border border-white/12 bg-[#081120] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#4ADCE2] focus:outline-none"
+                        className="w-full rounded-xl border border-[#BDD9F0] bg-white px-3.5 py-2.5 text-sm text-[#0B2239] placeholder-[#89A4BE] focus:border-[#0284C7] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5">
                         Total Relevant Experience *
                       </label>
                       <select
                         required
                         value={experience}
                         onChange={(e) => setExperience(e.target.value)}
-                        className="w-full rounded-xl border border-white/12 bg-[#081120] px-3.5 py-2.5 text-sm text-white focus:border-[#4ADCE2] focus:outline-none"
+                        className="w-full rounded-xl border border-[#BDD9F0] bg-white px-3.5 py-2.5 text-sm text-[#0B2239] focus:border-[#0284C7] focus:outline-none"
                       >
                         <option value="">Select experience</option>
                         <option value="0-3 Years">0–3 Years</option>
@@ -468,14 +470,14 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5">
                         Notice Period *
                       </label>
                       <select
                         required
                         value={noticePeriod}
                         onChange={(e) => setNoticePeriod(e.target.value)}
-                        className="w-full rounded-xl border border-white/12 bg-[#081120] px-3.5 py-2.5 text-sm text-white focus:border-[#4ADCE2] focus:outline-none"
+                        className="w-full rounded-xl border border-[#BDD9F0] bg-white px-3.5 py-2.5 text-sm text-[#0B2239] focus:border-[#0284C7] focus:outline-none"
                       >
                         <option value="">Select notice period</option>
                         <option value="Immediate Joiner">Immediate Joiner</option>
@@ -489,7 +491,7 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5">
                         LinkedIn Profile URL
                       </label>
                       <input
@@ -497,11 +499,11 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                         value={linkedinUrl}
                         onChange={(e) => setLinkedinUrl(e.target.value)}
                         placeholder="https://linkedin.com/in/..."
-                        className="w-full rounded-xl border border-white/12 bg-[#081120] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#4ADCE2] focus:outline-none"
+                        className="w-full rounded-xl border border-[#BDD9F0] bg-white px-3.5 py-2.5 text-sm text-[#0B2239] placeholder-[#89A4BE] focus:border-[#0284C7] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5">
                         Current Company / CTC
                       </label>
                       <input
@@ -509,21 +511,21 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                         value={currentCompany}
                         onChange={(e) => setCurrentCompany(e.target.value)}
                         placeholder="Optional"
-                        className="w-full rounded-xl border border-white/12 bg-[#081120] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#4ADCE2] focus:outline-none"
+                        className="w-full rounded-xl border border-[#BDD9F0] bg-white px-3.5 py-2.5 text-sm text-[#0B2239] placeholder-[#89A4BE] focus:border-[#0284C7] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   {/* CV Dropzone */}
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5">
                       Curriculum Vitae (CV) / Resume * (PDF, DOCX, DOC • Max 5MB)
                     </label>
                     <div
                       onDragOver={(e) => e.preventDefault()}
                       onDrop={(e) => handleDrop(e, 'cv')}
                       onClick={() => cvInputRef.current?.click()}
-                      className="rounded-2xl border border-dashed border-white/20 bg-[#081120]/90 p-4 text-center hover:border-[#4ADCE2]/60 transition-colors cursor-pointer"
+                      className="rounded-2xl border border-dashed border-[#8EC3EA] bg-white p-4 text-center hover:border-[#0284C7] hover:bg-[#F0F8FF] transition-colors cursor-pointer"
                     >
                       <input
                         ref={cvInputRef}
@@ -535,12 +537,12 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                       {cvFile ? (
                         <div className="flex items-center justify-between gap-3 text-left">
                           <div className="flex items-center gap-3 min-w-0">
-                            <FileText className="h-5 w-5 text-[#4ADCE2] shrink-0" />
+                            <FileText className="h-5 w-5 text-[#0E8A91] shrink-0" />
                             <div className="min-w-0">
-                              <div className="truncate text-sm font-semibold text-white">
+                              <div className="truncate text-sm font-semibold text-[#0B2239]">
                                 {cvFile.name}
                               </div>
-                              <div className="text-xs text-slate-400">{formatBytes(cvFile.size)}</div>
+                              <div className="text-xs text-[#587492]">{formatBytes(cvFile.size)}</div>
                             </div>
                           </div>
                           <button
@@ -550,7 +552,7 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                               setCvFile(null);
                               if (cvInputRef.current) cvInputRef.current.value = '';
                             }}
-                            className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white cursor-pointer"
+                            className="rounded-lg p-1.5 text-[#587492] hover:bg-[#E4F2FC] hover:text-[#0B2239] cursor-pointer"
                             aria-label="Remove CV file"
                           >
                             <X className="h-4 w-4" />
@@ -558,27 +560,27 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                         </div>
                       ) : (
                         <div className="space-y-1">
-                          <Upload className="mx-auto h-5 w-5 text-[#4ADCE2]" />
-                          <p className="text-xs font-medium text-slate-200">
+                          <Upload className="mx-auto h-5 w-5 text-[#0284C7]" />
+                          <p className="text-xs font-semibold text-[#1D3E5E]">
                             Click to browse or drag &amp; drop your CV here
                           </p>
-                          <p className="text-[11px] text-slate-500">PDF, DOCX, or DOC up to 5 MB</p>
+                          <p className="text-[11px] text-[#587492]">PDF, DOCX, or DOC up to 5 MB</p>
                         </div>
                       )}
                     </div>
-                    {cvError && <p className="mt-1.5 text-xs text-rose-400">{cvError}</p>}
+                    {cvError && <p className="mt-1.5 text-xs font-medium text-rose-600">{cvError}</p>}
                   </div>
 
                   {/* Cover Letter Dropzone */}
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#466380] mb-1.5">
                       Cover Letter (Optional • PDF, DOCX, DOC • Max 5MB)
                     </label>
                     <div
                       onDragOver={(e) => e.preventDefault()}
                       onDrop={(e) => handleDrop(e, 'cl')}
                       onClick={() => clInputRef.current?.click()}
-                      className="rounded-2xl border border-dashed border-white/15 bg-[#081120]/60 p-3.5 text-center hover:border-white/30 transition-colors cursor-pointer"
+                      className="rounded-2xl border border-dashed border-[#B9D7F0] bg-white/80 p-3.5 text-center hover:border-[#0284C7]/60 transition-colors cursor-pointer"
                     >
                       <input
                         ref={clInputRef}
@@ -590,12 +592,12 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                       {clFile ? (
                         <div className="flex items-center justify-between gap-3 text-left">
                           <div className="flex items-center gap-3 min-w-0">
-                            <FileText className="h-4 w-4 text-slate-300 shrink-0" />
+                            <FileText className="h-4 w-4 text-[#33506D] shrink-0" />
                             <div className="min-w-0">
-                              <div className="truncate text-xs font-semibold text-white">
+                              <div className="truncate text-xs font-semibold text-[#0B2239]">
                                 {clFile.name}
                               </div>
-                              <div className="text-[11px] text-slate-400">
+                              <div className="text-[11px] text-[#587492]">
                                 {formatBytes(clFile.size)}
                               </div>
                             </div>
@@ -607,28 +609,28 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                               setClFile(null);
                               if (clInputRef.current) clInputRef.current.value = '';
                             }}
-                            className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white cursor-pointer"
+                            className="rounded-lg p-1 text-[#587492] hover:bg-[#E4F2FC] hover:text-[#0B2239] cursor-pointer"
                             aria-label="Remove cover letter"
                           >
                             <X className="h-4 w-4" />
                           </button>
                         </div>
                       ) : (
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-[#4F6D8A]">
                           Click or drop optional cover letter (PDF / Word)
                         </p>
                       )}
                     </div>
-                    {clError && <p className="mt-1.5 text-xs text-rose-400">{clError}</p>}
+                    {clError && <p className="mt-1.5 text-xs font-medium text-rose-600">{clError}</p>}
                   </div>
 
-                  <label className="flex items-start gap-2.5 text-xs text-slate-400 leading-relaxed cursor-pointer pt-1">
+                  <label className="flex items-start gap-2.5 text-xs text-[#466380] leading-relaxed cursor-pointer pt-1">
                     <input
                       type="checkbox"
                       required
                       checked={consent}
                       onChange={(e) => setConsent(e.target.checked)}
-                      className="mt-0.5 rounded border-white/20 bg-[#081120] accent-[#2CAAB0]"
+                      className="mt-0.5 rounded border-[#BDD9F0] accent-[#0284C7]"
                     />
                     <span>
                       I certify that the information provided is accurate and consent to ProwessBridge
@@ -639,7 +641,7 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#2CAAB0] px-5 py-3.5 text-sm font-semibold text-[#040811] hover:bg-[#4ADCE2] transition-colors disabled:opacity-60 cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0E7490] to-[#0284C7] px-5 py-3.5 text-sm font-semibold text-white hover:brightness-110 transition-all disabled:opacity-60 cursor-pointer"
                   >
                     <Send className="h-4 w-4" />
                     {submitting ? 'Transmitting to ProCXel HRMS...' : 'Submit Application'}

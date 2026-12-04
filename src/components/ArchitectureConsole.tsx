@@ -40,41 +40,41 @@ export default function ArchitectureConsole() {
   const isRose = activeNode.accent === 'rose';
 
   return (
-    <div className="glass-panel relative overflow-hidden rounded-3xl shadow-[0_32px_90px_-30px_rgba(0,0,0,0.9)]">
-      {/* Subtle Ambient Accent Glow */}
+    <div className="glass-panel relative overflow-hidden rounded-3xl shadow-[0_28px_72px_-26px_rgba(11,55,98,0.22)]">
+      {/* Subtle Ambient Glacial Glow */}
       <div
         className={`pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full blur-3xl transition-colors duration-500 ${
-          isRose ? 'bg-[#E63973]/18' : 'bg-[#2CAAB0]/18'
+          isRose ? 'bg-[#E63973]/16' : 'bg-[#38BDF8]/22'
         }`}
       />
 
       {/* Console Top Chrome */}
-      <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#060D1A]/90 px-5 py-3.5">
+      <div className="flex items-center justify-between border-b border-[#CBE2F6] bg-[#E8F4FD]/90 px-5 py-3.5">
         <div className="flex items-center gap-2.5">
           <span className="relative flex h-2.5 w-2.5">
             <span
               className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${
-                isRose ? 'bg-[#FF5E95]' : 'bg-[#4ADCE2]'
+                isRose ? 'bg-[#E63973]' : 'bg-[#0284C7]'
               }`}
             />
             <span
               className={`relative inline-flex h-2.5 w-2.5 rounded-full ${
-                isRose ? 'bg-[#E63973]' : 'bg-[#2CAAB0]'
+                isRose ? 'bg-[#D42461]' : 'bg-[#0E8A91]'
               }`}
             />
           </span>
-          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-300">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1D3E5E]">
             Enterprise Topology Console
           </span>
         </div>
-        <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] text-slate-400">
-          <Activity className="h-3 w-3 text-[#4ADCE2]" />
+        <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#BBD9F2] bg-white/85 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#355675]">
+          <Activity className="h-3 w-3 text-[#0E8A91]" />
           {activeNode.protocol}
         </span>
       </div>
 
       {/* Interactive SVG Topology Canvas */}
-      <div className="relative px-4 pt-5 pb-3 sm:px-6">
+      <div className="relative bg-gradient-to-b from-[#F5FAFF]/90 to-[#ECF6FE]/90 px-4 pt-5 pb-3 sm:px-6">
         <div className="relative mx-auto w-full max-w-[520px]">
           <svg
             viewBox="0 0 520 276"
@@ -84,18 +84,18 @@ export default function ArchitectureConsole() {
           >
             <defs>
               <linearGradient id="tealFlow" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#2CAAB0" stopOpacity="0.25" />
-                <stop offset="50%" stopColor="#4ADCE2" stopOpacity="1" />
-                <stop offset="100%" stopColor="#2CAAB0" stopOpacity="0.25" />
+                <stop offset="0%" stopColor="#0284C7" stopOpacity="0.35" />
+                <stop offset="50%" stopColor="#0E8A91" stopOpacity="1" />
+                <stop offset="100%" stopColor="#0284C7" stopOpacity="0.35" />
               </linearGradient>
               <linearGradient id="roseFlow" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#E63973" stopOpacity="0.25" />
-                <stop offset="50%" stopColor="#FF5E95" stopOpacity="1" />
-                <stop offset="100%" stopColor="#E63973" stopOpacity="0.25" />
+                <stop offset="0%" stopColor="#E63973" stopOpacity="0.35" />
+                <stop offset="50%" stopColor="#D42461" stopOpacity="1" />
+                <stop offset="100%" stopColor="#E63973" stopOpacity="0.35" />
               </linearGradient>
               <radialGradient id="hubHalo" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor={isRose ? '#E63973' : '#2CAAB0'} stopOpacity="0.34" />
-                <stop offset="100%" stopColor={isRose ? '#E63973' : '#2CAAB0'} stopOpacity="0" />
+                <stop offset="0%" stopColor={isRose ? '#E63973' : '#0284C7'} stopOpacity="0.22" />
+                <stop offset="100%" stopColor={isRose ? '#E63973' : '#0284C7'} stopOpacity="0" />
               </radialGradient>
             </defs>
 
@@ -106,7 +106,7 @@ export default function ArchitectureConsole() {
               rx="185"
               ry="96"
               fill="none"
-              stroke="rgba(148,163,184,0.1)"
+              stroke="rgba(14,116,144,0.18)"
               strokeDasharray="3 6"
             />
 
@@ -121,7 +121,7 @@ export default function ArchitectureConsole() {
                 ? nodeRose
                   ? 'url(#roseFlow)'
                   : 'url(#tealFlow)'
-                : 'rgba(148,163,184,0.22)';
+                : 'rgba(100,148,190,0.34)';
 
               return (
                 <g key={node.id}>
@@ -129,14 +129,14 @@ export default function ArchitectureConsole() {
                     d={pathD}
                     fill="none"
                     stroke={strokeColor}
-                    strokeWidth={selected ? 2.4 : 1.25}
+                    strokeWidth={selected ? 2.5 : 1.3}
                     className="transition-all duration-300"
                   />
                   {/* Traveling Data Packet */}
                   <circle
-                    r={selected ? 3.8 : 2.2}
-                    fill={nodeRose ? '#FF5E95' : '#4ADCE2'}
-                    opacity={selected ? 1 : 0.45}
+                    r={selected ? 4 : 2.4}
+                    fill={nodeRose ? '#D42461' : '#0284C7'}
+                    opacity={selected ? 1 : 0.55}
                   >
                     <animateMotion
                       dur={selected ? '2.1s' : '4.2s'}
@@ -154,25 +154,25 @@ export default function ArchitectureConsole() {
               cx={HUB.x}
               cy={HUB.y}
               r="38"
-              fill="#081120"
-              stroke={isRose ? 'rgba(255,94,149,0.55)' : 'rgba(74,220,226,0.55)'}
-              strokeWidth="1.5"
+              fill="#FFFFFF"
+              stroke={isRose ? '#E63973' : '#0284C7'}
+              strokeWidth="1.8"
             />
             <circle
               cx={HUB.x}
               cy={HUB.y}
               r="30"
-              fill="rgba(255,255,255,0.03)"
-              stroke="rgba(255,255,255,0.1)"
+              fill={isRose ? '#FFF1F6' : '#EBF6FE'}
+              stroke={isRose ? 'rgba(230,57,115,0.22)' : 'rgba(2,132,199,0.2)'}
               strokeWidth="1"
             />
             <text
               x={HUB.x}
               y={HUB.y - 4}
               textAnchor="middle"
-              fill="#FFFFFF"
+              fill="#0B2239"
               fontSize="10.5"
-              fontWeight="700"
+              fontWeight="800"
               fontFamily="Plus Jakarta Sans, sans-serif"
             >
               UNIFIED
@@ -181,9 +181,9 @@ export default function ArchitectureConsole() {
               x={HUB.x}
               y={HUB.y + 10}
               textAnchor="middle"
-              fill={isRose ? '#FF5E95' : '#4ADCE2'}
+              fill={isRose ? '#C8235D' : '#0E8A91'}
               fontSize="9"
-              fontWeight="600"
+              fontWeight="700"
               fontFamily="JetBrains Mono, monospace"
             >
               DELIVERY
@@ -194,12 +194,12 @@ export default function ArchitectureConsole() {
               const pos = NODE_POSITIONS[node.id];
               const selected = node.id === activeId;
               const nodeRose = node.accent === 'rose';
-              const accentHex = nodeRose ? '#FF5E95' : '#4ADCE2';
+              const accentHex = nodeRose ? '#D42461' : '#0E8A91';
               const fillBg = selected
                 ? nodeRose
-                  ? 'rgba(230,57,115,0.16)'
-                  : 'rgba(44,170,176,0.16)'
-                : 'rgba(8,17,32,0.94)';
+                  ? '#FFF0F6'
+                  : '#E3F4FD'
+                : '#FFFFFF';
 
               return (
                 <g
@@ -224,17 +224,17 @@ export default function ArchitectureConsole() {
                     height="52"
                     rx="14"
                     fill={fillBg}
-                    stroke={selected ? accentHex : 'rgba(148,163,184,0.22)'}
-                    strokeWidth={selected ? 1.8 : 1}
+                    stroke={selected ? accentHex : '#B9D7F0'}
+                    strokeWidth={selected ? 2 : 1.1}
                     className="transition-all duration-200"
                   />
-                  <circle cx={pos.x - 58} cy={pos.y - 8} r="3.2" fill={accentHex} />
+                  <circle cx={pos.x - 58} cy={pos.y - 8} r="3.4" fill={accentHex} />
                   <text
                     x={pos.x - 49}
                     y={pos.y - 5}
-                    fill={selected ? accentHex : '#94A3B8'}
+                    fill={selected ? accentHex : '#587492'}
                     fontSize="8.5"
-                    fontWeight="600"
+                    fontWeight="700"
                     fontFamily="JetBrains Mono, monospace"
                   >
                     {node.code}
@@ -242,9 +242,9 @@ export default function ArchitectureConsole() {
                   <text
                     x={pos.x - 60}
                     y={pos.y + 13}
-                    fill="#F8FAFC"
+                    fill="#0B2239"
                     fontSize="11.5"
-                    fontWeight="700"
+                    fontWeight="800"
                     fontFamily="Plus Jakarta Sans, sans-serif"
                   >
                     {node.shortLabel}
@@ -266,12 +266,12 @@ export default function ArchitectureConsole() {
                 key={node.id}
                 type="button"
                 onClick={() => setActiveId(node.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-all cursor-pointer border ${
                   selected
                     ? nodeRose
-                      ? 'bg-[#E63973]/20 text-white border border-[#FF5E95]/50'
-                      : 'bg-[#2CAAB0]/20 text-white border border-[#4ADCE2]/50'
-                    : 'bg-white/[0.03] text-slate-400 border border-white/[0.07] hover:text-slate-200'
+                      ? 'bg-[#FFEAF2] text-[#B81D53] border-[#E63973]/45'
+                      : 'bg-[#DCF1FC] text-[#0B2239] border-[#0284C7]/45'
+                    : 'bg-white/80 text-[#466380] border-[#CBE2F6] hover:text-[#0B2239] hover:border-[#93C5E8]'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -283,7 +283,7 @@ export default function ArchitectureConsole() {
       </div>
 
       {/* Live Spec & KPI Readout Panel */}
-      <div className="border-t border-white/[0.08] bg-[#060D1A]/85 p-5 sm:p-6">
+      <div className="border-t border-[#CBE2F6] bg-white/92 p-5 sm:p-6">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeNode.id}
@@ -297,15 +297,15 @@ export default function ArchitectureConsole() {
               <div>
                 <div className="flex items-center gap-2">
                   <span
-                    className={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] ${
-                      isRose ? 'text-[#FF5E95]' : 'text-[#4ADCE2]'
+                    className={`font-mono text-[11px] font-bold uppercase tracking-[0.14em] ${
+                      isRose ? 'text-[#C8235D]' : 'text-[#0E8A91]'
                     }`}
                   >
                     {activeNode.code} • LIVE SPECIFICATION
                   </span>
                 </div>
-                <h3 className="mt-1 text-lg font-bold text-white">{activeNode.label}</h3>
-                <p className="mt-1 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                <h3 className="mt-1 text-lg font-extrabold text-[#0B2239]">{activeNode.label}</h3>
+                <p className="mt-1 text-xs sm:text-sm text-[#466380] leading-relaxed">
                   {activeNode.tagline}
                 </p>
               </div>
@@ -313,8 +313,8 @@ export default function ArchitectureConsole() {
                 to={activeNode.route}
                 className={`shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
                   isRose
-                    ? 'bg-[#E63973]/18 text-[#FF5E95] border border-[#FF5E95]/30 hover:bg-[#E63973]/30'
-                    : 'bg-[#2CAAB0]/18 text-[#4ADCE2] border border-[#4ADCE2]/30 hover:bg-[#2CAAB0]/30'
+                    ? 'bg-[#FFEAF2] text-[#C8235D] border border-[#E63973]/30 hover:bg-[#E63973] hover:text-white'
+                    : 'bg-[#E1F4FC] text-[#0E7490] border border-[#0284C7]/30 hover:bg-[#0284C7] hover:text-white'
                 }`}
               >
                 Inspect
@@ -326,22 +326,22 @@ export default function ArchitectureConsole() {
               {activeNode.metrics.map((metric) => (
                 <div
                   key={metric.label}
-                  className="rounded-xl border border-white/[0.07] bg-white/[0.025] px-3.5 py-2.5"
+                  className="rounded-xl border border-[#D4E6F6] bg-[#F4FAFF] px-3.5 py-2.5"
                 >
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#587492]">
                     {metric.label}
                   </div>
-                  <div className="mt-1 text-xs font-semibold text-slate-100">{metric.value}</div>
+                  <div className="mt-1 text-xs font-bold text-[#0B2239]">{metric.value}</div>
                 </div>
               ))}
             </div>
 
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              <Layers className="h-3.5 w-3.5 text-slate-500" />
+              <Layers className="h-3.5 w-3.5 text-[#587492]" />
               {activeNode.capabilities.map((cap) => (
                 <span
                   key={cap}
-                  className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[11px] text-slate-300"
+                  className="rounded-md border border-[#CBE2F6] bg-[#EFF7FD] px-2.5 py-1 text-[11px] font-medium text-[#1F3F5E]"
                 >
                   {cap}
                 </span>
