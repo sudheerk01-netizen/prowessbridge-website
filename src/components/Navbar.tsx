@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
@@ -37,20 +38,14 @@ export default function Navbar() {
 
       <div className="h-[74px] w-full border-b border-[#C3DDF2]/80 bg-[#F0F8FF]/84 backdrop-blur-xl shadow-[0_6px_28px_-14px_rgba(11,45,82,0.14)]">
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Brand Logo (Light-background vector lockup for crisp Ice Blue contrast) */}
+          {/* Brand Logo */}
           <Link
             to="/"
             onClick={() => setMobileOpen(false)}
-            className="group flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8A91]/50 rounded-lg"
+            className="group flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8A91]/50 rounded-xl"
             aria-label="ProwessBridge Tech Home"
           >
-            <img
-              src="/assets/brand-logo-light.svg"
-              alt="ProwessBridge Tech Pvt Ltd"
-              className="h-9 sm:h-10 w-auto object-contain transition-opacity duration-200 group-hover:opacity-90"
-              width={204}
-              height={40}
-            />
+            <BrandLogo size="md" />
           </Link>
 
           {/* Desktop Navigation */}

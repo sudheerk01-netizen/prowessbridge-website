@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Globe2, Lock, Mail, ShieldCheck } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 
 export default function Footer() {
   return (
@@ -8,14 +9,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
-            <Link to="/" className="inline-block">
-              <img
-                src="/assets/brand-logo-light.svg"
-                alt="ProwessBridge Tech Pvt Ltd"
-                className="h-10 w-auto object-contain"
-                width={204}
-                height={40}
-              />
+            <Link
+              to="/"
+              className="group inline-flex items-center rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8A91]/50"
+              aria-label="ProwessBridge Tech Home"
+            >
+              <BrandLogo size="lg" />
             </Link>
             <p className="text-sm leading-relaxed text-[#466380] max-w-sm">
               Bridging Technology with Domain Expertise. Delivering scalable IT, SAP S/4HANA &amp;
