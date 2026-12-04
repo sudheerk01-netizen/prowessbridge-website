@@ -73,9 +73,9 @@ export default function HomePage() {
               </h1>
 
               <p className="text-base sm:text-lg text-[#365472] leading-relaxed max-w-xl">
-                We empower global enterprises to modernize core SAP S/4HANA &amp; BRIM architectures,
-                scale multi-cloud platforms, streamline supply chains, and access certified talent
-                through our ProCXel recruitment consultancy.
+                Enterprise architect-led delivery across all SAP modules (ECC to S/4HANA &amp;
+                BRIM), Salesforce &amp; custom CRM development, multi-tenant SaaS platforms, supply
+                chain operations, and ProCXel IT &amp; Non-IT recruitment.
               </p>
 
               {/* Disciplined 1 Primary + 1 Quiet Secondary CTA */}
@@ -213,26 +213,26 @@ export default function HomePage() {
               </div>
 
               <h3 className="mt-5 text-2xl font-extrabold text-[#0B2239]">
-                SAP S/4HANA &amp; BRIM Transformation
+                All SAP Modules — ECC to S/4HANA &amp; BRIM
               </h3>
               <p className="mt-2.5 text-sm text-[#466380] leading-relaxed max-w-xl">
-                End-to-end Greenfield Clean Core implementations, Brownfield conversions, high-volume
-                BRIM subscription billing (SOM/CC/CI/FI-CA), and SLA-guaranteed 24/7 AMS support.
+                Principal architect-led ECC 6.0 to S/4HANA migrations (Greenfield, Brownfield, SDT),
+                RISE with SAP, Clean Core BTP extensions, BRIM billing, and 24/7 SLA-backed AMS.
               </p>
 
               <div className="mt-6 rounded-2xl border border-[#D4E6F6] bg-[#F2F9FF] p-4">
                 <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[#587492] mb-3">
-                  <span>Certified Functional &amp; Technical Matrix</span>
+                  <span>Complete ECC → S/4HANA Module Coverage</span>
                   <span className="text-[#0E8A91] font-bold">Clean Core Ready</span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {[
-                    'FICO • Universal Journal',
-                    'SD • Order-to-Cash',
-                    'MM • Procure-to-Pay',
-                    'PP • MRP Live',
-                    'WM / EWM Fulfillment',
-                    'BRIM • ABAP • BTP'
+                    'FI / CO / TRM • Finance',
+                    'SD & BRIM • O2C / FI-CA',
+                    'MM & Ariba • P2P',
+                    'PP / PM / QM • Ops',
+                    'WM / EWM / TM / IBP',
+                    'HCM • ABAP • BTP • Basis'
                   ].map((mod) => (
                     <div
                       key={mod}
@@ -245,7 +245,7 @@ export default function HomePage() {
               </div>
             </motion.article>
 
-            {/* Card 2: Technology & Multi-Cloud (5-col) */}
+            {/* Card 2: Salesforce, CRM & Multi-Tenant SaaS (5-col) */}
             <motion.article
               variants={cardVariants}
               className="group relative lg:col-span-5 overflow-hidden rounded-3xl border border-[#CBE2F6] bg-white p-7 sm:p-8 shadow-[0_14px_40px_-24px_rgba(11,45,82,0.18)] transition-all duration-300 hover:border-[#0284C7]/60 hover:shadow-[0_24px_56px_-24px_rgba(2,132,199,0.24)]"
@@ -253,34 +253,34 @@ export default function HomePage() {
               <div className="flex items-center justify-between gap-4">
                 <span className="inline-flex items-center gap-2 rounded-full bg-[#E3F4FD] border border-[#BDE0F7] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0E7490]">
                   <Cloud className="h-3.5 w-3.5" />
-                  02 • Cloud &amp; Engineering
+                  02 • CRM, SaaS &amp; Cloud
                 </span>
                 <Link
                   to="/services#tech"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[#466380] group-hover:text-[#0E7490] transition-colors"
                 >
-                  Explore Tech
+                  Explore CRM &amp; SaaS
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
 
               <h3 className="mt-5 text-2xl font-extrabold text-[#0B2239]">
-                Cloud, Microservices &amp; DevOps
+                Salesforce, CRM &amp; SaaS Engineering
               </h3>
               <p className="mt-2.5 text-sm text-[#466380] leading-relaxed">
-                Full-stack TypeScript, Node.js, Python &amp; Java engineering, AWS/Azure/GCP
-                Kubernetes orchestration, Snowflake pipelines, and automated Playwright QA.
+                Salesforce Sales/Service/CPQ architecture, custom Apex/LWC CRM development,
+                MuleSoft SAP–CRM integration, and multi-tenant cloud SaaS platforms.
               </p>
 
               <div className="mt-6 rounded-2xl border border-[#D4E6F6] bg-[#F2F9FF] p-4 space-y-2.5">
                 <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[#587492]">
-                  <span>Zero-Downtime CI/CD</span>
-                  <span className="text-emerald-600 font-bold">Passing</span>
+                  <span>Enterprise Architecture Mesh</span>
+                  <span className="text-emerald-600 font-bold">API-First</span>
                 </div>
                 {[
-                  { stage: 'Terraform IaC Plan', status: 'Synced' },
-                  { stage: 'Kubernetes Cluster Rollout', status: 'Healthy' },
-                  { stage: 'Playwright Regression Suite', status: '100%' }
+                  { stage: 'Salesforce Clouds (Apex / LWC / CPQ)', status: 'Architected' },
+                  { stage: 'SAP S/4HANA ↔ CRM Sync (MuleSoft)', status: 'Real-Time' },
+                  { stage: 'Multi-Tenant SaaS (AWS / Azure / K8s)', status: 'Scalable' }
                 ].map((row) => (
                   <div
                     key={row.stage}

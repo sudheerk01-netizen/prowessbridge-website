@@ -28,7 +28,7 @@ const ALLOWED_EXTS = ['pdf', 'docx', 'doc'];
 
 export default function JobDrawer({ job, initialTab = 'overview', onClose }: JobDrawerProps) {
   const [tab, setTab] = useState<'overview' | 'apply'>(initialTab);
-  const [domain, setDomain] = useState('SAP Practice (BRIM, S/4HANA, FI-CA, CC, CI, Mediation, ABAP, BODS)');
+  const [domain, setDomain] = useState('SAP Practice (All Modules: ECC to S/4HANA, BRIM, FI-CA, ABAP, BTP, BODS)');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -55,6 +55,21 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
     setResult(null);
     setCvError('');
     setClError('');
+    if (job) {
+      if (job.track === 'non-it') {
+        setDomain(
+          job.deptKey === 'supply'
+            ? 'Non-IT • Supply Chain, Logistics & S&OP Operations'
+            : 'Non-IT • BFSI, Finance, Healthcare, Retail & HR'
+        );
+      } else if (job.deptKey === 'crm-saas') {
+        setDomain('Salesforce, CRM Development & Multi-Tenant SaaS');
+      } else if (job.deptKey === 'cloud') {
+        setDomain('Cloud, Full-Stack Software Engineering & DevOps');
+      } else {
+        setDomain('SAP Practice (All Modules: ECC to S/4HANA, BRIM, FI-CA, ABAP, BTP, BODS)');
+      }
+    }
   }, [job, initialTab]);
 
   useEffect(() => {
@@ -373,20 +388,23 @@ export default function JobDrawer({ job, initialTab = 'overview', onClose }: Job
                       onChange={(e) => setDomain(e.target.value)}
                       className="w-full rounded-xl border border-[#BDD9F0] bg-white px-3.5 py-2.5 text-sm text-[#0B2239] focus:border-[#0284C7] focus:outline-none"
                     >
-                      <option value="SAP Practice (BRIM, S/4HANA, FI-CA, CC, CI, Mediation, ABAP, BODS)">
-                        SAP Practice (BRIM, S/4HANA, FI-CA, CC, CI, Mediation, ABAP, BODS)
+                      <option value="SAP Practice (All Modules: ECC to S/4HANA, BRIM, FI-CA, ABAP, BTP, BODS)">
+                        IT • SAP Practice (ECC to S/4HANA, BRIM, FI-CA, ABAP, BTP, BODS)
                       </option>
-                      <option value="Cloud & Software Engineering (React, Node, Python, AWS, DevOps)">
-                        Cloud &amp; Software Engineering (React, Node, Python, AWS, DevOps)
+                      <option value="Salesforce, CRM Development & Multi-Tenant SaaS">
+                        IT • Salesforce, CRM Development &amp; Multi-Tenant SaaS
                       </option>
-                      <option value="Supply Chain & Operations (S&OP, P2P Automation, Logistics)">
-                        Supply Chain &amp; Operations (S&amp;OP, P2P Automation, Logistics)
+                      <option value="Cloud, Full-Stack Software Engineering & DevOps">
+                        IT • Cloud, Full-Stack Engineering &amp; DevOps
                       </option>
-                      <option value="ProCXel Talent Acquisition & Recruitment">
-                        ProCXel Talent Acquisition &amp; Recruitment
+                      <option value="Non-IT • Supply Chain, Logistics & S&OP Operations">
+                        Non-IT • Supply Chain, Logistics &amp; S&amp;OP Operations
                       </option>
-                      <option value="Other Specialized Enterprise Consulting">
-                        Other Specialized Enterprise Consulting
+                      <option value="Non-IT • Manufacturing, Plant Ops & Quality">
+                        Non-IT • Manufacturing, Plant Operations &amp; Quality
+                      </option>
+                      <option value="Non-IT • BFSI, Finance, Healthcare, Retail & HR">
+                        Non-IT • BFSI, Finance, Healthcare, Retail &amp; HR
                       </option>
                     </select>
                   </div>

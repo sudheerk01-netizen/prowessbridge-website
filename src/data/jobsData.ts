@@ -1,8 +1,11 @@
+export type CareerTrack = 'it' | 'non-it';
+
 export interface JobOpening {
   id: string;
   title: string;
+  track: CareerTrack;
   department: string;
-  deptKey: 'sap' | 'tech' | 'supply' | 'talent';
+  deptKey: 'sap' | 'crm-saas' | 'cloud' | 'supply' | 'ops' | 'talent';
   location: string;
   locKey: 'hybrid' | 'remote';
   employmentType: string;
@@ -20,6 +23,7 @@ export const FALLBACK_JOBS: JobOpening[] = [
   {
     id: 'PB-SAP-CM-01',
     title: 'SAP Convergent Mediation Developer',
+    track: 'it',
     department: 'SAP Practice (BRIM)',
     deptKey: 'sap',
     location: 'India Delivery Hub / Hybrid / Remote',
@@ -56,6 +60,7 @@ export const FALLBACK_JOBS: JobOpening[] = [
   {
     id: 'PB-SAP-ABAP-02',
     title: 'SAP ABAP Developer — S/4HANA / BRIM / FI-CA / Fiori',
+    track: 'it',
     department: 'SAP Practice (BRIM & S/4HANA)',
     deptKey: 'sap',
     location: 'India Delivery Hub / Hybrid / Remote',
@@ -100,6 +105,7 @@ export const FALLBACK_JOBS: JobOpening[] = [
   {
     id: 'PB-SAP-DATA-03',
     title: 'SAP BRIM Data Analyst / Developer — BODS + EMIGALL',
+    track: 'it',
     department: 'SAP Practice (Data Migration)',
     deptKey: 'sap',
     location: 'India Delivery Hub / Hybrid / Remote',
@@ -140,6 +146,7 @@ export const FALLBACK_JOBS: JobOpening[] = [
   {
     id: 'PB-SAP-BRIM-04',
     title: 'SAP BRIM Developer — SOM / CC / CI / FI-CA',
+    track: 'it',
     department: 'SAP Practice (BRIM End-to-End)',
     deptKey: 'sap',
     location: 'India Delivery Hub / Hybrid / Remote',

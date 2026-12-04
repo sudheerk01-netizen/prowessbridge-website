@@ -22,15 +22,29 @@ async function fetchWithTimeout(url: string, init: RequestInit = {}, ms = 6500):
 }
 
 function normalizeJob(raw: Record<string, unknown>, idx: number): JobOpening {
+  const title = String(raw.title || 'Enterprise Consultant');
   const dept = String(raw.department || 'SAP Practice');
   const loc = String(raw.location || 'India Delivery Hub / Hybrid / Remote');
   const rawDeptKey = String(raw.deptKey || '').toLowerCase();
   const rawLocKey = String(raw.locKey || '').toLowerCase();
+  const rawTrack = String(raw.track || raw.category || raw.domainType || '').toLowerCase();
+  const combinedText = `${title} ${dept} ${rawDeptKey}`.toLowerCase();
 
   let deptKey: JobOpening['deptKey'] = 'sap';
-  if (rawDeptKey === 'tech' || rawDeptKey === 'cloud' || /cloud|tech|eng/i.test(dept)) deptKey = 'tech';
-  else if (rawDeptKey === 'supply' || /supply|logis/i.test(dept)) deptKey = 'supply';
-  else if (rawDeptKey === 'talent' || /talent|recruit|hr/i.test(dept)) deptKey = 'talent';
+  if (/salesforce|crm|saas|mulesoft|apex|lwc/.test(combinedText)) deptKey = 'crm-saas';
+  else if (rawDeptKey === 'tech' || rawDeptKey === 'cloud' || /cloud|devops|software|full-stack|java|python|react|qa/.test(combinedText)) deptKey = 'cloud';
+  else if (rawDeptKey === 'supply' || /supply|logis|warehouse|freight|procurement|s&op/.test(combinedText)) deptKey = 'supply';
+  else if (rawDeptKey === 'talent' || /talent|recruit|hr\b|human resource/.test(combinedText)) deptKey = 'talent';
+  else if (/manufactur|plant|finance|bfsi|pharma|health|retail|audit|operations/.test(combinedText) && !/sap|cloud|software|crm|saas/.test(combinedText)) deptKey = 'ops';
+
+  let track: JobOpening['track'] = 'it';
+  if (/non[\s-_]?it/.test(rawTrack)) {
+    track = 'non-it';
+  } else if (rawTrack === 'it') {
+    track = 'it';
+  } else if (deptKey === 'supply' || deptKey === 'ops' || deptKey === 'talent') {
+    track = 'non-it';
+  }
 
   const locKey: JobOpening['locKey'] =
     rawLocKey === 'remote' || (loc.toLowerCase().includes('remote') && !loc.toLowerCase().includes('hybrid'))
@@ -39,7 +53,8 @@ function normalizeJob(raw: Record<string, unknown>, idx: number): JobOpening {
 
   return {
     id: String(raw.id || `PB-OPEN-${idx + 1}`),
-    title: String(raw.title || 'Enterprise Consultant'),
+    title,
+    track,
     department: dept,
     deptKey,
     location: loc,

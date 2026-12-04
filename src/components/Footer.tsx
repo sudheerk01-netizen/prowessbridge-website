@@ -46,12 +46,12 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/services#sap" className="text-[#33506D] hover:text-[#0E8A91] transition-colors">
-                  SAP S/4HANA &amp; BRIM
+                  SAP ECC → S/4HANA (All Modules)
                 </Link>
               </li>
               <li>
                 <Link to="/services#tech" className="text-[#33506D] hover:text-[#0E8A91] transition-colors">
-                  Technology &amp; Cloud
+                  Salesforce, CRM &amp; SaaS
                 </Link>
               </li>
               <li>

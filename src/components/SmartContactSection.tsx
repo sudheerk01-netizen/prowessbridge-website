@@ -13,11 +13,12 @@ import {
 import { submitContactEnquiry, type ContactEnquiryResult } from '../utils/hrmsApi';
 
 const CATEGORIES = [
-  { value: 'sap', label: 'SAP S/4HANA & BRIM Services', desk: 'tech' as const },
-  { value: 'cloud', label: 'Technology & Cloud Engineering', desk: 'tech' as const },
+  { value: 'sap', label: 'SAP ECC to S/4HANA & BRIM (All Modules)', desk: 'tech' as const },
+  { value: 'crm', label: 'Salesforce, CRM Development & Integration', desk: 'tech' as const },
+  { value: 'saas', label: 'SaaS Product Architecture & Multi-Cloud', desk: 'tech' as const },
   { value: 'supply', label: 'Supply Chain & Logistics Consulting', desk: 'tech' as const },
-  { value: 'pods', label: 'Dedicated Offshore Pods & AMS', desk: 'tech' as const },
-  { value: 'talent', label: 'ProCXel Talent & Staffing Solutions', desk: 'procxel' as const },
+  { value: 'pods', label: 'Dedicated Offshore Pods & 24/7 AMS', desk: 'tech' as const },
+  { value: 'talent', label: 'ProCXel IT & Non-IT Recruitment Solutions', desk: 'procxel' as const },
   { value: 'careers', label: 'Candidate Resume / Profile Submission', desk: 'procxel' as const },
   { value: 'general', label: 'General Enterprise Enquiry', desk: 'tech' as const }
 ];

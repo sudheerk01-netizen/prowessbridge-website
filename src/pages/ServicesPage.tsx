@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   Cloud,
   Code2,
   Database,
+  GitBranch,
   Layers,
   Mail,
   PackageCheck,
@@ -17,20 +19,24 @@ import {
   Users,
   Workflow
 } from 'lucide-react';
-import { DELIVERY_PHASES, SAP_MODULES } from '../data/siteData';
+import { CRM_SAAS_PILLARS, DELIVERY_PHASES, SAP_MODULES } from '../data/siteData';
 
 type ServiceTabId = 'sap' | 'tech' | 'supply-chain' | 'pods';
 
 const SERVICE_TABS: { id: ServiceTabId; label: string; icon: typeof Database }[] = [
-  { id: 'sap', label: 'SAP S/4HANA', icon: Database },
-  { id: 'tech', label: 'Technology & Cloud', icon: Cloud },
+  { id: 'sap', label: 'SAP ECC → S/4HANA (All Modules)', icon: Database },
+  { id: 'tech', label: 'Salesforce, CRM & SaaS', icon: Cloud },
   { id: 'supply-chain', label: 'Supply Chain & Logistics', icon: Radar },
   { id: 'pods', label: 'Offshore Pods & AMS', icon: Users }
 ];
 
+const CRM_SAAS_ICONS = [Cloud, GitBranch, Code2, Server];
+
 function parseHashToTab(hash: string): ServiceTabId {
   const clean = hash.replace('#', '').toLowerCase();
-  if (clean === 'tech' || clean === 'cloud') return 'tech';
+  if (clean === 'tech' || clean === 'cloud' || clean === 'crm' || clean === 'salesforce' || clean === 'saas') {
+    return 'tech';
+  }
   if (clean === 'supply-chain' || clean === 'supply') return 'supply-chain';
   if (clean === 'pods' || clean === 'ams') return 'pods';
   return 'sap';
@@ -68,16 +74,17 @@ export default function ServicesPage() {
             <span className="font-semibold text-[#0E7490]">Services</span>
           </div>
 
-          <div className="mt-6 max-w-3xl space-y-4">
+          <div className="mt-6 max-w-4xl space-y-4">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#0E8A91]">
-              Enterprise Capabilities
+              Enterprise Architecture &amp; Consulting
             </p>
             <h1 className="text-4xl sm:text-5xl font-extrabold text-[#0B2239] leading-tight">
-              Technology, SAP &amp; Operations Designed to Move You Forward.
+              SAP ECC to S/4HANA, Salesforce CRM &amp; SaaS Built at Architect Depth.
             </h1>
             <p className="text-base sm:text-lg text-[#365472] leading-relaxed">
-              Comprehensive enterprise consulting across SAP S/4HANA &amp; BRIM, Cloud &amp;
-              Software Engineering, Supply Chain Logistics, and Dedicated Offshore Pods.
+              Principal architect-led transformation across all SAP modules (ECC 6.0 through
+              S/4HANA &amp; BRIM), Salesforce &amp; custom CRM development, multi-tenant SaaS
+              product engineering, supply chain execution, and 24/7 AMS.
             </p>
           </div>
 
@@ -133,15 +140,68 @@ export default function ServicesPage() {
               >
                 <div className="max-w-3xl space-y-2.5">
                   <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#0E8A91]">
-                    Enterprise ERP
+                    Complete SAP Enterprise Architecture
                   </p>
                   <h2 className="text-3xl font-extrabold text-[#0B2239]">
-                    SAP S/4HANA &amp; BRIM Implementation &amp; Functional Modules
+                    All SAP Modules — ECC 6.0 to S/4HANA, BRIM &amp; Clean Core
                   </h2>
                   <p className="text-[#466380]">
-                    From Greenfield Clean Core implementations and Brownfield migrations to high-volume
-                    BRIM billing, BTP extensions, and 24/7 AMS production support.
+                    End-to-end SAP landscape architecture covering legacy ECC support, Greenfield
+                    Clean Core builds, Brownfield conversions, Selective Data Transitions, RISE with
+                    SAP, and 24/7 SLA-backed AMS across every core functional and technical module.
                   </p>
+                </div>
+
+                {/* Architect-Level ECC -> S/4HANA Transformation Track */}
+                <div className="glass-panel rounded-3xl p-6 sm:p-7">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#D4E6F6]">
+                    <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0E7490]">
+                      Architect Blueprint • ECC 6.0 → S/4HANA Migration Path
+                    </span>
+                    <span className="font-mono text-[11px] font-semibold text-[#587492]">
+                      RISE with SAP &amp; Clean Core Compliant
+                    </span>
+                  </div>
+                  <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {[
+                      {
+                        step: '01 • Readiness',
+                        title: 'ECC Landscape & ATC Audit',
+                        desc: 'Simplification item check, custom Z-code remediation, and TCO roadmap.'
+                      },
+                      {
+                        step: '02 • Transition',
+                        title: 'Greenfield / Brownfield / SDT',
+                        desc: 'SUM/DMO system conversion, BODS & EMIGALL data cleansing, and mock cutovers.'
+                      },
+                      {
+                        step: '03 • Clean Core',
+                        title: 'SAP BTP, RAP & Fiori UX',
+                        desc: 'Side-by-side BTP extensions, OData APIs, and CRM / Salesforce integration.'
+                      },
+                      {
+                        step: '04 • Run & Scale',
+                        title: '24/7 Tier 1–3 SAP AMS',
+                        desc: 'Continuous Basis/GRC governance, quarterly upgrades, and SLA monitoring.'
+                      }
+                    ].map((item, idx) => (
+                      <div
+                        key={item.step}
+                        className="relative rounded-2xl border border-[#CBE2F6] bg-[#F5FAFF] p-4 space-y-1.5"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0E8A91]">
+                            {item.step}
+                          </span>
+                          {idx < 3 && (
+                            <ArrowRight className="hidden lg:block h-3.5 w-3.5 text-[#0284C7]" />
+                          )}
+                        </div>
+                        <h3 className="text-sm font-extrabold text-[#0B2239]">{item.title}</h3>
+                        <p className="text-xs text-[#466380] leading-relaxed">{item.desc}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
                 {/* Primary SAP Transformation & AMS Pair */}
@@ -153,23 +213,23 @@ export default function ServicesPage() {
                       </div>
                       <div>
                         <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0E8A91]">
-                          Transformation
+                          ECC to S/4HANA Architecture
                         </span>
                         <h3 className="text-xl font-extrabold text-[#0B2239]">
-                          SAP S/4HANA Migration &amp; Implementation
+                          End-to-End SAP Transformation &amp; BRIM
                         </h3>
                       </div>
                     </div>
                     <p className="text-sm text-[#365472] leading-relaxed">
-                      End-to-end transformation roadmap, architecture assessment, brownfield system
-                      conversion, and clean core implementation with zero business disruption.
+                      Solution architect governance across legacy ECC enhancements, S/4HANA
+                      conversions, high-volume BRIM subscription billing, and enterprise cutovers.
                     </p>
                     <ul className="space-y-2.5 text-sm text-[#284766]">
                       {[
-                        'Assessment, Business Case & Roadmap Formulation',
-                        'Brownfield System Conversion & Selective Data Transition',
-                        'Greenfield Clean Core Implementation & BRIM Billing',
-                        'Custom Code Remediation & Performance Tuning for SAP HANA'
+                        'ECC 6.0 to S/4HANA Readiness, Roadmap & Business Case',
+                        'Brownfield Conversion, Greenfield Clean Core & Selective Data Transition',
+                        'SAP BRIM (SOM, Convergent Mediation, CC, CI, FI-CA) Architecture',
+                        'BODS, EMIGALL & Migration Cockpit Reconciliation & Cutover'
                       ].map((pt) => (
                         <li key={pt} className="flex items-start gap-2.5">
                           <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0E8A91] mt-0.5" />
@@ -186,7 +246,7 @@ export default function ServicesPage() {
                       </div>
                       <div>
                         <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0E8A91]">
-                          Operations
+                          Managed Operations
                         </span>
                         <h3 className="text-xl font-extrabold text-[#0B2239]">
                           SAP Application Managed Services (AMS)
@@ -194,15 +254,15 @@ export default function ServicesPage() {
                       </div>
                     </div>
                     <p className="text-sm text-[#365472] leading-relaxed">
-                      Dedicated Level 1 to Level 3 production support, functional enhancements,
-                      quarterly upgrade management, and SLA-guaranteed incident resolution.
+                      Dedicated Level 1 to Level 3 production support across ECC and S/4HANA,
+                      functional enhancements, quarterly upgrades, and SLA-guaranteed resolution.
                     </p>
                     <ul className="space-y-2.5 text-sm text-[#284766]">
                       {[
-                        '24/7 Production System Monitoring & Hypercare',
-                        'Functional & Technical Change Requests (ABAP / Fiori / BTP)',
-                        'Security, Authorization & Patch Management',
-                        'Certified SAP Talent Pods On-Demand'
+                        '24/7 Production System Monitoring, Basis & Hypercare',
+                        'Functional & Technical Enhancements (ABAP RAP / Fiori / BTP)',
+                        'SAP Security, GRC Access Control & Patch Governance',
+                        'Certified Cross-Module SAP Specialist Pods On-Demand'
                       ].map((pt) => (
                         <li key={pt} className="flex items-start gap-2.5">
                           <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0E8A91] mt-0.5" />
@@ -213,14 +273,14 @@ export default function ServicesPage() {
                   </div>
                 </div>
 
-                {/* Full 6 SAP Modules Grid */}
+                {/* Complete 9-Suite All-SAP-Modules Matrix */}
                 <div className="space-y-5">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <h3 className="text-xl font-extrabold text-[#0B2239]">
-                      Supported SAP Functional &amp; Technical Modules
+                      Complete SAP Functional, Technical &amp; Cloud Module Coverage (ECC → S/4HANA)
                     </h3>
-                    <span className="font-mono text-xs font-semibold text-[#587492]">
-                      6 Core Practice Areas
+                    <span className="font-mono text-xs font-semibold text-[#0E7490]">
+                      9 Enterprise Suites • All SAP Modules
                     </span>
                   </div>
                   <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -252,54 +312,71 @@ export default function ServicesPage() {
               >
                 <div className="max-w-3xl space-y-2.5">
                   <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#0E8A91]">
-                    Modern Tech Stack
+                    CRM, SaaS &amp; Cloud Enterprise Architecture
                   </p>
                   <h2 className="text-3xl font-extrabold text-[#0B2239]">
-                    Software Engineering, Multi-Cloud &amp; DevOps
+                    Salesforce, Custom CRM Development &amp; Multi-Tenant SaaS
                   </h2>
                   <p className="text-[#466380]">
-                    Architecting resilient full-stack applications, distributed microservices,
-                    multi-cloud infrastructure, and automated quality engineering suites.
+                    Architect-level engineering for Salesforce enterprise clouds, bespoke CRM
+                    ecosystems integrated directly with SAP S/4HANA, and scalable cloud-native SaaS
+                    products.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-                  {[
-                    {
-                      icon: Code2,
-                      tag: 'Engineering',
-                      title: 'Full-Stack Application Development',
-                      desc: 'Scalable web platforms and microservices engineered in TypeScript, React, Node.js, Python, Java, and Go.',
-                      bullets: [
-                        'REST & GraphQL API Architecture',
-                        'Event-Driven Microservices (Kafka)',
-                        'Responsive, High-Performance Portals'
-                      ]
-                    },
-                    {
-                      icon: Cloud,
-                      tag: 'Cloud & DevOps',
-                      title: 'AWS, Azure & Google Cloud',
-                      desc: 'Multi-cloud migration, Kubernetes (EKS/AKS/GKE) orchestration, Infrastructure-as-Code (Terraform), and CI/CD.',
-                      bullets: [
-                        'Cloud Infrastructure Automation',
-                        'Kubernetes Cluster Management',
-                        'Zero-Downtime Deployment Workflows'
-                      ]
-                    },
-                    {
-                      icon: Server,
-                      tag: 'Data & Quality',
-                      title: 'Data Pipelines & QA Automation',
-                      desc: 'Lakehouse analytics architectures (Snowflake/BigQuery), automated regression testing (Playwright/Selenium), and load testing.',
-                      bullets: [
-                        'ETL / ELT Data Pipelines (dbt)',
-                        'End-to-End Test Automation Suites',
-                        '24/7 Observability & Telemetry'
-                      ]
-                    }
-                  ].map((card) => {
-                    const Icon = card.icon;
+                {/* Architect Reference Stack Banner */}
+                <div className="glass-panel rounded-3xl p-6 sm:p-7">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#D4E6F6]">
+                    <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0E7490]">
+                      Reference Architecture • CRM ↔ ERP ↔ Multi-Tenant SaaS Mesh
+                    </span>
+                    <span className="font-mono text-[11px] font-semibold text-[#587492]">
+                      API-First • Event-Driven • SOC2-Ready
+                    </span>
+                  </div>
+                  <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="rounded-2xl border border-[#CBE2F6] bg-[#F5FAFF] p-4">
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0E8A91]">
+                        Engagement Layer
+                      </div>
+                      <div className="mt-1 text-sm font-extrabold text-[#0B2239]">
+                        Salesforce Clouds &amp; Custom CRM
+                      </div>
+                      <p className="mt-1 text-xs text-[#466380]">
+                        Sales, Service, Experience &amp; CPQ Clouds, Apex/LWC, and custom React CRM
+                        portals.
+                      </p>
+                    </div>
+                    <div className="rounded-2xl border border-[#CBE2F6] bg-[#F5FAFF] p-4">
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0E8A91]">
+                        Integration Fabric
+                      </div>
+                      <div className="mt-1 text-sm font-extrabold text-[#0B2239]">
+                        MuleSoft, SAP BTP &amp; Event Mesh
+                      </div>
+                      <p className="mt-1 text-xs text-[#466380]">
+                        Real-time bidirectional SAP ECC/S/4HANA ↔ Salesforce sync for customers,
+                        orders, and billing.
+                      </p>
+                    </div>
+                    <div className="rounded-2xl border border-[#CBE2F6] bg-[#F5FAFF] p-4">
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0E8A91]">
+                        SaaS Platform Core
+                      </div>
+                      <div className="mt-1 text-sm font-extrabold text-[#0B2239]">
+                        Multi-Tenant Cloud &amp; Subscription Core
+                      </div>
+                      <p className="mt-1 text-xs text-[#466380]">
+                        Tenant isolation, SAML/OIDC SSO, usage metering, Kubernetes (EKS/AKS/GKE),
+                        and CI/CD.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                  {CRM_SAAS_PILLARS.map((card, idx) => {
+                    const Icon = CRM_SAAS_ICONS[idx % CRM_SAAS_ICONS.length];
                     return (
                       <div key={card.title} className="glass-panel rounded-3xl p-7 space-y-5">
                         <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E3F4FD] border border-[#B0D7F2] text-[#0E7490]">
@@ -314,8 +391,8 @@ export default function ServicesPage() {
                         <p className="text-sm text-[#365472] leading-relaxed">{card.desc}</p>
                         <ul className="space-y-2 text-sm text-[#284766]">
                           {card.bullets.map((b) => (
-                            <li key={b} className="flex items-center gap-2">
-                              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0E8A91]" />
+                            <li key={b} className="flex items-start gap-2">
+                              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0E8A91] mt-0.5" />
                               <span>{b}</span>
                             </li>
                           ))}
@@ -354,7 +431,7 @@ export default function ServicesPage() {
                     {
                       icon: Workflow,
                       tag: 'Planning',
-                      title: 'Integrated Business Planning (S&OP)',
+                      title: 'Integrated Business Planning (S&OP / SAP IBP)',
                       desc: 'Demand-driven supply planning, multi-echelon inventory optimization, and sales & operations alignment.',
                       bullets: [
                         'Statistical & Machine Learning Forecasting',
@@ -365,7 +442,7 @@ export default function ServicesPage() {
                     {
                       icon: PackageCheck,
                       tag: 'Procurement',
-                      title: 'Procure-to-Pay (P2P) Automation',
+                      title: 'Procure-to-Pay (P2P) & SAP Ariba Automation',
                       desc: 'Automate purchase requisitions, streamline supplier collaboration, and enforce spend compliance.',
                       bullets: [
                         'Supplier Self-Service Onboarding',
@@ -376,7 +453,7 @@ export default function ServicesPage() {
                     {
                       icon: Truck,
                       tag: 'Logistics',
-                      title: 'Warehouse Management & Fulfillment',
+                      title: 'Warehouse Management & SAP EWM / TM Fulfillment',
                       desc: 'Optimize warehouse layouts, pick-pack-ship routing, freight management, and SAP EWM execution.',
                       bullets: [
                         'Dynamic Slotting & Wave Picking Rules',
@@ -457,8 +534,9 @@ export default function ServicesPage() {
                       Dedicated Offshore Engineering Pods
                     </h3>
                     <p className="text-sm text-[#365472] leading-relaxed">
-                      Turnkey remote pods comprising Solution Architects, Senior Full-Stack / SAP
-                      Engineers, QA Automation Leads, and Scrum Masters aligned to your timezone.
+                      Turnkey remote pods comprising Solution Architects, Senior SAP / Salesforce /
+                      SaaS Engineers, QA Automation Leads, and Scrum Masters aligned to your
+                      timezone.
                     </p>
                     <ul className="space-y-2.5 text-sm text-[#284766]">
                       {[
@@ -483,8 +561,8 @@ export default function ServicesPage() {
                       Application Managed Services (AMS)
                     </h3>
                     <p className="text-sm text-[#365472] leading-relaxed">
-                      Round-the-clock application operations, incident remediation, security patching,
-                      and SLA-backed continuous optimization contracts.
+                      Round-the-clock application operations across SAP ECC/S/4HANA, Salesforce CRM,
+                      and custom SaaS platforms with SLA-backed continuous optimization.
                     </p>
                     <ul className="space-y-2.5 text-sm text-[#284766]">
                       {[
@@ -555,14 +633,14 @@ export default function ServicesPage() {
           <div className="glass-panel rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#0E8A91]">
-                Discuss Your Project
+                Discuss Your Architecture
               </p>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B2239]">
-                Need enterprise technology or SAP S/4HANA consulting?
+                Planning an SAP ECC → S/4HANA, Salesforce CRM, or SaaS initiative?
               </h2>
               <p className="text-sm sm:text-base text-[#466380]">
-                Talk with our solution architects today to receive a tailored transformation blueprint
-                and pod estimate.
+                Talk with our enterprise solution architects today for a tailored transformation
+                blueprint and pod estimate.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">

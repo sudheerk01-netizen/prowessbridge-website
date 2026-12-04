@@ -4,16 +4,17 @@ export interface PlatformLogo {
 }
 
 export const PLATFORM_MARQUEE: PlatformLogo[] = [
-  { name: 'SAP S/4HANA', category: 'ERP Core' },
+  { name: 'SAP ECC → S/4HANA', category: 'All SAP Modules' },
   { name: 'SAP BRIM', category: 'Subscription Billing' },
-  { name: 'SAP BTP', category: 'Cloud Platform' },
-  { name: 'Fiori / UI5', category: 'Enterprise UX' },
-  { name: 'AWS', category: 'Cloud Infrastructure' },
-  { name: 'Azure', category: 'Enterprise Cloud' },
-  { name: 'GCP', category: 'Data & AI Cloud' },
+  { name: 'SAP BTP & RISE', category: 'Clean Core Cloud' },
+  { name: 'Salesforce CRM', category: 'Sales • Service • CPQ' },
+  { name: 'MuleSoft & APIs', category: 'ERP–CRM Integration' },
+  { name: 'Multi-Tenant SaaS', category: 'Product Architecture' },
+  { name: 'Fiori / UI5 & RAP', category: 'Enterprise UX' },
+  { name: 'AWS & Azure', category: 'Enterprise Cloud' },
+  { name: 'Google Cloud', category: 'Data & AI Cloud' },
   { name: 'Kubernetes', category: 'Orchestration' },
-  { name: 'Snowflake', category: 'Data Cloud' },
-  { name: 'Kafka', category: 'Event Streaming' },
+  { name: 'Snowflake & Kafka', category: 'Data & Streaming' },
   { name: 'Terraform', category: 'Infrastructure as Code' }
 ];
 
@@ -33,66 +34,86 @@ export interface TopologyNodeSpec {
 export const ARCHITECTURE_NODES: TopologyNodeSpec[] = [
   {
     id: 'sap',
-    code: 'CORE-01',
-    label: 'SAP S/4HANA & BRIM',
-    shortLabel: 'SAP S/4HANA',
+    code: 'ARCH-01',
+    label: 'SAP ECC → S/4HANA (All Modules)',
+    shortLabel: 'SAP ECC–S/4HANA',
     accent: 'teal',
-    tagline: 'Clean Core migrations, SOM/CC/CI/FI-CA high-volume billing, and 24/7 AMS.',
-    protocol: 'OData / RAP / RFC • 99.98% SLA',
+    tagline:
+      'Enterprise architect-led ECC 6.0 to S/4HANA transformations across all functional, technical, BRIM, and RISE with SAP landscapes.',
+    protocol: 'OData / RAP / RFC • Clean Core',
     metrics: [
-      { label: 'Core Modules', value: 'FICO • MM • SD • PP • EWM' },
-      { label: 'Billing Engine', value: 'BRIM SOM / CC / CI / FI-CA' },
-      { label: 'Delivery Mode', value: 'Greenfield & Selective Transition' }
+      { label: 'Functional Scope', value: 'FI/CO • SD • MM • PP • PM • QM • EWM' },
+      { label: 'Billing & Cloud', value: 'BRIM • BTP • RISE • SuccessFactors' },
+      { label: 'Migration Paths', value: 'Greenfield • Brownfield • SDT' }
     ],
-    capabilities: ['Clean Core BTP Extensions', 'ABAP on HANA & CDS Views', 'EMIGALL & BODS Migrations'],
+    capabilities: [
+      'All SAP ECC to S/4HANA Modules',
+      'Clean Core BTP & ABAP RAP',
+      'BODS, EMIGALL & Migration Cockpit'
+    ],
     route: '/services#sap'
   },
   {
     id: 'cloud',
-    code: 'CLOUD-02',
-    label: 'Multi-Cloud & BTP',
-    shortLabel: 'Cloud & BTP',
+    code: 'ARCH-02',
+    label: 'Salesforce, CRM & SaaS Architecture',
+    shortLabel: 'CRM & SaaS',
     accent: 'teal',
-    tagline: 'Resilient distributed microservices, Kubernetes clusters, and automated DevSecOps.',
-    protocol: 'gRPC / Kafka / IaC • Zero-Downtime',
+    tagline:
+      'Architect-grade Salesforce Clouds, custom CRM engineering, SAP–CRM bidirectional sync, and multi-tenant SaaS platforms.',
+    protocol: 'REST / GraphQL / MuleSoft • Multi-Tenant',
     metrics: [
-      { label: 'Cloud Targets', value: 'AWS • Azure • GCP • SAP BTP' },
-      { label: 'Orchestration', value: 'EKS / AKS / GKE + Terraform' },
-      { label: 'Data & QA', value: 'Snowflake • dbt • Playwright' }
+      { label: 'Salesforce Clouds', value: 'Sales • Service • Revenue CPQ • Exp' },
+      { label: 'SaaS Engineering', value: 'Multi-Tenant • Billing • Microservices' },
+      { label: 'Cloud & Integration', value: 'AWS • Azure • GCP • MuleSoft / BTP' }
     ],
-    capabilities: ['Event-Driven Microservices', 'CI/CD & Infrastructure as Code', 'Lakehouse Data Pipelines'],
+    capabilities: [
+      'Salesforce Apex, LWC & CPQ Architecture',
+      'Custom CRM & SAP–Salesforce Sync',
+      'Cloud-Native Multi-Tenant SaaS'
+    ],
     route: '/services#tech'
   },
   {
     id: 'supply',
-    code: 'OPS-03',
+    code: 'ARCH-03',
     label: 'Supply Chain Control Tower',
     shortLabel: 'Supply Chain',
     accent: 'teal',
-    tagline: 'Real-time operational visibility from demand planning (S&OP) to last-mile fulfillment.',
+    tagline:
+      'Real-time operational visibility from SAP IBP & S&OP demand planning to EWM warehouse and last-mile fulfillment.',
     protocol: 'EDI / Telemetry / RFID • Live Sync',
     metrics: [
-      { label: 'Planning', value: 'ML Demand & Multi-Echelon S&OP' },
-      { label: 'Procurement', value: 'Automated 3-Way P2P Matching' },
-      { label: 'Execution', value: 'Dynamic Slotting & EWM / TMS' }
+      { label: 'Planning', value: 'SAP IBP & Multi-Echelon S&OP' },
+      { label: 'Procurement', value: 'SAP Ariba & Automated 3-Way P2P' },
+      { label: 'Execution', value: 'Dynamic Slotting & EWM / TM' }
     ],
-    capabilities: ['Bottleneck Detection Analytics', 'Supplier Lead-Time Scorecards', 'Warehouse Wave Automation'],
+    capabilities: [
+      'Bottleneck Detection Analytics',
+      'Supplier Lead-Time Scorecards',
+      'Warehouse Wave Automation'
+    ],
     route: '/services#supply-chain'
   },
   {
     id: 'procxel',
     code: 'TALENT-04',
-    label: 'ProCXel AI Talent',
+    label: 'ProCXel AI Talent (IT & Non-IT)',
     shortLabel: 'ProCXel Talent',
     accent: 'rose',
-    tagline: 'Specialized recruitment consultancy powered by ProCXel AI Screener semantic matching.',
-    protocol: 'Semantic ATS • 7 Core Sectors',
+    tagline:
+      'Specialized IT & Non-IT recruitment consultancy powered by ProCXel AI Screener semantic matching.',
+    protocol: 'Semantic ATS • IT & Non-IT Desks',
     metrics: [
-      { label: 'Practice Scope', value: 'IT • SAP • Industrial • BFSI/GCC' },
-      { label: 'Screening Tech', value: 'AI Skill Matrix & Gap Heatmaps' },
+      { label: 'IT Practice', value: 'SAP • Salesforce • SaaS • Cloud' },
+      { label: 'Non-IT Practice', value: 'Supply Chain • Industrial • BFSI' },
       { label: 'Engagement', value: 'Permanent • C2H • Offshore Pods' }
     ],
-    capabilities: ['Certified SAP & Cloud Specialists', 'Rapid Shortlist Turnaround', 'Dedicated India Delivery Pods'],
+    capabilities: [
+      'Architect-Vetted IT Specialists',
+      'Dedicated Non-IT Sector Desks',
+      'Dedicated India Delivery Pods'
+    ],
     route: '/procxel'
   }
 ];
@@ -100,46 +121,50 @@ export const ARCHITECTURE_NODES: TopologyNodeSpec[] = [
 export const CORE_ADVANTAGES = [
   {
     pillar: 'PILLAR 01',
-    title: 'Global Delivery Agility',
+    title: 'Enterprise Architect-Led Delivery',
     description:
-      'Leveraging India as our premier engineering and delivery hub, we provide high-velocity development, time-zone aligned support, and measurable cost efficiency.'
+      'Every SAP ECC-to-S/4HANA conversion, Salesforce CRM rollout, and SaaS build is governed by principal architects—eliminating rework and technical debt.'
   },
   {
     pillar: 'PILLAR 02',
-    title: 'Domain Depth',
+    title: 'Full SAP & CRM Spectrum',
     description:
-      'Our consultants bring decades of collective hands-on experience across SAP S/4HANA & BRIM, supply chain planning, manufacturing, retail, and healthcare.'
+      'End-to-end coverage across all SAP modules (ECC to S/4HANA, BRIM, BTP) paired with Salesforce Clouds, custom CRM engineering, and multi-tenant SaaS.'
   },
   {
     pillar: 'PILLAR 03',
-    title: 'Integrated Talent Ecosystem',
+    title: 'Integrated IT & Non-IT Talent Ecosystem',
     description:
-      'Backed by ProCXel, our specialized recruitment consultancy brand, we rapidly source, evaluate, and onboard certified specialists using AI-driven matching.'
+      'Backed by ProCXel, we rapidly source, evaluate, and onboard vetted IT and Non-IT specialists using AI-driven competency matching.'
   },
   {
     pillar: 'PILLAR 04',
-    title: 'Clean Core Architecture',
+    title: 'Clean Core & API-First Integration',
     description:
-      'We adhere to modern standard-first practices, minimizing technical debt in ERP customizations and ensuring frictionless future S/4HANA upgrades.'
+      'Standard-first SAP BTP extensions, MuleSoft/REST connectors, and modular SaaS architecture keep upgrades seamless across ERP and CRM boundaries.'
   },
   {
     pillar: 'PILLAR 05',
     title: 'Rigorous Quality Assurance',
     description:
-      'Continuous testing, automated regression suites, and enterprise compliance guardrails ensure zero disruption to mission-critical business operations.'
+      'Automated regression suites, data reconciliation controls, and enterprise security compliance ensure zero disruption during cutovers.'
   },
   {
     pillar: 'PILLAR 06',
-    title: 'Partnership Transparency',
+    title: 'Global Delivery Agility',
     description:
-      'Clear communication, SLA guarantees, and milestone-driven governance give executive stakeholders complete visibility from kickoff to hypercare.'
+      'Leveraging India as our engineering hub, we deliver time-zone aligned sprints, transparent milestone reporting, and 24/7 SLA-backed AMS.'
   }
 ];
 
 export const ABOUT_FAQS = [
   {
     q: 'What is the relationship between ProwessBridge Tech and ProCXel?',
-    a: 'ProCXel is the specialized recruitment and talent consultancy brand of ProwessBridge Tech Pvt Ltd. While ProwessBridge delivers enterprise IT consulting, SAP S/4HANA & BRIM implementations, cloud engineering, and supply chain operations, ProCXel manages permanent/contract recruitment across seven industry sectors, dedicated offshore pods, and our proprietary ProCXel AI Screener ATS.'
+    a: 'ProCXel is the specialized IT and Non-IT recruitment consultancy brand of ProwessBridge Tech Pvt Ltd. While ProwessBridge delivers enterprise architecture and consulting across all SAP modules (ECC to S/4HANA), Salesforce & CRM, SaaS engineering, and supply chain operations, ProCXel manages permanent/C2H hiring, dedicated offshore pods, and our proprietary ProCXel AI Screener ATS.'
+  },
+  {
+    q: 'Which SAP, CRM, and SaaS platforms do your architects cover?',
+    a: 'We support the complete SAP lifecycle from ECC 6.0 to S/4HANA (FICO, SD, MM, PP, PM, QM, WM/EWM, HCM/SuccessFactors, Ariba, IBP, BRIM, ABAP RAP, BTP, Fiori, BODS/EMIGALL, and Basis/GRC) alongside Salesforce (Sales, Service, Experience, Revenue/CPQ, MuleSoft), custom CRM development, and cloud-native multi-tenant SaaS architecture.'
   },
   {
     q: 'Where are your delivery centers located?',
@@ -147,50 +172,107 @@ export const ABOUT_FAQS = [
   },
   {
     q: 'What engagement models do you offer?',
-    a: 'We offer flexible engagement models tailored to enterprise outcomes: Fixed-Price Project Delivery, Time & Materials (T&M), Dedicated Offshore Engineering Pods, 24/7 Application Managed Services (AMS) with guaranteed SLAs, and Permanent / Contract-to-Hire (C2H) staffing through ProCXel.'
-  },
-  {
-    q: 'How fast can ProwessBridge & ProCXel mobilize a certified SAP or Cloud pod?',
-    a: 'Because our consulting practice and ProCXel recruitment engine operate under one unified roof with pre-vetted SAP S/4HANA, BRIM, and Cloud talent benches, initial screened shortlists are delivered within days and full pods can onboard in 2 to 4 weeks.'
+    a: 'We offer Fixed-Price Project Delivery, Architecture Advisory, Time & Materials (T&M), Dedicated Offshore Engineering Pods, 24/7 SLA-backed Application Managed Services (AMS), and IT & Non-IT Permanent / Contract-to-Hire (C2H) staffing through ProCXel.'
   }
 ];
 
 export const SAP_MODULES = [
   {
-    code: 'MODULE 01',
-    title: 'SAP Finance (FICO)',
+    code: 'ECC → S/4HANA • 01',
+    title: 'SAP Finance, Controlling & Treasury (FI / CO / TRM)',
     description:
-      'General Ledger, Accounts Payable/Receivable, Asset Accounting, Cost Center Accounting, and Universal Journal optimization.'
+      'Universal Journal (ACDOCA), General Ledger, AP/AR, Asset Accounting, Product Costing, Central Finance (CFIN), and statutory close automation.'
   },
   {
-    code: 'MODULE 02',
-    title: 'SAP Sales & Distribution (SD)',
+    code: 'ECC → S/4HANA • 02',
+    title: 'SAP Sales, Distribution & BRIM (SD / SOM / CC / CI / FI-CA)',
     description:
-      'Order-to-Cash (O2C), pricing conditions, billing, credit management, master data governance, and customer portal integrations.'
+      'Order-to-Cash (O2C), pricing engines, high-volume subscription billing (SAP BRIM), Convergent Mediation, Convergent Charging, and FI-CA collections.'
   },
   {
-    code: 'MODULE 03',
-    title: 'SAP Materials Management (MM)',
+    code: 'ECC → S/4HANA • 03',
+    title: 'SAP Materials, Sourcing & Ariba (MM / P2P / SRM)',
     description:
-      'Procure-to-Pay (P2P), vendor evaluations, inventory management, purchase order automation, and automated invoice verification.'
+      'Procure-to-Pay (P2P) automation, SAP Ariba supplier network integration, inventory valuation, contract lifecycle, and automated invoice verification.'
   },
   {
-    code: 'MODULE 04',
-    title: 'SAP Production Planning (PP)',
+    code: 'ECC → S/4HANA • 04',
+    title: 'SAP Manufacturing & Quality (PP / PM / QM / EHS)',
     description:
-      'BOM configuration, MRP Live execution, routing, capacity requirement planning, shop-floor control, and batch tracking.'
+      'MRP Live, discrete & process manufacturing, BOM/routing, Enterprise Asset Management (PM), quality inspection plans, and shop-floor MES sync.'
   },
   {
-    code: 'MODULE 05',
-    title: 'SAP Warehouse (WM / EWM)',
+    code: 'ECC → S/4HANA • 05',
+    title: 'SAP Logistics, Warehouse & Planning (WM / EWM / TM / IBP)',
     description:
-      'Extended Warehouse Management, inbound/outbound fulfillment, slotting, wave management, pick-by-voice, and RF integration.'
+      'ECC WM to S/4HANA EWM modernization, dynamic slotting, wave management, Transportation Management (TM), and Integrated Business Planning (IBP).'
   },
   {
-    code: 'MODULE 06',
-    title: 'SAP ABAP, BTP, BRIM & Fiori',
+    code: 'ECC → S/4HANA • 06',
+    title: 'SAP People & Project Systems (HCM / SuccessFactors / PS)',
     description:
-      'Custom ABAP on HANA, RAP, SAP Business Technology Platform (BTP), high-volume BRIM (SOM/CC/CI/FI-CA), and modern Fiori UX apps.'
+      'Core HR, payroll transition from ECC HCM to SAP SuccessFactors, Employee Central integrations, and enterprise Project Systems (PS) billing.'
+  },
+  {
+    code: 'ECC → S/4HANA • 07',
+    title: 'ABAP on HANA, RAP, Fiori / UI5 & SAP BTP',
+    description:
+      'Clean Core side-by-side extensions on SAP BTP, custom code remediation (ATC), CDS Views, AMDP, RESTful ABAP (RAP), and modern Fiori UX.'
+  },
+  {
+    code: 'ECC → S/4HANA • 08',
+    title: 'Data Migration, BODS, EMIGALL & Datasphere',
+    description:
+      'Selective Data Transition, SAP Migration Cockpit, BODS ETL pipelines, EMIGALL objects, mock cutovers, SQL reconciliation, and SAC analytics.'
+  },
+  {
+    code: 'ECC → S/4HANA • 09',
+    title: 'SAP Basis, Security, GRC & RISE with SAP',
+    description:
+      'RISE with SAP cloud architecture, HANA DB high-availability, S/4HANA system conversion (SUM/DMO), GRC access control, and 24/7 Basis ops.'
+  }
+];
+
+export const CRM_SAAS_PILLARS = [
+  {
+    tag: 'Salesforce Architecture',
+    title: 'Salesforce Enterprise Clouds & CPQ',
+    desc: 'Architect-led design and implementation across Sales Cloud, Service Cloud, Experience Cloud, and Revenue Cloud / CPQ with clean governance.',
+    bullets: [
+      'Enterprise Data Modeling, Sharing & Security Architecture',
+      'Custom Apex, Lightning Web Components (LWC) & Flow Orchestration',
+      'Lead-to-Cash & Quote-to-Cash (CPQ) Automation'
+    ]
+  },
+  {
+    tag: 'CRM & ERP Integration',
+    title: 'Custom CRM Development & SAP–Salesforce Sync',
+    desc: 'Bespoke CRM platforms and real-time bidirectional ERP–CRM integration unifying customer master, orders, invoices, and service entitlements.',
+    bullets: [
+      'SAP S/4HANA ↔ Salesforce Sync via MuleSoft & SAP BTP Integration Suite',
+      'Custom Vertical CRM Portals (React / TypeScript / Node.js / Python)',
+      'Legacy CRM Data Migration, Deduplication & MDM Governance'
+    ]
+  },
+  {
+    tag: 'SaaS Product Engineering',
+    title: 'Multi-Tenant SaaS Architecture & Cloud Platforms',
+    desc: 'End-to-end SaaS product blueprints built for enterprise scale: tenant isolation, RBAC/SSO, usage metering, subscription billing, and high-availability APIs.',
+    bullets: [
+      'Multi-Tenant Data Isolation, OAuth2 / SAML SSO & Audit Trails',
+      'Subscription & Usage Metering Engines (Stripe / SAP BRIM Integration)',
+      'Event-Driven Microservices (Kafka), GraphQL / REST & Zero-Downtime CI/CD'
+    ]
+  },
+  {
+    tag: 'Multi-Cloud & Quality',
+    title: 'AWS, Azure, GCP & Automated QA Engineering',
+    desc: 'Production cloud landing zones, Kubernetes orchestration, lakehouse data clouds, and Playwright end-to-end quality engineering.',
+    bullets: [
+      'Kubernetes (EKS / AKS / GKE) & Terraform Infrastructure-as-Code',
+      'Snowflake / BigQuery Data Pipelines & Real-Time Observability',
+      'Automated Regression & Performance Testing (Playwright / Selenium)'
+    ]
   }
 ];
 
@@ -199,25 +281,25 @@ export const DELIVERY_PHASES = [
     phase: 'PHASE 01',
     title: 'Discover & Assess',
     description:
-      'Analyze business architecture, technical requirements, timeline constraints, and measurable ROI metrics.'
+      'Audit ECC/S/4HANA readiness, CRM/SaaS architecture, custom code footprint, and measurable ROI metrics.'
   },
   {
     phase: 'PHASE 02',
     title: 'Architect & Blueprint',
     description:
-      'Design Clean Core solution blueprints, select optimal cloud/ERP stacks, and assemble certified delivery pods.'
+      'Design Clean Core ERP, Salesforce CRM, and multi-tenant SaaS blueprints with integrated API contracts.'
   },
   {
     phase: 'PHASE 03',
     title: 'Execute & Validate',
     description:
-      'Agile sprint delivery with continuous integration, automated regression suites, mock cutovers, and governance.'
+      'Agile sprint delivery with CI/CD automation, mock data conversions, dress rehearsals, and regression QA.'
   },
   {
     phase: 'PHASE 04',
     title: 'Optimize & Support',
     description:
-      'Seamless hypercare transition, 24/7 SLA-backed AMS operations, observability, and continuous tuning.'
+      'Zero-disruption cutover, hypercare governance, 24/7 SLA-backed AMS, and continuous performance tuning.'
   }
 ];
 
@@ -225,8 +307,8 @@ export const PROCXEL_STAFFING_MODELS = [
   'Permanent Lateral & Executive Search',
   'Contract Staffing & Short-Term Augmentation',
   'Contract-to-Hire (C2H) Models',
-  'SAP & Enterprise IT Staffing Pods',
-  'Engineering & Manufacturing Domain Talent',
+  'SAP, Salesforce & SaaS IT Staffing Pods',
+  'Non-IT Engineering, Supply Chain & BFSI Talent',
   'Dedicated India Offshore Teams'
 ];
 
@@ -241,28 +323,28 @@ export interface RecruitmentSector {
 export const PROCXEL_SECTORS: RecruitmentSector[] = [
   {
     code: 'SECTOR 01',
-    title: 'Information Technology, Cloud & SaaS',
+    title: 'Information Technology, Salesforce, CRM & SaaS',
     summary:
-      'Software engineers, principal architects, and cloud leaders who build resilient digital products.',
+      'Principal architects, Salesforce leads, SaaS product engineers, and cloud specialists building enterprise digital platforms.',
     roles: [
-      'Full-Stack Developers (React, Node, Java, Python, Go)',
-      'Cloud & DevOps Engineers (AWS, Azure, GCP, K8s)',
-      'Data Engineers, Scientists & BI Analysts',
-      'QA Automation Engineers (Playwright, Selenium)',
-      'Product Managers & Engineering Directors'
+      'Salesforce Architects, Apex/LWC & MuleSoft Leads',
+      'Full-Stack & Multi-Tenant SaaS Engineers (React, Node, Python, Java)',
+      'Cloud & DevOps Architects (AWS, Azure, GCP, Kubernetes)',
+      'Data Engineers, Snowflake Architects & BI Analysts',
+      'QA Automation Engineers & Engineering Directors'
     ]
   },
   {
     code: 'SECTOR 02',
-    title: 'SAP & Enterprise ERP Systems',
+    title: 'SAP ECC to S/4HANA & Enterprise ERP',
     summary:
-      'Certified functional and technical specialists for S/4HANA migrations, BRIM billing, and AMS support.',
+      'Certified functional and technical specialists across all SAP modules for ECC conversions, S/4HANA, BRIM, and AMS.',
     roles: [
-      'SAP Functional Leads (FICO, SD, MM, PP, PM)',
-      'SAP BRIM & Convergent Mediation / FI-CA Experts',
-      'SAP Extended Warehouse Management (EWM) Leads',
-      'ABAP on HANA, RAP & BTP Extension Developers',
-      'SAP Solution Architects, Basis & Security Admins'
+      'SAP Functional Leads (FICO, SD, MM, PP, PM, QM, HCM)',
+      'SAP BRIM, Convergent Mediation & FI-CA Experts',
+      'SAP EWM, TM, Ariba & IBP Consultants',
+      'ABAP on HANA, RAP, Fiori & BTP Architects',
+      'SAP Basis, Security, GRC & Migration (BODS/EMIGALL) Leads'
     ]
   },
   {
@@ -351,40 +433,40 @@ export interface SimulatedCandidate {
 export const SIMULATED_CANDIDATES: SimulatedCandidate[] = [
   {
     id: 'sap',
-    tabLabel: 'SAP S/4HANA Architect',
+    tabLabel: 'SAP ECC–S/4HANA Architect',
     name: 'Priya Sharma',
-    role: 'Lead SAP S/4HANA & Clean Core Architect',
+    role: 'Enterprise SAP ECC → S/4HANA & BRIM Architect',
     experience: '14+ Years • Bengaluru / Hybrid',
     score: 96,
     verdict: 'Strong Executive Fit',
     summary:
-      '14+ years leading complex Greenfield S/4HANA rollouts across global manufacturing and retail. Certified in S/4HANA 2023, Clean Core governance, BRIM integrations, and SAP BTP.',
+      '14+ years leading complex ECC 6.0 to S/4HANA conversions across FICO, SD, MM, EWM, and BRIM. Certified in RISE with SAP, Clean Core governance, ABAP RAP, and SAP BTP.',
     skills: [
-      { label: 'S/4HANA 2023 & Clean Core Architecture', score: 98 },
-      { label: 'FICO, BRIM & Order-to-Cash (O2C)', score: 95 },
+      { label: 'ECC to S/4HANA & Clean Core Architecture', score: 98 },
+      { label: 'FICO, SD/MM, EWM & BRIM (O2C/FI-CA)', score: 95 },
       { label: 'ABAP on HANA, RAP & BTP Extensions', score: 92 },
       { label: 'Global Rollout & Cutover Governance', score: 97 }
     ],
-    matchedChips: ['SAP S/4HANA', 'Clean Core', 'SAP BTP', 'ABAP RAP', 'FICO', 'BRIM O2C', 'Fiori'],
+    matchedChips: ['SAP ECC', 'S/4HANA', 'Clean Core', 'SAP BTP', 'ABAP RAP', 'FICO', 'BRIM'],
     gapChips: ['SAP Datasphere']
   },
   {
     id: 'cloud',
-    tabLabel: 'Cloud & Full-Stack Architect',
+    tabLabel: 'Salesforce & SaaS Architect',
     name: 'Rahul Verma',
-    role: 'Principal Cloud & Distributed Systems Architect',
+    role: 'Principal Salesforce CRM & Multi-Tenant SaaS Architect',
     experience: '11+ Years • Hyderabad / Remote',
     score: 94,
     verdict: 'Strong Technical Fit',
     summary:
-      '11+ years architecting high-throughput microservices in Node.js, TypeScript, Python, and React. Deep production leadership across AWS EKS, Terraform IaC, Kafka streaming, and zero-downtime CI/CD.',
+      '11+ years architecting Salesforce Sales/Service/CPQ ecosystems, MuleSoft SAP–CRM integrations, and multi-tenant SaaS platforms across React, Node.js, AWS EKS, and Terraform.',
     skills: [
-      { label: 'AWS / Multi-Cloud & Kubernetes (EKS)', score: 96 },
-      { label: 'React, TypeScript & Node.js / Python', score: 95 },
-      { label: 'Terraform IaC & GitHub Actions CI/CD', score: 92 },
-      { label: 'Kafka Event-Driven Microservices', score: 94 }
+      { label: 'Salesforce Architecture (Apex / LWC / CPQ)', score: 96 },
+      { label: 'SAP–CRM Integration (MuleSoft & REST APIs)', score: 95 },
+      { label: 'Multi-Tenant SaaS & Microservices (AWS/K8s)', score: 93 },
+      { label: 'CI/CD, Terraform & Security Governance', score: 92 }
     ],
-    matchedChips: ['AWS EKS', 'Kubernetes', 'Terraform', 'React', 'TypeScript', 'Node.js', 'Kafka'],
+    matchedChips: ['Salesforce CPQ', 'Apex / LWC', 'MuleSoft', 'Multi-Tenant SaaS', 'AWS EKS', 'React', 'Node.js'],
     gapChips: ['GCP Anthos']
   },
   {
@@ -398,7 +480,7 @@ export const SIMULATED_CANDIDATES: SimulatedCandidate[] = [
     summary:
       '12+ years transforming global supply chain logistics, statistical S&OP demand forecasting, multi-echelon safety stock optimization, and SAP EWM / Control Tower fulfillment automation.',
     skills: [
-      { label: 'Integrated Business Planning (S&OP)', score: 94 },
+      { label: 'Integrated Business Planning (S&OP / IBP)', score: 94 },
       { label: 'Procure-to-Pay (P2P) & Spend Analytics', score: 92 },
       { label: 'Warehouse Fulfillment & SAP EWM', score: 89 },
       { label: 'Control Tower Telemetry & KPIs', score: 90 }
