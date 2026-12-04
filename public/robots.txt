@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ats
+
+Sitemap: https://prowessbridgetech.com/sitemap.xml

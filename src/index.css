@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian: #040811;
+  --color-surface: #081120;
+  --color-elevated: #0b172a;
+  --color-editorial: #f6f9fc;
+  --color-teal-brand: #2caab0;
+  --color-teal-bright: #4adce2;
+  --color-rose-brand: #e63973;
+  --color-rose-bright: #ff5e95;
+}
+
+@layer base {
+  html {
+    background-color: #040811;
+    color: #e2e8f0;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background: rgba(44, 170, 176, 0.32);
+    color: #ffffff;
+  }
+}
+
+/* Delicate 2px 4-color brand spectrum hairline */
+.brand-spectrum-hairline {
+  background: linear-gradient(
+    90deg,
+    #244675 0%,
+    #2caab0 32%,
+    #7bc62d 56%,
+    #f77f00 78%,
+    #e63973 100%
+  );
+}
+
+/* Subtle architectural dot grid for dark canvases */
+.bg-arch-grid {
+  background-image:
+    radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Subtle light editorial grid */
+.bg-editorial-grid {
+  background-image:
+    radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Obsidian elevated glass panel */
+.glass-panel {
+  background: rgba(11, 23, 42, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(74, 220, 226, 0.32);
+  background: rgba(13, 27, 48, 0.84);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75), 0 0 32px -12px rgba(44, 170, 176, 0.22);
+}
+
+/* Seamless enterprise platform marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle ambient aurora motion */
+@keyframes aurora-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+    opacity: 0.75;
+  }
+}
+
+.animate-aurora {
+  animation: aurora-float 14s ease-in-out infinite;
+}
+
+.animate-aurora-delayed {
+  animation: aurora-float 18s ease-in-out 4s infinite reverse;
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #040811;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
