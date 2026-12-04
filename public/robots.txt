@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /ats
 
-Sitemap: https://prowessbridgetech.com/sitemap.xml
+Sitemap: https://www.prowessbridgetech.com/sitemap.xml
