@@ -21,7 +21,9 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.4.1",
+    "javascript-obfuscator": "^5.11.0",
     "tailwindcss": "^4.1.0",
+    "terser": "^5.51.4",
     "typescript": "^5.8.2",
     "vite": "^6.3.0"
   }
