@@ -15,7 +15,7 @@ import {
   Users
 } from 'lucide-react';
 import GlobalDeliveryMap from '../components/GlobalDeliveryMap';
-import { ABOUT_FAQS, CORE_ADVANTAGES } from '../data/siteData';
+import { ABOUT_FAQS, CORE_ADVANTAGES, SECURITY_COMPLIANCE_PILLARS } from '../data/siteData';
 
 const ADVANTAGE_ICONS = [Globe2, Target, Users, Layers, ShieldCheck, CheckCircle2];
 
@@ -144,6 +144,45 @@ export default function AboutPage() {
                 </motion.div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* ENTERPRISE SECURITY, NDA & COMPLIANCE TRUST */}
+      <section id="security" className="border-t border-[#C5DFF3] bg-[#EEF6FC] py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="max-w-3xl space-y-3">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#0E8A91]">
+              Enterprise Security &amp; Governance
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B2239]">
+              Enterprise Security, NDA &amp; Compliance Governance
+            </h2>
+            <p className="text-sm sm:text-base text-[#466380] leading-relaxed">
+              Your architecture blueprints, candidate data, and regional compliance obligations are
+              protected with documented operational controls and clear written SLAs across every
+              consulting and staffing engagement.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {SECURITY_COMPLIANCE_PILLARS.map((pillar) => (
+              <div
+                key={pillar.title}
+                className="glass-panel rounded-3xl p-7 space-y-3 hover:border-[#0284C7]/50 transition-colors"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0E7490]">
+                    {pillar.tag}
+                  </span>
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E3F4FD] text-[#0E7490]">
+                    <ShieldCheck className="h-4 w-4" />
+                  </div>
+                </div>
+                <h3 className="text-xl font-extrabold text-[#0B2239]">{pillar.title}</h3>
+                <p className="text-sm leading-relaxed text-[#466380]">{pillar.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

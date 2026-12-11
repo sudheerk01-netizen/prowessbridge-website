@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Cloud,
   Code2,
+  Cpu,
   Database,
   GitBranch,
   Layers,
@@ -15,27 +16,39 @@ import {
   Radar,
   Server,
   ShieldCheck,
+  Smartphone,
+  Sparkles,
   Truck,
   Users,
   Workflow
 } from 'lucide-react';
-import { CRM_SAAS_PILLARS, DELIVERY_PHASES, SAP_MODULES } from '../data/siteData';
+import {
+  CRM_SAAS_PILLARS,
+  DATA_AI_MOBILE_PILLARS,
+  DELIVERY_PHASES,
+  SAP_MODULES
+} from '../data/siteData';
 
-type ServiceTabId = 'sap' | 'tech' | 'supply-chain' | 'pods';
+type ServiceTabId = 'sap' | 'tech' | 'data-ai' | 'supply-chain' | 'pods';
 
 const SERVICE_TABS: { id: ServiceTabId; label: string; icon: typeof Database }[] = [
   { id: 'sap', label: 'SAP ECC → S/4HANA (All Modules)', icon: Database },
   { id: 'tech', label: 'Salesforce, CRM & SaaS', icon: Cloud },
+  { id: 'data-ai', label: 'Data, AI & Mobile', icon: Cpu },
   { id: 'supply-chain', label: 'Supply Chain & Logistics', icon: Radar },
   { id: 'pods', label: 'Offshore Pods & AMS', icon: Users }
 ];
 
 const CRM_SAAS_ICONS = [Cloud, GitBranch, Code2, Server];
+const DATA_AI_ICONS = [Sparkles, Cpu, Database, Smartphone];
 
 function parseHashToTab(hash: string): ServiceTabId {
   const clean = hash.replace('#', '').toLowerCase();
   if (clean === 'tech' || clean === 'cloud' || clean === 'crm' || clean === 'salesforce' || clean === 'saas') {
     return 'tech';
+  }
+  if (clean === 'data-ai' || clean === 'ai' || clean === 'ml' || clean === 'genai' || clean === 'mobile') {
+    return 'data-ai';
   }
   if (clean === 'supply-chain' || clean === 'supply') return 'supply-chain';
   if (clean === 'pods' || clean === 'ams') return 'pods';
@@ -377,6 +390,109 @@ export default function ServicesPage() {
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                   {CRM_SAAS_PILLARS.map((card, idx) => {
                     const Icon = CRM_SAAS_ICONS[idx % CRM_SAAS_ICONS.length];
+                    return (
+                      <div key={card.title} className="glass-panel rounded-3xl p-7 space-y-5">
+                        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E3F4FD] border border-[#B0D7F2] text-[#0E7490]">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <div>
+                          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0E8A91]">
+                            {card.tag}
+                          </span>
+                          <h3 className="mt-1 text-xl font-extrabold text-[#0B2239]">{card.title}</h3>
+                        </div>
+                        <p className="text-sm text-[#365472] leading-relaxed">{card.desc}</p>
+                        <ul className="space-y-2 text-sm text-[#284766]">
+                          {card.bullets.map((b) => (
+                            <li key={b} className="flex items-start gap-2">
+                              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0E8A91] mt-0.5" />
+                              <span>{b}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            )}
+
+            {activeTab === 'data-ai' && (
+              <motion.div
+                key="data-ai"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.25 }}
+                className="space-y-10"
+              >
+                <div className="max-w-3xl space-y-2.5">
+                  <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#0E8A91]">
+                    Data, AI, GenAI &amp; Mobile Engineering
+                  </p>
+                  <h2 className="text-3xl font-extrabold text-[#0B2239]">
+                    Production GenAI, MLOps, Lakehouse Data &amp; Web/Mobile Apps
+                  </h2>
+                  <p className="text-[#466380]">
+                    End-to-end engineering for enterprise RAG copilots, machine learning and MLOps
+                    pipelines, Snowflake/BigQuery/Datasphere analytics, and React, Angular, Flutter,
+                    iOS, and Android applications.
+                  </p>
+                </div>
+
+                {/* Reference AI, Data & Product Stack Banner */}
+                <div className="glass-panel rounded-3xl p-6 sm:p-7">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#D4E6F6]">
+                    <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0E7490]">
+                      Reference Architecture • AI &amp; LLM ↔ Data Platform ↔ Web &amp; Mobile Apps
+                    </span>
+                    <span className="font-mono text-[11px] font-semibold text-[#587492]">
+                      Guardrailed • Evaluated • Production-Ready
+                    </span>
+                  </div>
+                  <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="rounded-2xl border border-[#CBE2F6] bg-[#F5FAFF] p-4">
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0E8A91]">
+                        AI &amp; LLM Application Layer
+                      </div>
+                      <div className="mt-1 text-sm font-extrabold text-[#0B2239]">
+                        RAG, Copilots &amp; Evaluation
+                      </div>
+                      <p className="mt-1 text-xs text-[#466380]">
+                        Vector retrieval, prompt guardrails, fine-tuned models, and automated eval
+                        suites for enterprise workflows.
+                      </p>
+                    </div>
+                    <div className="rounded-2xl border border-[#CBE2F6] bg-[#F5FAFF] p-4">
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0E8A91]">
+                        Data &amp; MLOps Platform
+                      </div>
+                      <div className="mt-1 text-sm font-extrabold text-[#0B2239]">
+                        Lakehouse, Streaming &amp; Model Ops
+                      </div>
+                      <p className="mt-1 text-xs text-[#466380]">
+                        Snowflake, BigQuery, SAP Datasphere, Kafka event streams, TensorFlow /
+                        PyTorch serving, and drift alerts.
+                      </p>
+                    </div>
+                    <div className="rounded-2xl border border-[#CBE2F6] bg-[#F5FAFF] p-4">
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0E8A91]">
+                        Web &amp; Mobile Delivery Stack
+                      </div>
+                      <div className="mt-1 text-sm font-extrabold text-[#0B2239]">
+                        Full-Stack &amp; Cross-Platform Mobile
+                      </div>
+                      <p className="mt-1 text-xs text-[#466380]">
+                        React, Angular, Node.js, Java, and MERN/MEAN web portals paired with SwiftUI,
+                        Kotlin, Flutter, and React Native apps.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                  {DATA_AI_MOBILE_PILLARS.map((card, idx) => {
+                    const Icon = DATA_AI_ICONS[idx % DATA_AI_ICONS.length];
                     return (
                       <div key={card.title} className="glass-panel rounded-3xl p-7 space-y-5">
                         <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E3F4FD] border border-[#B0D7F2] text-[#0E7490]">

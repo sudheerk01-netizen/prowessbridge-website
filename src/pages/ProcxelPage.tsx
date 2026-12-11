@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
   Building2,
   CheckCircle2,
+  ClipboardCheck,
   Cpu,
   Factory,
   HeartPulse,
@@ -17,11 +19,21 @@ import {
   Users
 } from 'lucide-react';
 import AiScreenerSimulator from '../components/AiScreenerSimulator';
-import { PROCXEL_SECTORS, PROCXEL_STAFFING_MODELS } from '../data/siteData';
+import {
+  ENGAGEMENT_COMPARISON_ROWS,
+  HIRE_BY_TECH_CATEGORIES,
+  OWNERSHIP_SPLIT,
+  PRE_SEARCH_CHECKLIST,
+  PROCXEL_SECTORS,
+  PROCXEL_STAFFING_MODELS
+} from '../data/siteData';
 
 const SECTOR_ICONS = [Cpu, Building2, Factory, Truck, ShoppingBag, HeartPulse, Landmark];
 
 export default function ProcxelPage() {
+  const [selectedTechCat, setSelectedTechCat] = useState<string>(HIRE_BY_TECH_CATEGORIES[0].id);
+  const activeTechCategory =
+    HIRE_BY_TECH_CATEGORIES.find((cat) => cat.id === selectedTechCat) || HIRE_BY_TECH_CATEGORIES[0];
   return (
     <div className="bg-[#EEF6FC] text-[#0B2239]">
       {/* HERO */}
@@ -273,8 +285,206 @@ export default function ProcxelPage() {
         </div>
       </section>
 
+      {/* INTERACTIVE HIRE BY TECHNOLOGY & ROLE EXPLORER */}
+      <section id="hire-by-tech" className="border-t border-[#C5DFF3] bg-[#F6FAFF] py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-3xl space-y-3">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#0E8A91]">
+                Role-Based Specialist Sourcing
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B2239]">
+                Hire Specialists by Technology &amp; Role
+              </h2>
+              <p className="text-sm sm:text-base text-[#466380] leading-relaxed">
+                Explore pre-calibrated specialist role families across SAP, AI/Data, Web, Mobile,
+                Salesforce/Cloud, and Non-IT domain leadership. Select a stack to inspect core
+                screening depth or brief a mandate directly.
+              </p>
+            </div>
+            <Link
+              to="/#contact"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#0E7490] to-[#0284C7] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(2,132,199,0.45)] hover:brightness-110 transition-all"
+            >
+              Brief a Role Now
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          {/* Interactive Category Filter Pills */}
+          <div
+            className="flex flex-wrap gap-2"
+            role="tablist"
+            aria-label="Technology and Role Categories"
+          >
+            {HIRE_BY_TECH_CATEGORIES.map((cat) => {
+              const active = cat.id === activeTechCategory.id;
+              const isNonIt = cat.id === 'non-it';
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedTechCat(cat.id)}
+                  className={`rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${
+                    active
+                      ? isNonIt
+                        ? 'bg-[#E63973] text-white border-[#E63973] shadow-[0_8px_20px_-6px_rgba(230,57,115,0.45)]'
+                        : 'bg-gradient-to-r from-[#0E7490] to-[#0284C7] text-white border-transparent shadow-[0_8px_20px_-6px_rgba(2,132,199,0.45)]'
+                      : 'bg-white text-[#33506D] border-[#CBE2F6] hover:border-[#0284C7]/50 hover:text-[#0B2239]'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Role Cards Grid */}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {activeTechCategory.roles.map((role) => (
+              <div
+                key={role.name}
+                className="rounded-2xl border border-[#CBE2F6] bg-white p-6 flex flex-col justify-between gap-4 shadow-[0_12px_28px_-20px_rgba(11,45,82,0.16)] hover:border-[#0E8A91]/50 transition-colors"
+              >
+                <div className="space-y-2">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0E8A91]">
+                    {activeTechCategory.label}
+                  </span>
+                  <h3 className="text-lg font-extrabold text-[#0B2239]">{role.name}</h3>
+                  <p className="text-sm text-[#466380] leading-relaxed">{role.focus}</p>
+                </div>
+                <Link
+                  to="/#contact"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0E7490] hover:text-[#0284C7] transition-colors"
+                >
+                  Brief this role
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ENGAGEMENT COMPARISON MATRIX, WHO OWNS WHAT & 6-POINT ROLE MAP */}
+      <section id="governance-matrix" className="border-t border-[#C5DFF3] bg-[#EEF6FC] py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
+          {/* Engagement Matrix */}
+          <div className="space-y-6">
+            <div className="max-w-3xl space-y-2.5">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#C8235D]">
+                Staffing Transparency
+              </p>
+              <h2 className="text-3xl font-extrabold text-[#0B2239]">
+                Compare Engagement Models Side-by-Side
+              </h2>
+              <p className="text-sm sm:text-base text-[#466380]">
+                Clear commercial paths, screening bar, and security obligations agreed in writing
+                before search begins.
+              </p>
+            </div>
+
+            <div className="glass-panel overflow-x-auto rounded-3xl">
+              <table className="w-full min-w-[760px] text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-[#CBE2F6] bg-[#E3F1FC]/70 text-xs font-bold uppercase tracking-wider text-[#0B2239]">
+                    <th className="py-4 px-5">Dimension</th>
+                    <th className="py-4 px-5">Full-Time</th>
+                    <th className="py-4 px-5">Contract / C2H</th>
+                    <th className="py-4 px-5 text-[#C8235D]">Specialist Data &amp; AI</th>
+                    <th className="py-4 px-5 text-[#0E7490]">Managed Teams / Pods</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#D6E8F7] text-sm text-[#284766]">
+                  {ENGAGEMENT_COMPARISON_ROWS.map((row) => (
+                    <tr key={row.aspect} className="hover:bg-white/60 transition-colors">
+                      <td className="py-4 px-5 font-bold text-[#0B2239]">{row.aspect}</td>
+                      <td className="py-4 px-5">{row.fullTime}</td>
+                      <td className="py-4 px-5">{row.contract}</td>
+                      <td className="py-4 px-5">{row.dataAi}</td>
+                      <td className="py-4 px-5">{row.managedPods}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Who Owns What Governance Split */}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="glass-panel rounded-3xl p-7 sm:p-8 space-y-5">
+              <div className="space-y-1">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0E7490]">
+                  Shared Governance
+                </span>
+                <h3 className="text-xl font-extrabold text-[#0B2239]">What Your Team Owns</h3>
+              </div>
+              <ul className="space-y-2.5 text-sm text-[#284766]">
+                {OWNERSHIP_SPLIT.clientOwns.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0E8A91] mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="glass-panel rounded-3xl p-7 sm:p-8 space-y-5 border-t-4 border-t-[#E63973]">
+              <div className="space-y-1">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#C8235D]">
+                  Accountable Execution
+                </span>
+                <h3 className="text-xl font-extrabold text-[#0B2239]">
+                  What ProwessBridge &amp; ProCXel Own
+                </h3>
+              </div>
+              <ul className="space-y-2.5 text-sm text-[#284766]">
+                {OWNERSHIP_SPLIT.prowessOwns.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#E63973] mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* 6-Point Pre-Search Role Map */}
+          <div className="space-y-6">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#B0D7F2] bg-[#E3F4FD] text-[#0E7490]">
+                <ClipboardCheck className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0E8A91]">
+                  Brief Calibration
+                </p>
+                <h3 className="text-2xl font-extrabold text-[#0B2239]">
+                  What We Lock in Writing Before Sourcing Begins
+                </h3>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {PRE_SEARCH_CHECKLIST.map((item) => (
+                <div
+                  key={item.step}
+                  className="rounded-2xl border border-[#CBE2F6] bg-white/90 p-5 space-y-2 shadow-xs"
+                >
+                  <span className="font-mono text-xs font-bold text-[#0E7490]">{item.step}</span>
+                  <h4 className="text-base font-extrabold text-[#0B2239]">{item.title}</h4>
+                  <p className="text-xs sm:text-sm text-[#466380] leading-relaxed">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* BOTTOM HIRING CTA */}
-      <section className="border-t border-[#C5DFF3] bg-[#EEF6FC] py-20">
+      <section className="border-t border-[#C5DFF3] bg-[#E8F4FD] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="glass-panel rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">

@@ -54,6 +54,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/services#data-ai" className="text-[#33506D] hover:text-[#0E8A91] transition-colors">
+                  Data, AI, GenAI &amp; Mobile
+                </Link>
+              </li>
+              <li>
                 <Link to="/services#supply-chain" className="text-[#33506D] hover:text-[#0E8A91] transition-colors">
                   Supply Chain Logistics
                 </Link>

@@ -15,7 +15,12 @@ export const PLATFORM_MARQUEE: PlatformLogo[] = [
   { name: 'Google Cloud', category: 'Data & AI Cloud' },
   { name: 'Kubernetes', category: 'Orchestration' },
   { name: 'Snowflake & Kafka', category: 'Data & Streaming' },
-  { name: 'Terraform', category: 'Infrastructure as Code' }
+  { name: 'Terraform', category: 'Infrastructure as Code' },
+  { name: 'GenAI & LLMs', category: 'RAG • Agents • MLOps' },
+  { name: 'Python & TensorFlow', category: 'ML & Data Science' },
+  { name: 'Flutter & React Native', category: 'Cross-Platform Mobile' },
+  { name: 'iOS / SwiftUI & Kotlin', category: 'Native Mobile Apps' },
+  { name: 'React, Angular & Java', category: 'Full-Stack Web' }
 ];
 
 export interface TopologyNodeSpec {
@@ -487,5 +492,254 @@ export const SIMULATED_CANDIDATES: SimulatedCandidate[] = [
     ],
     matchedChips: ['S&OP Planning', 'Procure-to-Pay', 'SAP EWM', 'Control Tower', 'Demand Forecasting', 'WMS'],
     gapChips: ['TMS Carrier API', 'RFID Hardware']
+  }
+];
+
+export const DATA_AI_MOBILE_PILLARS = [
+  {
+    tag: 'GenAI & LLM Engineering',
+    title: 'Enterprise RAG, Copilots & AI Guardrails',
+    desc: 'Production generative AI systems engineered with retrieval-augmented generation, evaluation harnesses, prompt guardrails, and secure enterprise access controls.',
+    bullets: [
+      'RAG Pipelines, Vector Search & Document Intelligence',
+      'Evaluation Harnesses, Guardrails & Latency Optimization',
+      'Domain Copilots, Agent Workflows & Model Fine-Tuning'
+    ]
+  },
+  {
+    tag: 'Machine Learning & MLOps',
+    title: 'Applied ML, Python & Production MLOps',
+    desc: 'End-to-end machine learning lifecycle from experimentation in Python, TensorFlow, and PyTorch to automated model registries, serving, and drift monitoring.',
+    bullets: [
+      'Predictive Modeling, Ranking, NLP & Computer Vision',
+      'MLOps CI/CD, Feature Stores & Model Registry Governance',
+      'Live Drift Monitoring, A/B Rollouts & Telemetry Pipelines'
+    ]
+  },
+  {
+    tag: 'Data Engineering & Analytics',
+    title: 'Lakehouse Data Clouds & BI Decision Models',
+    desc: 'Reliable data movement and analytics engineering uniting enterprise ERP, CRM, and streaming events across modern cloud data warehouses.',
+    bullets: [
+      'Snowflake, BigQuery, Databricks & SAP Datasphere',
+      'Real-Time Event Streaming (Kafka) & dbt Analytics Modeling',
+      'Trusted Executive BI Reporting & Data Quality Controls'
+    ]
+  },
+  {
+    tag: 'Web & Mobile Product Engineering',
+    title: 'Full-Stack Web & Native / Cross-Platform Mobile',
+    desc: 'High-performance customer portals and mobile applications built across modern web frameworks and unified native or cross-platform mobile stacks.',
+    bullets: [
+      'Full-Stack Web: React, Angular, Node.js, Java, PHP, MERN & MEAN',
+      'Native Mobile: iOS (Swift / SwiftUI) & Android (Kotlin)',
+      'Cross-Platform Mobile: Flutter & React Native Enterprise Apps'
+    ]
+  }
+];
+
+export interface HireByTechRole {
+  name: string;
+  focus: string;
+}
+
+export interface HireByTechCategory {
+  id: string;
+  label: string;
+  roles: HireByTechRole[];
+}
+
+export const HIRE_BY_TECH_CATEGORIES: HireByTechCategory[] = [
+  {
+    id: 'sap',
+    label: 'SAP ECC–S/4HANA',
+    roles: [
+      { name: 'SAP FICO & Treasury Leads', focus: 'Universal Journal (ACDOCA), CFIN, Controlling & Statutory Close' },
+      { name: 'SAP SD, MM & EWM Consultants', focus: 'O2C, P2P, Ariba Integration, Warehouse Slotting & TM' },
+      { name: 'SAP BRIM & FI-CA Specialists', focus: 'Subscription Order Management, Convergent Charging & Invoicing' },
+      { name: 'ABAP on HANA, RAP & BTP Architects', focus: 'Clean Core Extensions, CDS Views, OData APIs & Fiori / UI5' },
+      { name: 'SAP Basis, GRC & RISE Leads', focus: 'S/4HANA Conversions (SUM/DMO), Security & 24/7 Operations' },
+      { name: 'BODS, EMIGALL & Migration Leads', focus: 'Selective Data Transition, Migration Cockpit & SQL Reconciliation' }
+    ]
+  },
+  {
+    id: 'ai-data',
+    label: 'AI, ML & Data',
+    roles: [
+      { name: 'LLM / GenAI Engineers', focus: 'RAG Pipelines, Evaluation Harnesses, Guardrails & Agentic Apps' },
+      { name: 'Machine Learning Engineers', focus: 'Production Model Build, Ranking, NLP, Vision & Experimentation' },
+      { name: 'MLOps / AI Platform Engineers', focus: 'Model Serving, Feature Stores, Monitoring & Cloud GPU Ops' },
+      { name: 'Data Engineers', focus: 'Snowflake, BigQuery, Databricks, Kafka & Automated ETL' },
+      { name: 'Analytics / BI Engineers', focus: 'dbt Models, Trusted Datasets, Metrics & Executive Reporting' },
+      { name: 'Data Scientists', focus: 'Statistical Forecasting, Causal Inference & Applied Research' },
+      { name: 'Python & TensorFlow Leads', focus: 'PyTorch / TensorFlow Pipelines, FastAPI & Distributed Compute' }
+    ]
+  },
+  {
+    id: 'web',
+    label: 'Web & Full-Stack',
+    roles: [
+      { name: 'React.js Developers', focus: 'TypeScript SPAs, Design Systems, State & Core Web Vitals' },
+      { name: 'Angular Developers', focus: 'Enterprise Portals, RxJS Architecture & Modular UI Suites' },
+      { name: 'Node.js Developers', focus: 'High-Throughput REST / GraphQL APIs & Event Microservices' },
+      { name: 'Java & Spring Boot Engineers', focus: 'Mission-Critical Backends, Distributed Transactions & Kafka' },
+      { name: 'Full-Stack (MERN / MEAN)', focus: 'End-to-End Product Delivery from Database Schema to UI' },
+      { name: 'PHP / Laravel Engineers', focus: 'Web Platforms, Commerce Backends & Legacy Modernization' },
+      { name: 'Principal Technical Architects', focus: 'System Design, Integration Contracts & Non-Functional Rigor' }
+    ]
+  },
+  {
+    id: 'mobile',
+    label: 'Mobile Apps',
+    roles: [
+      { name: 'iOS & SwiftUI Developers', focus: 'Native Apple Experiences, Offline Sync & App Store Release' },
+      { name: 'Android & Kotlin Developers', focus: 'Jetpack Compose, Coroutines, Hardware Telemetry & Play Ops' },
+      { name: 'Flutter Developers', focus: 'Single-Codebase High-FPS Mobile & Tablet Enterprise Apps' },
+      { name: 'React Native Developers', focus: 'Shared TypeScript Product Codebases & Native Module Bridges' }
+    ]
+  },
+  {
+    id: 'crm-cloud',
+    label: 'CRM, SaaS & Cloud',
+    roles: [
+      { name: 'Salesforce Architects & Apex / LWC', focus: 'Sales, Service, Experience & Revenue CPQ Clouds' },
+      { name: 'MuleSoft & Integration Leads', focus: 'Real-Time Bidirectional SAP S/4HANA ↔ Salesforce Sync' },
+      { name: 'Multi-Tenant SaaS Engineers', focus: 'Tenant Isolation, SAML/OIDC SSO, Metering & Billing Cores' },
+      { name: 'AWS, Azure & GCP Engineers', focus: 'Landing Zones, Serverless, IAM Security & FinOps Tuning' },
+      { name: 'DevOps & Kubernetes Leads', focus: 'EKS / AKS / GKE Orchestration, Terraform IaC & GitOps' }
+    ]
+  },
+  {
+    id: 'non-it',
+    label: 'Non-IT & Domain',
+    roles: [
+      { name: 'Supply Chain & S&OP Leads', focus: 'IBP Forecasting, P2P Sourcing, Freight & EWM Fulfilment' },
+      { name: 'Manufacturing & Automation', focus: 'Plant Operations, PLC / Robotics, CAD/CAM & Six Sigma QA' },
+      { name: 'Healthcare & Pharma Specialists', focus: 'Clinical Systems, Pharma Serialization & Regulatory Ops' },
+      { name: 'BFSI, FinTech & GCC Leadership', focus: 'Core Banking, Risk/AML Compliance & Shared Service Centers' }
+    ]
+  }
+];
+
+export interface EngagementComparisonRow {
+  aspect: string;
+  fullTime: string;
+  contract: string;
+  dataAi: string;
+  managedPods: string;
+}
+
+export const ENGAGEMENT_COMPARISON_ROWS: EngagementComparisonRow[] = [
+  {
+    aspect: 'Primary Focus',
+    fullTime: 'Lasting core hire directly on your payroll',
+    contract: 'Timed specialist capacity for peaks & rollouts',
+    dataAi: 'Architect-calibrated brief & depth screen',
+    managedPods: 'Multi-seat delivery pod with shared governance'
+  },
+  {
+    aspect: 'Best Used For',
+    fullTime: 'Long-term product, ERP & leadership ownership',
+    contract: 'SAP cutovers, migrations & fixed delivery windows',
+    dataAi: 'LLM, MLOps, Data & principal engineering mandates',
+    managedPods: 'End-to-end engineering sprints & 24/7 AMS'
+  },
+  {
+    aspect: 'Commercial Path',
+    fullTime: 'Permanent lateral or executive placement',
+    contract: 'Monthly / T&M contract or Contract-to-Hire (C2H)',
+    dataAi: 'Permanent or contract on the same quality bar',
+    managedPods: 'Dedicated India pod or milestone-based SLA'
+  },
+  {
+    aspect: 'Screening & Vetting',
+    fullTime: 'ProCXel AI Screener + domain architect interview',
+    contract: 'Hands-on stack & scenario verification',
+    dataAi: 'Outcomes, production depth & ownership probe',
+    managedPods: 'Cross-functional pod calibration before kickoff'
+  },
+  {
+    aspect: 'Security & NDA',
+    fullTime: 'Mutual NDA & verified candidate chain',
+    contract: 'Contractor NDA, RBAC & statutory compliance',
+    dataAi: 'Data confidentiality & IP terms locked upfront',
+    managedPods: 'Dedicated NDA workflows, audit trails & SLA'
+  }
+];
+
+export const OWNERSHIP_SPLIT = {
+  clientOwns: [
+    'Final interview sign-off and hiring decision',
+    'Internal technical bar & business priority setting',
+    'Compensation bands, rate approvals & budget guardrails',
+    'Day-to-day product direction and backlog priorities after start',
+    'Long-term retention and internal roadmap ownership'
+  ],
+  prowessOwns: [
+    'Structured role mapping & technical brief calibration',
+    'Direct specialist sourcing against agreed outcomes (no keyword spam)',
+    'Architect-led technical depth & ownership screening before panel',
+    'Shortlist packs with strengths, skill gaps & suggested interview probes',
+    'Offer close, contractor onboarding, India payroll & post-join follow-up'
+  ]
+};
+
+export const PRE_SEARCH_CHECKLIST = [
+  {
+    step: '01',
+    title: '90-Day Role Outcome',
+    detail: 'What measurable deliverable or architecture milestone the hire must land first.'
+  },
+  {
+    step: '02',
+    title: 'Must-Have Stack vs. Nice-to-Have',
+    detail: 'Separating non-negotiable production skills from coachable tooling.'
+  },
+  {
+    step: '03',
+    title: 'Ownership Level',
+    detail: 'Clarifying whether the seat executes tasks, owns a workstream, or sets architecture.'
+  },
+  {
+    step: '04',
+    title: 'Team Shape & Governance',
+    detail: 'Who reviews design quality, reporting lines, and time-zone collaboration.'
+  },
+  {
+    step: '05',
+    title: 'System & Data Reality',
+    detail: 'Greenfield build, legacy ECC modernization, regulated BFSI/pharma, or live SaaS.'
+  },
+  {
+    step: '06',
+    title: 'Permanent vs. Contract Path',
+    detail: 'Locking permanent, C2H, or managed pod commercial terms upfront before sourcing.'
+  }
+];
+
+export const SECURITY_COMPLIANCE_PILLARS = [
+  {
+    tag: 'Data Security & RBAC',
+    title: 'Encrypted Handling & Role-Based Access',
+    description:
+      'Candidate CVs, enterprise architecture artifacts, and hiring specifications are transmitted over encrypted channels with strict role-based access across authorized HR, directors, and practice leads.'
+  },
+  {
+    tag: 'NDA-Ready Workflows',
+    title: 'Mutual Confidentiality & IP Protection',
+    description:
+      'Every consulting discovery, SAP/CRM integration assessment, and specialist search can operate under mutual NDA and written IP protection agreements before source systems or role maps are shared.'
+  },
+  {
+    tag: 'India Compliance & Payroll',
+    title: 'Statutory Onboarding & Contractor Governance',
+    description:
+      'For India delivery pods and contract assignments, ProwessBridge coordinates employment documentation, statutory filings, offer administration, and compliant contractor lifecycles.'
+  },
+  {
+    tag: 'Audit-Ready Delivery & SLAs',
+    title: 'Documented Checkpoints & Cutover Controls',
+    description:
+      'Reproducible QA suites, SQL data reconciliation checks, GRC access governance, and written delivery obligations ensure transparent accountability across fixed-price, T&M, and AMS engagements.'
   }
 ];
